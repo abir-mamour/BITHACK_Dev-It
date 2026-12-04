@@ -110,10 +110,12 @@ app.get('/api/auth/me', authenticate, (req, res) => {
 app.use('/api/events', require('./routes/events'));
 app.use('/api/committee', require('./routes/committee'));
 
-// app.use('/api/submissions', require('./routes/submissions'));
-// app.use('/api/evaluation', require('./routes/evaluation'));
+app.use('/api/submissions', require('./routes/submissions'));
+app.use('/api/evaluation', require('./routes/evaluation'));
 // app.use('/api/participation', require('./routes/participation'));
 
+app.use('/api/invitations', require('./routes/invitations'));
+app.use('/api/public-events', require('./routes/public-events'));
 
 app.use('/api', (req, res) => {
     res.status(404).json({

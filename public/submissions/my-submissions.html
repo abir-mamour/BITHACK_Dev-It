@@ -1,548 +1,117 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Mes soumissions - Manifestations scientifiques</title>
+    <title>Mes soumissions | Manifestations scientifiques</title>
 
-    <!-- Shared CSS -->
     <link rel="stylesheet" href="/shared/style.css">
-
-    <!-- Submissions CSS -->
     <link rel="stylesheet" href="/submissions/submissions.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/submissions/submissions.js" defer></script>
 </head>
 
 <body>
+    <header id="navbar"></header>
 
-    <!-- Navigation -->
-    <div id="navbar"></div>
-
-
-    <main class="my-submissions-page">
-
-        <!-- =========================================
-             AUTHOR DASHBOARD HEADER
-        ========================================== -->
+    <main class="my-submissions-page" hidden>
 
         <section class="author-header">
-
             <div>
-
-                <span class="page-label">
-                    ESPACE AUTEUR
-                </span>
-
-                <h1>
-                    Mes soumissions
-                </h1>
-
+                <span class="page-label">ESPACE AUTEUR</span>
+                <h1>Mes soumissions</h1>
                 <p>
-                    Suivez l'avancement de vos communications
-                    scientifiques.
+                    Suivez l'avancement de vos communications scientifiques.
                 </p>
-
             </div>
-
         </section>
 
-
-        <!-- =========================================
-             AUTHOR NAVIGATION
-        ========================================== -->
-
         <nav class="author-navigation">
-
-            <a
-                href="/submissions/index.html"
-                class="author-nav-link"
-            >
+            <a href="/submissions/index.html"
+               class="author-nav-link">
                 Événements
             </a>
 
-            <a
-                href="/submissions/my-submissions.html"
-                class="author-nav-link active"
-            >
+            <a href="/submissions/my-submissions.html"
+               class="author-nav-link active"
+               aria-current="page">
                 Mes soumissions
             </a>
-
-            <a
-                href="#notifications"
-                class="author-nav-link"
-            >
-                Notifications
-            </a>
-
         </nav>
-
-
-        <!-- =========================================
-             STATISTICS
-        ========================================== -->
 
         <section class="submission-statistics">
 
             <div class="stat-card">
-
-                <span class="stat-number">
-                    4
-                </span>
-
-                <span class="stat-label">
-                    Total des soumissions
-                </span>
-
+                <span class="stat-number" id="totalSubmissions">0</span>
+                <span class="stat-label">Total des soumissions</span>
             </div>
 
-
             <div class="stat-card">
-
-                <span class="stat-number">
-                    1
-                </span>
-
-                <span class="stat-label">
-                    En évaluation
-                </span>
-
+                <span class="stat-number" id="totalUnderReview">0</span>
+                <span class="stat-label">En évaluation</span>
             </div>
 
-
             <div class="stat-card">
-
-                <span class="stat-number">
-                    1
-                </span>
-
-                <span class="stat-label">
-                    Acceptées
-                </span>
-
+                <span class="stat-number" id="totalAccepted">0</span>
+                <span class="stat-label">Acceptées</span>
             </div>
 
-
             <div class="stat-card">
-
-                <span class="stat-number">
-                    1
-                </span>
-
-                <span class="stat-label">
-                    Refusées
-                </span>
-
+                <span class="stat-number" id="totalRejected">0</span>
+                <span class="stat-label">Refusées</span>
             </div>
 
         </section>
 
-
-        <!-- =========================================
-             FILTERS
-        ========================================== -->
-
         <section class="submission-filters">
 
             <div class="filter-group">
-
-                <label for="statusFilter">
-                    Statut
-                </label>
+                <label for="statusFilter">Statut</label>
 
                 <select id="statusFilter">
-
-                    <option value="all">
-                        Tous les statuts
-                    </option>
-
-                    <option value="evaluation">
-                        En évaluation
-                    </option>
-
-                    <option value="accepted">
-                        Acceptée
-                    </option>
-
-                    <option value="revision">
-                        Révision mineure
-                    </option>
-
-                    <option value="rejected">
-                        Refusée
-                    </option>
-
+                    <option value="all">Tous les statuts</option>
+                    <option value="submitted">Soumise</option>
+                    <option value="under_review">En évaluation</option>
+                    <option value="accepted">Acceptée</option>
+                    <option value="revision_required">Révision mineure</option>
+                    <option value="rejected">Refusée</option>
                 </select>
-
             </div>
 
-
             <div class="filter-group">
-
-                <label for="searchSubmission">
-                    Rechercher
-                </label>
+                <label for="searchSubmission">Rechercher</label>
 
                 <input
                     type="search"
                     id="searchSubmission"
                     placeholder="Numéro ou titre..."
                 >
-
             </div>
 
         </section>
 
+        <p id="dashboardMessage" role="status"></p>
 
-        <!-- =========================================
-             SUBMISSIONS LIST
-        ========================================== -->
-
-        <section class="submissions-list">
+        <section class="submissions-list" id="submissionsSection">
 
             <div class="section-title">
-
-                <h2>
-                    Mes communications
-                </h2>
-
-                <span>
-                    4 soumissions
-                </span>
-
+                <h2>Mes communications</h2>
+                <span id="submissionCount">0 soumission</span>
             </div>
 
-
-            <!-- SUBMISSION 001 -->
-            <article
-                class="submission-card"
-                data-status="evaluation"
-            >
-
-                <div class="submission-card-header">
-
-                    <div>
-
-                        <span class="submission-number">
-                            SUB-001
-                        </span>
-
-                        <h3>
-                            Intelligence artificielle appliquée à la santé
-                        </h3>
-
-                    </div>
-
-                    <span class="status-badge status-evaluation">
-                        En évaluation
-                    </span>
-
-                </div>
-
-
-                <div class="submission-information">
-
-                    <div>
-                        <span>Événement</span>
-
-                        <strong>
-                            CITIA 2027
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Thématique</span>
-
-                        <strong>
-                            Intelligence artificielle
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Version</span>
-
-                        <strong>
-                            Version 1
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Soumise le</span>
-
-                        <strong>
-                            04/12/2026
-                        </strong>
-                    </div>
-
-                </div>
-
-
-                <div class="submission-card-footer">
-
-                    <button
-                        type="button"
-                        class="btn-secondary view-submission"
-                        data-submission="SUB-001"
-                    >
-                        Voir les détails
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <!-- SUBMISSION 002 -->
-            <article
-                class="submission-card"
-                data-status="accepted"
-            >
-
-                <div class="submission-card-header">
-
-                    <div>
-
-                        <span class="submission-number">
-                            SUB-002
-                        </span>
-
-                        <h3>
-                            Détection des cyberattaques par Deep Learning
-                        </h3>
-
-                    </div>
-
-                    <span class="status-badge status-accepted">
-                        Acceptée
-                    </span>
-
-                </div>
-
-
-                <div class="submission-information">
-
-                    <div>
-                        <span>Événement</span>
-
-                        <strong>
-                            CITIA 2027
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Thématique</span>
-
-                        <strong>
-                            Cybersécurité
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Version</span>
-
-                        <strong>
-                            Version 1
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Soumise le</span>
-
-                        <strong>
-                            04/12/2026
-                        </strong>
-                    </div>
-
-                </div>
-
-
-                <div class="submission-card-footer">
-
-                    <button
-                        type="button"
-                        class="btn-secondary view-submission"
-                        data-submission="SUB-002"
-                    >
-                        Voir les détails
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <!-- SUBMISSION 003 -->
-            <article
-                class="submission-card"
-                data-status="revision"
-            >
-
-                <div class="submission-card-header">
-
-                    <div>
-
-                        <span class="submission-number">
-                            SUB-003
-                        </span>
-
-                        <h3>
-                            Analyse prédictive des données
-                        </h3>
-
-                    </div>
-
-                    <span class="status-badge status-revision">
-                        Révision mineure
-                    </span>
-
-                </div>
-
-
-                <div class="submission-information">
-
-                    <div>
-                        <span>Événement</span>
-
-                        <strong>
-                            CITIA 2027
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Thématique</span>
-
-                        <strong>
-                            Science des données
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Version</span>
-
-                        <strong>
-                            Version 1
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Soumise le</span>
-
-                        <strong>
-                            04/12/2026
-                        </strong>
-                    </div>
-
-                </div>
-
-
-                <div class="submission-card-footer">
-
-                    <button
-                        type="button"
-                        class="btn-secondary view-submission"
-                        data-submission="SUB-003"
-                    >
-                        Voir les détails
-                    </button>
-
-                </div>
-
-            </article>
-
-
-            <!-- SUBMISSION 004 -->
-            <article
-                class="submission-card"
-                data-status="rejected"
-            >
-
-                <div class="submission-card-header">
-
-                    <div>
-
-                        <span class="submission-number">
-                            SUB-004
-                        </span>
-
-                        <h3>
-                            Optimisation des réseaux informatiques
-                        </h3>
-
-                    </div>
-
-                    <span class="status-badge status-rejected">
-                        Refusée
-                    </span>
-
-                </div>
-
-
-                <div class="submission-information">
-
-                    <div>
-                        <span>Événement</span>
-
-                        <strong>
-                            CITIA 2027
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Thématique</span>
-
-                        <strong>
-                            Transformation numérique
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Version</span>
-
-                        <strong>
-                            Version 1
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Soumise le</span>
-
-                        <strong>
-                            04/12/2026
-                        </strong>
-                    </div>
-
-                </div>
-
-
-                <div class="submission-card-footer">
-
-                    <button
-                        type="button"
-                        class="btn-secondary view-submission"
-                        data-submission="SUB-004"
-                    >
-                        Voir les détails
-                    </button>
-
-                </div>
-
-            </article>
+            <div id="mySubmissionsList"></div>
 
         </section>
-
-
-        <!-- =========================================
-             SUBMISSION DETAILS
-        ========================================== -->
 
         <section
             id="submissionDetails"
             class="submission-details"
             hidden
         >
-
             <div class="details-header">
-
                 <button
                     type="button"
                     id="backToSubmissions"
@@ -550,422 +119,11 @@
                 >
                     ← Retour à mes soumissions
                 </button>
-
             </div>
 
-
-            <div class="details-title">
-
-                <span class="submission-number">
-                    SUB-002 · CITIA 2027
-                </span>
-
-                <h2>
-                    Intelligence artificielle appliquée à la santé
-                </h2>
-
-            </div>
-
-
-            <!-- Communication Information -->
-            <section class="details-section">
-
-                <h3>
-                    Informations de la communication
-                </h3>
-
-                <div class="details-grid">
-
-                    <div>
-                        <span>Thématique</span>
-
-                        <strong>
-                            Intelligence artificielle
-                        </strong>
-                    </div>
-
-                    <div>
-                        <span>Version</span>
-
-                        <strong>
-                            1
-                        </strong>
-                    </div>
-
-                </div>
-
-
-                <div class="submitted-document">
-
-                    <span>Document soumis</span>
-
-                    <strong>
-                        📄 Article scientifique.pdf
-                    </strong>
-
-                </div>
-
-            </section>
-
-
-            <!-- Submission Timeline -->
-            <section class="details-section">
-
-                <h3>
-                    Suivi de la soumission
-                </h3>
-
-
-                <div class="submission-timeline">
-
-                    <!-- Step 1 -->
-                    <div class="timeline-item completed">
-
-                        <div class="timeline-marker">
-                            ✓
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <span class="timeline-number">
-                                1
-                            </span>
-
-                            <h4>
-                                Communication soumise
-                            </h4>
-
-                            <strong>
-                                04/12/2026 — 10:30
-                            </strong>
-
-                            <p>
-                                Accusé de réception généré.
-                            </p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Step 2 -->
-                    <div class="timeline-item completed">
-
-                        <div class="timeline-marker">
-                            ✓
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <span class="timeline-number">
-                                2
-                            </span>
-
-                            <h4>
-                                Évaluateurs assignés
-                            </h4>
-
-                            <strong>
-                                24/12/2026 — 09:00
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Step 3 -->
-                    <div class="timeline-item completed">
-
-                        <div class="timeline-marker">
-                            ✓
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <span class="timeline-number">
-                                3
-                            </span>
-
-                            <h4>
-                                Évaluation terminée
-                            </h4>
-
-                            <strong>
-                                10/01/2027 — 14:20
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- Step 4 -->
-                    <div class="timeline-item completed">
-
-                        <div class="timeline-marker">
-                            ✓
-                        </div>
-
-                        <div class="timeline-content">
-
-                            <span class="timeline-number">
-                                4
-                            </span>
-
-                            <h4>
-                                Décision finale
-                            </h4>
-
-                            <strong>
-                                12/01/2027 — 11:00
-                            </strong>
-
-                            <p class="decision-accepted">
-                                Acceptée
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </section>
-
-
-            <!-- Receipt -->
-            <section class="details-section">
-
-                <a
-                    href="#"
-                    class="btn-secondary"
-                    id="viewAcknowledgment"
-                >
-                    Consulter l'accusé de réception
-                </a>
-
-            </section>
-
-
-            <!-- =========================================
-                 ANONYMIZED EVALUATION REPORT
-            ========================================== -->
-
-            <section class="details-section evaluation-report">
-
-                <div class="report-header">
-
-                    <div>
-
-                        <span class="page-label">
-                            RAPPORT D'ÉVALUATION
-                        </span>
-
-                        <h3>
-                            Rapport d'évaluation
-                        </h3>
-
-                    </div>
-
-                    <span class="status-badge status-accepted">
-                        Acceptée
-                    </span>
-
-                </div>
-
-
-                <p>
-                    Décision du 12/01/2027
-                </p>
-
-
-                <!-- Evaluator 1 -->
-                <article class="evaluation-card">
-
-                    <div class="evaluation-header">
-
-                        <strong>
-                            Évaluateur anonyme 1
-                        </strong>
-
-                        <span class="evaluation-score">
-                            17/20
-                        </span>
-
-                    </div>
-
-                    <p>
-                        Le sujet est pertinent et la méthodologie est
-                        bien structurée. Les résultats sont convaincants.
-                    </p>
-
-                </article>
-
-
-                <!-- Evaluator 2 -->
-                <article class="evaluation-card">
-
-                    <div class="evaluation-header">
-
-                        <strong>
-                            Évaluateur anonyme 2
-                        </strong>
-
-                        <span class="evaluation-score">
-                            16/20
-                        </span>
-
-                    </div>
-
-                    <p>
-                        Communication intéressante. Quelques améliorations
-                        de la présentation sont recommandées.
-                    </p>
-
-                </article>
-
-
-                <!-- Final Decision -->
-                <div class="final-decision">
-
-                    <h4>
-                        Décision finale du comité
-                    </h4>
-
-                    <p>
-                        Votre communication a été acceptée.
-                    </p>
-
-                    <a
-                        href="/participation/registration.html"
-                        class="btn-primary"
-                    >
-                        S'inscrire comme présentateur
-                    </a>
-
-                </div>
-
-            </section>
-
-
-            <!-- =========================================
-                 REVISED VERSION — BONUS
-            ========================================== -->
-
-            <section
-                class="details-section revision-section"
-                id="revisionSection"
-            >
-
-                <div class="revision-header">
-
-                    <span class="page-label">
-                        CO-08 · BONUS
-                    </span>
-
-                    <h3>
-                        Révision mineure demandée
-                    </h3>
-
-                    <p>
-                        Veuillez prendre en compte les remarques des
-                        évaluateurs avant de déposer votre nouvelle version.
-                    </p>
-
-                </div>
-
-
-                <form
-                    id="revisionForm"
-                    enctype="multipart/form-data"
-                >
-
-                    <div class="form-group">
-
-                        <label for="revisedPaper">
-                            Sélectionner le PDF corrigé
-                        </label>
-
-                        <input
-                            type="file"
-                            id="revisedPaper"
-                            name="revisedPaper"
-                            accept=".pdf,application/pdf"
-                        >
-
-                    </div>
-
-
-                    <div class="revision-version">
-
-                        <span>
-                            Nouvelle version
-                        </span>
-
-                        <strong>
-                            Version 2
-                        </strong>
-
-                    </div>
-
-
-                    <button
-                        type="submit"
-                        class="btn-primary"
-                    >
-                        Envoyer la version révisée
-                    </button>
-
-                </form>
-
-
-                <!-- Version History -->
-                <div class="version-history">
-
-                    <h4>
-                        Historique des versions
-                    </h4>
-
-                    <div class="version-item">
-
-                        <span>
-                            Version 1
-                        </span>
-
-                        <strong>
-                            Soumission initiale
-                        </strong>
-
-                    </div>
-
-                    <div class="version-item">
-
-                        <span>
-                            Version 2
-                        </span>
-
-                        <strong>
-                            Version corrigée
-                        </strong>
-
-                    </div>
-
-                </div>
-
-            </section>
-
+            <div id="submissionDetailsContent"></div>
         </section>
 
     </main>
-
-
-    <!-- Shared JavaScript -->
-    <script src="/shared/navbar.js"></script>
-    <script src="/shared/auth.js"></script>
-
-    <!-- Submissions JavaScript -->
-    <script src="/submissions/submissions.js"></script>
-
 </body>
 </html>

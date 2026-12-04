@@ -1,485 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Espace évaluateur | Manifestations scientifiques</title>
+    <title>Espace évaluateur</title>
 
-    <!-- Shared CSS -->
     <link rel="stylesheet" href="/shared/style.css">
-
-    <!-- Evaluation CSS -->
     <link rel="stylesheet" href="/evaluation/evaluation.css">
 </head>
 
 <body>
 
-    <!-- =========================
-         NAVBAR
-    ========================== -->
     <header id="navbar"></header>
 
+    <main class="evaluation-page" hidden>
 
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-    <main class="evaluation-page">
-
-        <!-- =========================
-             PAGE HEADER
-        ========================== -->
         <section class="evaluation-hero">
-
             <div class="container">
-
-                <div class="breadcrumb">
-                    <span>Espace évaluateur</span>
-                </div>
-
                 <div class="hero-content">
-
                     <div>
                         <span class="page-badge">
-                            ESPACE ÉVALUATEUR
+                            COMITÉ SCIENTIFIQUE
                         </span>
 
-                        <h1>
-                            Mes évaluations
-                        </h1>
+                        <h1>Espace évaluateur</h1>
 
                         <p>
-                            Consultez les communications qui vous sont attribuées
-                            et évaluez-les selon les critères scientifiques du comité.
+                            Consultez et évaluez les communications
+                            scientifiques qui vous sont attribuées.
                         </p>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-
-        <!-- =========================
-             DASHBOARD
-        ========================== -->
         <section class="evaluation-dashboard">
-
             <div class="container">
 
-                <!-- =========================
-                     STATISTICS
-                ========================== -->
                 <div class="evaluation-stats">
 
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            📄
-                        </div>
-
-                        <div>
-                            <span>Total attribué</span>
-                            <strong>12</strong>
-                        </div>
-
+                    <div class="stat-card evaluation-stat">
+                        <strong class="evaluation-stat-number">0</strong>
+                        <span class="evaluation-stat-label">
+                            Communications attribuées
+                        </span>
                     </div>
 
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            ✓
-                        </div>
-
-                        <div>
-                            <span>Évaluées</span>
-                            <strong>8</strong>
-                        </div>
-
+                    <div class="stat-card evaluation-stat">
+                        <strong class="evaluation-stat-number">0</strong>
+                        <span class="evaluation-stat-label">
+                            En attente
+                        </span>
                     </div>
 
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            ⏳
-                        </div>
-
-                        <div>
-                            <span>En attente</span>
-                            <strong>4</strong>
-                        </div>
-
+                    <div class="stat-card evaluation-stat">
+                        <strong class="evaluation-stat-number">0</strong>
+                        <span class="evaluation-stat-label">
+                            Évaluations terminées
+                        </span>
                     </div>
 
                 </div>
 
+                <div class="evaluation-toolbar evaluation-filters">
 
-                <!-- =========================
-                     FILTERS
-                ========================== -->
-                <div class="evaluation-toolbar">
+                    <h2>Mes communications</h2>
 
                     <div>
-                        <h2>
-                            Communications attribuées
-                        </h2>
-
-                        <p>
-                            Les auteurs restent anonymes conformément au
-                            principe de l'évaluation en double aveugle.
-                        </p>
-                    </div>
-
-
-                    <div class="evaluation-filters">
-
-                        <label for="statusFilter">
-                            Filtrer :
-                        </label>
+                        <label for="statusFilter">Statut</label>
 
                         <select id="statusFilter">
-                            <option value="all">
-                                Toutes
-                            </option>
-
-                            <option value="pending">
-                                En attente
-                            </option>
-
-                            <option value="completed">
-                                Évaluées
-                            </option>
+                            <option value="all">Toutes</option>
+                            <option value="pending">En attente</option>
+                            <option value="accepted">À évaluer</option>
+                            <option value="completed">Évaluées</option>
+                            <option value="declined">Déclinées</option>
                         </select>
-
                     </div>
 
                 </div>
 
-
-                <!-- =========================
-                     SUBMISSIONS LIST
-                ========================== -->
-                <div
-                    id="submissionsList"
-                    class="submissions-list"
-                >
-
-
-                    <!-- =========================
-                         SUBMISSION 1
-                    ========================== -->
-                    <article
-                        class="review-card"
-                        data-status="pending"
-                    >
-
-                        <div class="review-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0042
-                            </div>
-
-                            <h3>
-                                Détection précoce des maladies
-                                à l'aide de l'intelligence artificielle
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Intelligence artificielle
-                                </span>
-
-                                <span>
-                                    📄 Communication scientifique
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="review-card-status">
-
-                            <span class="status-badge status-pending">
-                                En attente
-                            </span>
-
-                            <a
-                                href="/evaluation/review-paper.html?id=SUB-2027-0042"
-                                class="btn btn-primary"
-                            >
-                                Évaluer
-                                <span>→</span>
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 2
-                    ========================== -->
-                    <article
-                        class="review-card"
-                        data-status="completed"
-                    >
-
-                        <div class="review-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0038
-                            </div>
-
-                            <h3>
-                                Optimisation des réseaux neuronaux
-                                pour l'analyse des données médicales
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Machine Learning
-                                </span>
-
-                                <span>
-                                    📄 Communication scientifique
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="review-card-status">
-
-                            <span class="status-badge status-completed">
-                                Évaluée
-                            </span>
-
-                            <div class="score-display">
-                                <strong>16.5</strong>
-                                <span>/20</span>
-                            </div>
-
-                            <a
-                                href="/evaluation/review-paper.html?id=SUB-2027-0038"
-                                class="btn btn-secondary"
-                            >
-                                Consulter
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 3
-                    ========================== -->
-                    <article
-                        class="review-card"
-                        data-status="pending"
-                    >
-
-                        <div class="review-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0045
-                            </div>
-
-                            <h3>
-                                Intelligence artificielle générative
-                                et transformation de l'enseignement supérieur
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ IA et société
-                                </span>
-
-                                <span>
-                                    📄 Communication scientifique
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="review-card-status">
-
-                            <span class="status-badge status-pending">
-                                En attente
-                            </span>
-
-                            <a
-                                href="/evaluation/review-paper.html?id=SUB-2027-0045"
-                                class="btn btn-primary"
-                            >
-                                Évaluer
-                                <span>→</span>
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 4
-                    ========================== -->
-                    <article
-                        class="review-card"
-                        data-status="completed"
-                    >
-
-                        <div class="review-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0031
-                            </div>
-
-                            <h3>
-                                Cybersécurité et systèmes intelligents :
-                                nouvelles approches
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Cybersécurité
-                                </span>
-
-                                <span>
-                                    📄 Communication scientifique
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="review-card-status">
-
-                            <span class="status-badge status-completed">
-                                Évaluée
-                            </span>
-
-                            <div class="score-display">
-                                <strong>14</strong>
-                                <span>/20</span>
-                            </div>
-
-                            <a
-                                href="/evaluation/review-paper.html?id=SUB-2027-0031"
-                                class="btn btn-secondary"
-                            >
-                                Consulter
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 5
-                    ========================== -->
-                    <article
-                        class="review-card"
-                        data-status="pending"
-                    >
-
-                        <div class="review-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0047
-                            </div>
-
-                            <h3>
-                                Apprentissage profond pour la reconnaissance
-                                automatique des images
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Deep Learning
-                                </span>
-
-                                <span>
-                                    📄 Communication scientifique
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="review-card-status">
-
-                            <span class="status-badge status-pending">
-                                En attente
-                            </span>
-
-                            <a
-                                href="/evaluation/review-paper.html?id=SUB-2027-0047"
-                                class="btn btn-primary"
-                            >
-                                Évaluer
-                                <span>→</span>
-                            </a>
-
-                        </div>
-
-                    </article>
-
+                <section id="committeeInvitations"></section>
+
+                <div id="submissionsList"
+                     class="submissions-list paper-list"
+                     aria-live="polite">
                 </div>
 
+                <div class="blind-review-notice anonymity-notice">
 
-                <!-- =========================
-                     DOUBLE-BLIND NOTICE
-                ========================== -->
-                <div class="blind-review-notice">
-
-                    <div class="notice-icon">
-                        🔒
-                    </div>
+                    <div class="notice-icon">🔒</div>
 
                     <div>
-
-                        <h3>
-                            Évaluation en double aveugle
-                        </h3>
+                        <h3>Évaluation en double aveugle</h3>
 
                         <p>
-                            L'identité des auteurs et leurs affiliations sont
-                            masquées pendant tout le processus d'évaluation.
-                            Ne tentez pas d'identifier les auteurs à partir
-                            du contenu de leur communication.
+                            L'identité des auteurs et leurs affiliations
+                            ne sont pas affichées dans cet espace.
+                            Évaluez uniquement la qualité scientifique
+                            des communications.
                         </p>
-
                     </div>
 
                 </div>
 
             </div>
-
         </section>
 
     </main>
-
-
-    <!-- =========================
-         SCRIPTS
-    ========================== -->
 
     <script src="/shared/auth.js" defer></script>
     <script src="/shared/navbar.js" defer></script>

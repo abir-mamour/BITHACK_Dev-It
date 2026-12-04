@@ -1,209 +1,66 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Président du comité | Manifestations scientifiques</title>
+    <title>Espace président du comité</title>
 
-    <!-- Shared CSS -->
     <link rel="stylesheet" href="/shared/style.css">
-
-    <!-- Evaluation CSS -->
     <link rel="stylesheet" href="/evaluation/evaluation.css">
 </head>
 
 <body>
 
-    <!-- =========================
-         NAVBAR
-    ========================== -->
     <header id="navbar"></header>
 
+    <main class="evaluation-page president-page" hidden>
 
-    <!-- =========================
-         MAIN CONTENT
-    ========================== -->
-    <main class="president-page">
-
-        <!-- =========================
-             HERO
-        ========================== -->
-        <section class="president-hero">
-
+        <section class="evaluation-hero president-hero">
             <div class="container">
 
-                <div class="breadcrumb">
-                    <span>Comité scientifique</span>
-                    <span>›</span>
-                    <span>Président</span>
-                </div>
-
                 <div class="hero-content">
-
                     <div>
-
                         <span class="page-badge">
-                            PRÉSIDENCE DU COMITÉ
+                            COMITÉ SCIENTIFIQUE
                         </span>
 
-                        <h1>
-                            Évaluation des soumissions
-                        </h1>
+                        <h1>Espace président du comité</h1>
 
                         <p>
-                            Consultez les évaluations scientifiques et prenez
-                            la décision finale concernant les communications.
+                            Suivez les évaluations scientifiques,
+                            attribuez les communications et prenez
+                            les décisions finales.
                         </p>
-
                     </div>
-
                 </div>
 
             </div>
-
         </section>
 
-
-        <!-- =========================
-             DASHBOARD
-        ========================== -->
         <section class="president-dashboard">
-
             <div class="container">
 
+                <article class="event-summary-card paper-card">
 
-                <!-- =========================
-                     EVENT INFORMATION
-                ========================== -->
-                <div class="event-summary-card">
+                    <h2>Gestion des évaluations</h2>
 
-                    <div class="event-summary-main">
+                    <p>
+                        Consultez les communications des manifestations
+                        pour lesquelles vous êtes président du comité.
+                    </p>
 
-                        <span class="event-label">
-                            MANIFESTATION SCIENTIFIQUE
-                        </span>
+                </article>
 
-                        <h2>
-                            Journée d'étude sur l'intelligence artificielle
-                        </h2>
+                <section id="committeeInvitations"></section>
 
-                        <p>
-                            Intelligence artificielle : innovations,
-                            enjeux et perspectives
-                        </p>
+                <div class="evaluation-toolbar evaluation-filters">
 
-                    </div>
-
-
-                    <div class="event-summary-meta">
-
-                        <div>
-                            <span>Date</span>
-                            <strong>
-                                12 — 13 Mars 2027
-                            </strong>
-                        </div>
-
-                        <div>
-                            <span>Soumissions</span>
-                            <strong>
-                                12
-                            </strong>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- =========================
-                     STATISTICS
-                ========================== -->
-                <div class="evaluation-stats">
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            📄
-                        </div>
-
-                        <div>
-                            <span>Total soumissions</span>
-                            <strong>12</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            ✓
-                        </div>
-
-                        <div>
-                            <span>Évaluées</span>
-                            <strong>8</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            ⏳
-                        </div>
-
-                        <div>
-                            <span>En attente</span>
-                            <strong>4</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="stat-card">
-
-                        <div class="stat-icon">
-                            ⭐
-                        </div>
-
-                        <div>
-                            <span>Score moyen</span>
-                            <strong>15.7/20</strong>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- =========================
-                     TOOLBAR
-                ========================== -->
-                <div class="president-toolbar">
+                    <h2>Communications scientifiques</h2>
 
                     <div>
-
-                        <h2>
-                            Communications
-                        </h2>
-
-                        <p>
-                            Consultez les résultats des évaluations
-                            et prenez une décision finale.
-                        </p>
-
-                    </div>
-
-
-                    <div class="president-filters">
-
                         <label for="decisionFilter">
-                            Filtrer :
+                            Statut de la communication
                         </label>
 
                         <select id="decisionFilter">
@@ -212,8 +69,12 @@
                                 Toutes
                             </option>
 
-                            <option value="pending">
-                                Décision en attente
+                            <option value="submitted">
+                                Soumises
+                            </option>
+
+                            <option value="under_review">
+                                En cours d'évaluation
                             </option>
 
                             <option value="accepted">
@@ -224,675 +85,44 @@
                                 Refusées
                             </option>
 
-                            <option value="revision">
-                                Révision mineure
+                            <option value="revision_required">
+                                Révision demandée
                             </option>
 
                         </select>
-
                     </div>
 
                 </div>
 
-
-                <!-- =========================
-                     SUBMISSIONS
-                ========================== -->
-                <div
-                    id="presidentSubmissions"
-                    class="president-submissions"
-                >
-
-
-                    <!-- =========================
-                         SUBMISSION 001
-                    ========================== -->
-                    <article
-                        class="president-review-card"
-                        data-decision="accepted"
-                    >
-
-                        <div class="president-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0042
-                            </div>
-
-                            <h3>
-                                Détection précoce des maladies
-                                à l'aide de l'intelligence artificielle
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Intelligence artificielle
-                                </span>
-
-                                <span>
-                                    👥 2 évaluateurs
-                                </span>
-
-                                <span>
-                                    ✓ Évaluations complètes
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="president-card-score">
-
-                            <span>
-                                Score moyen
-                            </span>
-
-                            <strong>
-                                16.5
-                            </strong>
-
-                            <small>
-                                / 20
-                            </small>
-
-                        </div>
-
-
-                        <div class="president-card-decision">
-
-                            <span class="decision-badge decision-accepted">
-                                ✓ Acceptée
-                            </span>
-
-                            <a
-                                href="#submission-0042"
-                                class="btn btn-secondary"
-                            >
-                                Voir les évaluations
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 002
-                    ========================== -->
-                    <article
-                        class="president-review-card"
-                        data-decision="pending"
-                    >
-
-                        <div class="president-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0045
-                            </div>
-
-                            <h3>
-                                Intelligence artificielle générative
-                                et transformation de l'enseignement supérieur
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ IA et société
-                                </span>
-
-                                <span>
-                                    👥 2 évaluateurs
-                                </span>
-
-                                <span>
-                                    ✓ Évaluations complètes
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="president-card-score">
-
-                            <span>
-                                Score moyen
-                            </span>
-
-                            <strong>
-                                15.2
-                            </strong>
-
-                            <small>
-                                / 20
-                            </small>
-
-                        </div>
-
-
-                        <div class="president-card-decision">
-
-                            <span class="decision-badge decision-pending">
-                                Décision en attente
-                            </span>
-
-                            <a
-                                href="#submission-0045"
-                                class="btn btn-primary"
-                            >
-                                Examiner
-                                <span>→</span>
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 003
-                    ========================== -->
-                    <article
-                        class="president-review-card"
-                        data-decision="revision"
-                    >
-
-                        <div class="president-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0038
-                            </div>
-
-                            <h3>
-                                Optimisation des réseaux neuronaux
-                                pour l'analyse des données médicales
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Machine Learning
-                                </span>
-
-                                <span>
-                                    👥 2 évaluateurs
-                                </span>
-
-                                <span>
-                                    ✓ Évaluations complètes
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="president-card-score">
-
-                            <span>
-                                Score moyen
-                            </span>
-
-                            <strong>
-                                14.0
-                            </strong>
-
-                            <small>
-                                / 20
-                            </small>
-
-                        </div>
-
-
-                        <div class="president-card-decision">
-
-                            <span class="decision-badge decision-revision">
-                                ↻ Révision mineure
-                            </span>
-
-                            <a
-                                href="#submission-0038"
-                                class="btn btn-secondary"
-                            >
-                                Voir les évaluations
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 004
-                    ========================== -->
-                    <article
-                        class="president-review-card"
-                        data-decision="pending"
-                    >
-
-                        <div class="president-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0047
-                            </div>
-
-                            <h3>
-                                Apprentissage profond pour la
-                                reconnaissance automatique des images
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Deep Learning
-                                </span>
-
-                                <span>
-                                    👥 1 évaluateur
-                                </span>
-
-                                <span class="evaluation-warning">
-                                    ⏳ Évaluation manquante
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="president-card-score">
-
-                            <span>
-                                Score moyen
-                            </span>
-
-                            <strong>
-                                —
-                            </strong>
-
-                            <small>
-                                / 20
-                            </small>
-
-                        </div>
-
-
-                        <div class="president-card-decision">
-
-                            <span class="decision-badge decision-pending">
-                                En attente d'évaluation
-                            </span>
-
-                            <button
-                                type="button"
-                                class="btn btn-disabled"
-                                disabled
-                            >
-                                Décision impossible
-                            </button>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- =========================
-                         SUBMISSION 005
-                    ========================== -->
-                    <article
-                        class="president-review-card"
-                        data-decision="rejected"
-                    >
-
-                        <div class="president-card-main">
-
-                            <div class="submission-id">
-                                SUB-2027-0031
-                            </div>
-
-                            <h3>
-                                Cybersécurité et systèmes intelligents :
-                                nouvelles approches
-                            </h3>
-
-                            <div class="submission-meta">
-
-                                <span>
-                                    🏷️ Cybersécurité
-                                </span>
-
-                                <span>
-                                    👥 2 évaluateurs
-                                </span>
-
-                                <span>
-                                    ✓ Évaluations complètes
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="president-card-score">
-
-                            <span>
-                                Score moyen
-                            </span>
-
-                            <strong>
-                                11.5
-                            </strong>
-
-                            <small>
-                                / 20
-                            </small>
-
-                        </div>
-
-
-                        <div class="president-card-decision">
-
-                            <span class="decision-badge decision-rejected">
-                                ✕ Refusée
-                            </span>
-
-                            <a
-                                href="#submission-0031"
-                                class="btn btn-secondary"
-                            >
-                                Voir les évaluations
-                            </a>
-
-                        </div>
-
-                    </article>
-
+                <div id="presidentSubmissions"
+                     class="president-submissions paper-list"
+                     aria-live="polite">
                 </div>
 
+                <div class="blind-review-notice anonymity-notice">
 
-                <!-- =========================
-                     DECISION PANEL
-                ========================== -->
-                <section
-                    id="decisionPanel"
-                    class="decision-panel"
-                >
-
-                    <div class="decision-panel-header">
-
-                        <div>
-
-                            <span class="submission-id">
-                                SUB-2027-0045
-                            </span>
-
-                            <h2>
-                                Décision du président
-                            </h2>
-
-                            <p>
-                                Intelligence artificielle générative et
-                                transformation de l'enseignement supérieur
-                            </p>
-
-                        </div>
-
-                        <span class="score-highlight">
-                            15.2 / 20
-                        </span>
-
-                    </div>
-
-
-                    <!-- EVALUATION SUMMARY -->
-                    <div class="evaluation-summary">
-
-                        <h3>
-                            Résumé des évaluations
-                        </h3>
-
-
-                        <div class="reviewer-result">
-
-                            <div class="reviewer-info">
-
-                                <span class="reviewer-avatar">
-                                    E1
-                                </span>
-
-                                <div>
-                                    <strong>
-                                        Évaluateur 1
-                                    </strong>
-
-                                    <small>
-                                        Évaluation complète
-                                    </small>
-                                </div>
-
-                            </div>
-
-                            <strong class="reviewer-score">
-                                16 / 20
-                            </strong>
-
-                        </div>
-
-
-                        <div class="reviewer-result">
-
-                            <div class="reviewer-info">
-
-                                <span class="reviewer-avatar">
-                                    E2
-                                </span>
-
-                                <div>
-                                    <strong>
-                                        Évaluateur 2
-                                    </strong>
-
-                                    <small>
-                                        Évaluation complète
-                                    </small>
-                                </div>
-
-                            </div>
-
-                            <strong class="reviewer-score">
-                                14.4 / 20
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- FINAL DECISION -->
-                    <div class="final-decision">
-
-                        <h3>
-                            Décision finale
-                        </h3>
-
-                        <p>
-                            Sélectionnez la décision concernant cette
-                            communication.
-                        </p>
-
-
-                        <div class="decision-options">
-
-                            <label class="decision-option decision-accept">
-
-                                <input
-                                    type="radio"
-                                    name="finalDecision"
-                                    value="accepted"
-                                >
-
-                                <span class="decision-option-content">
-
-                                    <strong>
-                                        ✓ Accepter
-                                    </strong>
-
-                                    <small>
-                                        La communication est acceptée
-                                        pour l'événement.
-                                    </small>
-
-                                </span>
-
-                            </label>
-
-
-                            <label class="decision-option decision-revision-option">
-
-                                <input
-                                    type="radio"
-                                    name="finalDecision"
-                                    value="revision"
-                                >
-
-                                <span class="decision-option-content">
-
-                                    <strong>
-                                        ↻ Révision mineure
-                                    </strong>
-
-                                    <small>
-                                        L'auteur doit effectuer des
-                                        modifications avant acceptation.
-                                    </small>
-
-                                </span>
-
-                            </label>
-
-
-                            <label class="decision-option decision-reject">
-
-                                <input
-                                    type="radio"
-                                    name="finalDecision"
-                                    value="rejected"
-                                >
-
-                                <span class="decision-option-content">
-
-                                    <strong>
-                                        ✕ Refuser
-                                    </strong>
-
-                                    <small>
-                                        La communication n'est pas retenue
-                                        pour l'événement.
-                                    </small>
-
-                                </span>
-
-                            </label>
-
-                        </div>
-
-
-                        <!-- DECISION COMMENT -->
-                        <div class="form-group">
-
-                            <label for="decisionComment">
-                                Commentaire du président
-                            </label>
-
-                            <textarea
-                                id="decisionComment"
-                                name="decisionComment"
-                                rows="5"
-                                placeholder="Ajoutez éventuellement une justification ou une remarque concernant votre décision..."
-                                maxlength="2000"
-                            ></textarea>
-
-                            <div class="field-footer">
-
-                                <small>
-                                    Ce commentaire peut être utilisé
-                                    pour notifier l'auteur.
-                                </small>
-
-                                <span id="decisionCommentCounter">
-                                    0 / 2000
-                                </span>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="decision-actions">
-
-                            <button
-                                type="button"
-                                class="btn btn-secondary"
-                                id="closeDecisionPanel"
-                            >
-                                Annuler
-                            </button>
-
-                            <button
-                                type="button"
-                                class="btn btn-primary"
-                                id="confirmDecisionBtn"
-                            >
-                                Confirmer la décision
-                                <span>→</span>
-                            </button>
-
-                        </div>
-
-                    </div>
-
-                </section>
-
-
-                <!-- =========================
-                     WORKFLOW NOTICE
-                ========================== -->
-                <div class="workflow-notice">
-
-                    <div class="notice-icon">
-                        ℹ️
-                    </div>
+                    <div class="notice-icon">🔒</div>
 
                     <div>
-
-                        <h3>
-                            Processus de décision
-                        </h3>
+                        <h3>Confidentialité des évaluations</h3>
 
                         <p>
-                            La décision du président est prise à partir des
-                            évaluations scientifiques. Une fois confirmée,
-                            elle est enregistrée dans le système et peut
-                            déclencher la notification correspondante.
+                            Les commentaires confidentiels sont réservés
+                            au comité scientifique.
                         </p>
 
+                        <p>
+                            Une décision finale ne peut être enregistrée
+                            qu'après réception des évaluations requises.
+                        </p>
                     </div>
 
                 </div>
 
             </div>
-
         </section>
 
     </main>
-
-
-    <!-- =========================
-         SCRIPTS
-    ========================== -->
 
     <script src="/shared/auth.js" defer></script>
     <script src="/shared/navbar.js" defer></script>
