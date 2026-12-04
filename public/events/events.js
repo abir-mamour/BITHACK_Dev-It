@@ -94,6 +94,7 @@
         objectives: 'objectives',
         budget: 'budget_forecast',
         capacity: 'capacity',
+        callOpensOn: 'call_opens_on',
         callDeadline: 'call_deadline',
         reviewDeadline: 'review_deadline',
         authorRegistrationDeadline:
@@ -237,6 +238,17 @@
         );
     }
 
+    function warningMessages(dossier) {
+        return [
+            ...(dossier.warnings?.calendar || []).map(period =>
+                `Calendrier universitaire : ${period.label} (${date(period.starts_on)} – ${date(period.ends_on)}).`
+            ),
+            ...(dossier.warnings?.overlaps || []).map(event =>
+                `Chevauchement dans la même faculté : ${event.title} (${dates(event)}).`
+            )
+        ];
+    }
+
 
     // =========================================
     // HEADER AND FOOTER
@@ -279,24 +291,6 @@
                 });
 
             });
-
-        const profile = document.querySelector('.profile');
-
-        if (profile && !$('#eventLogout')) {
-
-            const button = element(
-                'button',
-                'secondary-button',
-                'Déconnexion'
-            );
-
-            button.id = 'eventLogout';
-            button.type = 'button';
-
-            button.addEventListener('click', logout);
-
-            profile.appendChild(button);
-        }
 
         if (!document.querySelector('.site-footer')) {
 
@@ -450,32 +444,25 @@
 
         const type = $('eventType').value;
         const select = $('eventScope');
-
         const allowed = typeScopes[type] || [];
-
-        const previous = preferred || select.value;
-
-        select.replaceChildren();
-
-        if (allowed.length !== 1) {
-            select.add(
-                new Option('Sélectionnez une portée', '')
-            );
-        }
-
-        for (const scope of allowed) {
-            select.add(
-                new Option(scopes[scope], scope)
-            );
-        }
-
-        if (allowed.includes(previous)) {
-            select.value = previous;
-        } else if (allowed.length === 1) {
+        if (preferred !== null) {
+            select.value = preferred;
+        } else if (!select.value && allowed.length === 1) {
             select.value = allowed[0];
         }
 
         updateMinimumDelay();
+        validateScope();
+    }
+
+    function validateScope() {
+        const select = $('eventScope');
+        const allowed = typeScopes[$('eventType').value];
+        const incompatible = Boolean(select.value && allowed && !allowed.includes(select.value));
+        select.setCustomValidity(incompatible
+            ? 'Portée compatible avec ce type : ' + allowed.map(scope => scopes[scope]).join(', ') + '.'
+            : '');
+        return validate(select, false);
     }
 
     function updateMinimumDelay() {
@@ -485,7 +472,7 @@
 
         text(
             'minimumDelay',
-            days
+            Number.isInteger(days)
                 ? `Délai minimum de dépôt : ${days} jours.`
                 : 'Sélectionnez la portée.'
         );
@@ -501,7 +488,7 @@
             field.value &&
             !field.checkValidity()
         ) {
-            error = 'Valeur invalide.';
+            error = field.validity.customError ? field.validationMessage : 'Valeur invalide.';
         }
 
         if (
@@ -544,14 +531,64 @@
             'Attribuée automatiquement selon votre compte';
 
         const typeSelect = $('eventType');
-
-        typeSelect.replaceChildren(
-            new Option('Sélectionnez un type', '')
-        );
-
-        for (const [value, label] of Object.entries(types)) {
-            typeSelect.add(new Option(label, value));
+        const [reference, rooms] = await Promise.allSettled([
+            apiFetch('/api/events/reference'),
+            apiFetch('/api/events/rooms' + (eventId ? '?event_id=' + encodeURIComponent(eventId) : ''))
+        ]);
+        if (rooms.status === 'fulfilled' && Array.isArray(rooms.value)) {
+            $('eventRooms').replaceChildren(...rooms.value.map(room => new Option(room.name)));
         }
+        if (reference.status === 'fulfilled' && reference.value) {
+            Object.assign(minimumDays, reference.value.minimum_days);
+            if (reference.value.types?.length) {
+                typeSelect.replaceChildren(new Option('Sélectionnez un type', ''));
+                for (const { code, label, scopes: allowed } of reference.value.types) {
+                    types[code] = label;
+                    typeScopes[code] = allowed;
+                    typeSelect.add(new Option(label, code));
+                }
+            }
+        }
+
+        const budgetItems = $('budgetItems');
+        const addBudgetButton = $('addBudgetItem');
+        function updateBudget() {
+            const amounts = [...budgetItems.querySelectorAll('[name="budget-amount"]')];
+            $('budget').readOnly = amounts.length > 0;
+            addBudgetButton.disabled = amounts.length >= 50;
+            if (amounts.length) {
+                $('budget').value = (amounts.reduce((sum, input) =>
+                    sum + Math.round(Number(input.value) * 100), 0) / 100).toFixed(2);
+            }
+        }
+        function addBudgetItem(item = {}) {
+            const row = element('div', 'budget-item-row');
+            const label = element('label', '', 'Poste');
+            const amountLabel = element('label', '', 'Montant (DA)');
+            const name = element('input');
+            const amount = element('input');
+            const remove = element('button', 'btn-secondary budget-remove', 'Retirer le poste');
+            name.name = 'budget-label';
+            name.maxLength = 150;
+            name.required = true;
+            name.value = item.label || '';
+            amount.name = 'budget-amount';
+            amount.type = 'number';
+            amount.min = '0';
+            amount.max = '999999999';
+            amount.step = '0.01';
+            amount.required = true;
+            amount.value = item.amount ?? '';
+            amount.addEventListener('input', updateBudget);
+            remove.type = 'button';
+            remove.addEventListener('click', () => { row.remove(); updateBudget(); });
+            label.append(name);
+            amountLabel.append(amount);
+            row.append(label, amountLabel, remove);
+            budgetItems.append(row);
+            updateBudget();
+        }
+        addBudgetButton.addEventListener('click', () => addBudgetItem());
 
         if (eventId) {
 
@@ -575,6 +612,7 @@
             }
 
             $('entity').value = event.entity || '';
+            for (const item of event.budget_items || []) addBudgetItem(item);
 
             updateScopes(event.scope);
 
@@ -593,14 +631,14 @@
             updateScopes();
         });
 
-        $('eventScope').addEventListener(
-            'change',
-            updateMinimumDelay
-        );
+        $('eventScope').addEventListener('change', () => {
+            updateMinimumDelay();
+            validateScope();
+        });
 
         for (const id of Object.keys(fields)) {
 
-            if (!$(id)) continue;
+            if (!$(id) || id === 'eventScope') continue;
 
             $(id).addEventListener('input', () => {
                 validate($(id));
@@ -642,6 +680,7 @@
             const start = $('startDate').value;
             const end = $('endDate').value;
             const call = $('callDeadline').value;
+            const callOpens = $('callOpensOn').value;
             const review = $('reviewDeadline').value;
 
             const authorDeadline =
@@ -656,6 +695,7 @@
 
             if (
                 (call && call > start) ||
+                (callOpens && (callOpens > start || (call && callOpens > call))) ||
                 (review && review > start) ||
                 (call && review && review < call) ||
                 (authorDeadline && authorDeadline >= start) ||
@@ -687,6 +727,14 @@
             for (const [id, key] of Object.entries(fields)) {
                 payload[key] = $(id).value.trim() || null;
             }
+            const budgetEntries = [...budgetItems.children];
+            if (budgetEntries.some(row => [...row.querySelectorAll('input')].some(input => !input.reportValidity()))) {
+                return;
+            }
+            payload.budget_items = budgetEntries.map(row => ({
+                label: row.querySelector('[name="budget-label"]').value.trim(),
+                amount: Number(row.querySelector('[name="budget-amount"]').value)
+            }));
 
             for (const key of [
                 'budget_forecast',
@@ -740,12 +788,8 @@
 
                 } else {
 
-                    message(
-                        'Brouillon enregistré sur Supabase.'
-                    );
-
                     const dossier = await getDossier();
-
+                    message(['Brouillon enregistré.', ...warningMessages(dossier)].join(' '));
                     $('entity').value =
                         dossier.event.entity || '';
                 }
@@ -914,6 +958,7 @@
             ['Objectifs', event.objectives],
             ['Budget prévisionnel', money(event.budget_forecast)],
             ['Capacité', event.capacity],
+            ['Ouverture de l’appel', date(event.call_opens_on)],
             ['Soumission', date(event.call_deadline)],
             ['Évaluation', date(event.review_deadline)],
             [
@@ -926,6 +971,12 @@
 
         for (const [label, value] of values) {
             dossierRow(card, label, value);
+        }
+        for (const item of event.budget_items || []) {
+            dossierRow(card, item.label, money(item.amount));
+        }
+        for (const warning of warningMessages(dossier)) {
+            dossierRow(card, 'Avertissement', warning);
         }
 
         const footer = container.querySelector('.site-footer');

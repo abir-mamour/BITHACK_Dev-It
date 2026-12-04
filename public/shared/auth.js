@@ -53,6 +53,27 @@ function logout() {
     window.location.href = '/shared/login.html';
 }
 
+function registrationDestination(value) {
+    if (!value) return null;
+    try {
+        const target = new URL(value, window.location.origin);
+        const paths = [
+            '/participation/registration.html', '/submissions/submit-paper.html',
+            '/evaluation/reviewer.html', '/evaluation/president.html'
+        ];
+        return target.origin === window.location.origin && paths.includes(target.pathname)
+            ? target.pathname + target.search
+            : null;
+    } catch {
+        return null;
+    }
+}
+
+function loginPath() {
+    const next = registrationDestination(window.location.href);
+    return '/shared/login.html' + (next ? '?next=' + encodeURIComponent(next) : '');
+}
+
 // Redirect according to role
 function redirectToDashboard(role) {
     if (!Object.hasOwn(dashboards, role)) {
@@ -81,6 +102,9 @@ if (toggleButton && passwordInput) {
 
 // Login
 if (loginForm) {
+    const next = registrationDestination(new URLSearchParams(window.location.search).get('next'));
+    if (next) document.getElementById('external-signup').href += '?next=' + encodeURIComponent(next);
+
     loginForm.addEventListener('submit', async (event) => {
         event.preventDefault();
 
@@ -136,7 +160,11 @@ if (loginForm) {
 
             showMessage('Connexion réussie !', 'success');
 
-            redirectToDashboard(data.user.role);
+            if (next) {
+                window.location.href = next;
+            } else {
+                redirectToDashboard(data.user.role);
+            }
 
         } catch (error) {
             clearSession();
@@ -154,7 +182,7 @@ async function apiFetch(url, options = {}) {
     const token = getToken();
 
     if (!token) {
-        logout();
+        window.location.href = loginPath();
         throw new Error('Authentification requise.');
     }
 
@@ -186,7 +214,8 @@ async function apiFetch(url, options = {}) {
     });
 
     if (response.status === 401) {
-        logout();
+        clearSession();
+        window.location.href = loginPath();
         throw new Error('Session expirée.');
     }
 
@@ -204,6 +233,31 @@ async function apiFetch(url, options = {}) {
     }
 
     return data;
+}
+
+async function downloadAuthenticatedFile(url, filename, method = 'GET') {
+    const target = new URL(url, window.location.origin);
+    if (target.origin !== window.location.origin || !target.pathname.startsWith('/api/')) {
+        throw new Error('Adresse API invalide.');
+    }
+    const response = await fetch(target, {
+        method,
+        headers: { Authorization: `Bearer ${getToken() || ''}` }
+    });
+    if (response.status === 401) {
+        logout();
+        throw new Error('Session expirée.');
+    }
+    if (!response.ok) {
+        const data = await response.json();
+        throw new Error(data.message || 'Téléchargement indisponible.');
+    }
+    const objectUrl = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
 }
 
 // Verify authentication and permissions

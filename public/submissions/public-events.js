@@ -224,6 +224,7 @@
         return Boolean(
 
             event.call_deadline &&
+            (!event.call_opens_on || event.call_opens_on <= today()) &&
 
             event.call_deadline.slice(0, 10) >= today()
 
@@ -351,252 +352,92 @@
         const search = $('searchEvent');
 
         const filter = $('callFilter');
+        const facultyFilter = $('facultyFilter');
+        const typeFilter = $('eventTypeFilter');
+        const dateFilter = $('eventDateFilter');
+        for (const faculty of [...new Set(events.map(event => event.faculty).filter(Boolean))].sort()) {
+            facultyFilter.add(new Option(faculty, faculty));
+        }
+        for (const type of new Set(events.map(event => event.type))) {
+            typeFilter.add(new Option(types[type] || type, type));
+        }
 
         setText('eventsMessage', '');
 
 
         function render() {
 
-            const query = search.value
-
-                .trim()
-
-                .toLowerCase();
-
+            const query = search.value.trim().toLocaleLowerCase('fr');
             const filtered = events.filter(event => {
-
                 const searchable = [
+                    event.title, event.location, event.faculty, event.entity,
+                    types[event.type], formats[event.format]
+                ].filter(Boolean).join(' ').toLocaleLowerCase('fr');
+                const matchesCall = filter.value === 'all' ||
+                    (filter.value === 'open' ? isOpen(event) : !isOpen(event));
 
-                    event.title,
-
-                    event.location,
-
-                    event.entity,
-
-                    types[event.type],
-
-                    formats[event.format]
-
-                ].filter(Boolean).join(' ').toLowerCase();
-
-                const matchesSearch =
-
-                    searchable.includes(query);
-
-                const matchesStatus =
-
-                    filter.value === 'all' ||
-
-                    (
-                        filter.value === 'open' &&
-                        isOpen(event)
-                    ) ||
-
-                    (
-                        filter.value === 'closed' &&
-                        !isOpen(event)
-                    );
-
-                return matchesSearch && matchesStatus;
-
+                return searchable.includes(query) && matchesCall &&
+                    (!facultyFilter.value || event.faculty === facultyFilter.value) &&
+                    (!typeFilter.value || event.type === typeFilter.value) &&
+                    (!dateFilter.value || (dateFilter.value >= event.start_date && dateFilter.value <= event.end_date));
             });
 
             list.replaceChildren();
+            const count = filtered.length;
+            setText('eventCount', `${count} manifestation${count > 1 ? 's' : ''}`);
 
-            setText(
-
-                'eventCount',
-
-                `${filtered.length} manifestation(s)`
-
-            );
-
-            if (!filtered.length) {
-
-                list.append(
-
-                    element(
-
-                        'p',
-
-                        '',
-
-                        'Aucune manifestation trouvée.'
-
-                    )
-
-                );
-
+            if (!count) {
+                list.append(element('p', 'catalogue-message',
+                    events.length ? 'Aucune manifestation ne correspond aux filtres.' : 'Aucune manifestation publiée actuellement.'
+                ));
                 return;
-
             }
 
             for (const event of filtered) {
-
-                const card = element(
-
-                    'article',
-
-                    'content-card'
-
+                const card = element('article', 'catalogue-card');
+                const status = element('div', 'catalogue-card-status');
+                const title = element('h3', '', event.title);
+                const metadata = element('dl', 'catalogue-card-meta');
+                status.append(
+                    element('span', 'catalogue-card-type', types[event.type] || event.type),
+                    element('span', isOpen(event) ? 'catalogue-call is-open' : 'catalogue-call', callStatus(event))
                 );
 
-                card.append(
+                const fields = [
+                    ['Dates', dates(event)],
+                    ['Lieu', event.location || 'Non renseigné']
+                ];
+                if (event.format) fields.push(['Format', formats[event.format] || event.format]);
+                if (event.call_deadline) fields.push(['Dépôt jusqu’au', date(event.call_deadline)]);
 
-                    element(
-
-                        'span',
-
-                        'event-type',
-
-                        types[event.type] || event.type
-
-                    ),
-
-                    element(
-
-                        'h2',
-
-                        '',
-
-                        event.title
-
-                    ),
-
-                    element(
-
-                        'p',
-
-                        '',
-
-                        `📅 ${dates(event)}`
-
-                    ),
-
-                    element(
-
-                        'p',
-
-                        '',
-
-                        `📍 ${event.location || 'Lieu non renseigné'}`
-
-                    )
-
-                );
-
-                if (event.format) {
-
-                    card.append(
-
-                        element(
-
-                            'p',
-
-                            '',
-
-                            `Format : ${formats[event.format] || event.format}`
-
-                        )
-
-                    );
-
+                for (const [label, value] of fields) {
+                    const row = element('div');
+                    row.append(element('dt', '', label), element('dd', '', value));
+                    metadata.append(row);
                 }
 
-                card.append(
-
-                    element(
-
-                        'p',
-
-                        'event-status',
-
-                        callStatus(event)
-
-                    ),
-
-                    element(
-
-                        'p',
-
-                        '',
-
-                        `Date limite : ${date(event.call_deadline)}`
-
-                    )
-
-                );
-
-                const actions = element(
-
-                    'div',
-
-                    'public-event-actions'
-
-                );
-
-                actions.style.display = 'flex';
-
-                actions.style.flexWrap = 'wrap';
-
-                actions.style.gap = '10px';
-
-                actions.style.marginTop = '16px';
-
-                actions.append(
-
-                    createLink(
-
-                        'Voir les détails →',
-
-                        detailsUrl(event.id)
-
-                    )
-
-                );
+                const actions = element('div', 'catalogue-card-actions');
+                const detailLink = element('a', 'catalogue-detail-link', 'Voir l’événement');
+                detailLink.href = detailsUrl(event.id);
+                detailLink.setAttribute('aria-label', 'Voir l’événement « ' + event.title + ' »');
+                actions.append(detailLink);
 
                 if (registrationPeriodOpen(event)) {
-
-                    actions.append(
-
-                        createLink(
-
-                            'Inscriptions et tarifs',
-
-                            detailsUrl(event.id) + '#eventRegistration',
-
-                            true
-
-                        )
-
-                    );
-
+                    const register = element('a', 'catalogue-register-link', 'Inscriptions et tarifs');
+                    register.href = detailsUrl(event.id) + '#eventRegistration';
+                    actions.append(register);
                 }
 
-                card.append(actions);
-
+                card.append(status, title, metadata, actions);
                 list.append(card);
-
             }
-
         }
 
-        search.addEventListener(
-
-            'input',
-
-            render
-
-        );
-
-        filter.addEventListener(
-
-            'change',
-
-            render
-
-        );
-
+        search.addEventListener('input', render);
+        filter.addEventListener('change', render);
+        for (const control of [facultyFilter, typeFilter, dateFilter]) {
+            control.addEventListener('change', render);
+        }
         render();
 
     }
@@ -616,17 +457,11 @@
 
                 'section',
 
-                'content-card'
+                'event-section'
 
             );
 
             section.id = 'eventRegistration';
-
-            section.style.marginTop = '24px';
-
-            section.style.marginBottom = '24px';
-
-            section.style.scrollMarginTop = '110px';
 
             const content = $('eventDetailsContent');
 
@@ -1027,6 +862,54 @@
     // PUBLIC EVENT DETAILS
     // =========================================
 
+    async function renderProgram(event) {
+        const container = $('eventProgram');
+        if (!container) return;
+        container.textContent = event.program || 'Programme non renseigné.';
+        container.style.whiteSpace = 'pre-wrap';
+
+        const endpoint = '/api/program/' + encodeURIComponent(event.id);
+        const response = await fetch(endpoint);
+        if (!response.ok) return;
+        const program = await response.json();
+        if (!program.sessions.length) return;
+
+        const time = new Intl.DateTimeFormat('fr-DZ', {
+            dateStyle: 'short', timeStyle: 'short', timeZone: 'Africa/Algiers'
+        });
+        container.replaceChildren(...program.sessions.map(session => {
+            const section = element('section', 'event-program-session');
+            section.append(element('h3', '', session.title));
+            const details = [
+                time.formatRange(new Date(session.starts_at), new Date(session.ends_at)),
+                session.room,
+                session.has_video && 'Visioconférence',
+                'Présidence : ' + session.chair
+            ].filter(Boolean);
+            section.append(element('p', '', details.join(' · ')));
+            if (session.guest_name) {
+                section.append(element('p', '',
+                    `${session.guest_name} (${session.guest_affiliation}) — ${session.guest_title}` +
+                    (session.guest_remote ? ' · À distance' : '')
+                ));
+            }
+            if (session.communications.length) {
+                const talks = element('ul');
+                for (const talk of session.communications) {
+                    const authors = talk.authors.map(author =>
+                        [author.name, author.affiliation].filter(Boolean).join(' / ')
+                    );
+                    talks.append(element('li', '', [talk.title, authors.join(', ')].filter(Boolean).join(' — ')));
+                }
+                section.append(talks);
+            }
+            return section;
+        }));
+        $('downloadProgram').href = endpoint + '/documents/program';
+        $('downloadAbstracts').href = endpoint + '/documents/abstracts';
+        $('programDownloads').hidden = false;
+    }
+
     async function initDetails() {
 
         const id = new URLSearchParams(
@@ -1308,19 +1191,18 @@
         // PROGRAM
         // =====================================
 
-        setText(
-
-            'eventProgram',
-
-            event.program || 'Programme non renseigné.'
-
-        );
-
-        if ($('eventProgram')) {
-
-            $('eventProgram').style.whiteSpace = 'pre-wrap';
-
+        const organization = event.organization || [];
+        if (organization.length) {
+            const labels = {
+                president: 'Présidence', treasurer: 'Trésorerie', logistics: 'Logistique',
+                communication: 'Communication'
+            };
+            $('eventOrganizationMembers').replaceChildren(...organization.map(member =>
+                element('li', '', [member.name, labels[member.role], member.affiliation].filter(Boolean).join(' · '))
+            ));
+            $('eventOrganization').hidden = false;
         }
+        renderProgram(event).catch(error => console.error('Programme:', error));
 
 
         // =====================================

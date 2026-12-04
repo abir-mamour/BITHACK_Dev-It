@@ -1,9 +1,10 @@
 const express = require('express');
+const { createHmac, timingSafeEqual } = require('node:crypto');
+const { createClient } = require('@supabase/supabase-js');
 const authenticate = require('../auth');
+const copyReviewPages = require('../review-pdf');
 
 const router = express.Router();
-
-router.use(authenticate);
 
 const UUID_PATTERN =
     /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -68,6 +69,66 @@ async function callRPC(req, name, params = {}) {
 
     return data;
 }
+
+function reviewDocumentClient() {
+    const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!key) return null;
+    return createClient(process.env.SUPABASE_URL, key, {
+        auth: { persistSession: false, autoRefreshToken: false }
+    });
+}
+
+function documentSignature(assignmentId, reviewerId, expires) {
+    return createHmac('sha256', process.env.SUPABASE_SERVICE_ROLE_KEY)
+        .update(`review-pdf:${assignmentId}:${reviewerId}:${expires}`).digest('hex');
+}
+
+router.get('/documents/:assignmentId', asyncRoute(async (req, res) => {
+    const { assignmentId } = req.params;
+    const { reviewer, expires, signature } = req.query;
+    const client = reviewDocumentClient();
+    if (!client) return res.status(503).json({ message: 'Service PDF indisponible.' });
+    if (!isUUID(assignmentId) || !isUUID(reviewer) || typeof expires !== 'string' ||
+        !/^\d{10}$/.test(expires) || Number(expires) <= Math.floor(Date.now() / 1000) ||
+        typeof signature !== 'string' || !/^[\da-f]{64}$/.test(signature) ||
+        !timingSafeEqual(Buffer.from(signature), Buffer.from(documentSignature(assignmentId, reviewer, expires)))) {
+        return res.status(403).json({ message: 'Lien de téléchargement invalide ou expiré.' });
+    }
+
+    const { data: path, error } = await client.rpc('reviewer_document_path', {
+        p_assignment_id: assignmentId, p_reviewer_id: reviewer
+    });
+    if (error) throw error;
+    if (!path) return res.status(404).json({ message: 'Document indisponible.' });
+    const { data, error: storageError } = await client.storage.from('submissions').download(path);
+    if (storageError) throw storageError;
+    const pdf = await copyReviewPages(await data.arrayBuffer());
+    res.set('Cache-Control', 'private, no-store');
+    res.set('Referrer-Policy', 'no-referrer');
+    return res.attachment('communication.pdf').type('application/pdf').send(Buffer.from(pdf));
+}));
+
+router.use(authenticate);
+
+router.get('/assignments/:id/document-link', asyncRoute(async (req, res) => {
+    if (!isUUID(req.params.id)) return res.status(400).json({ message: 'Identifiant invalide.' });
+    const client = reviewDocumentClient();
+    if (!client) return res.status(503).json({ message: 'Service PDF indisponible.' });
+    const { data, error } = await client.rpc('reviewer_document_path', {
+        p_assignment_id: req.params.id, p_reviewer_id: req.user.id
+    });
+    if (error) throw error;
+    if (!data) return res.status(404).json({ message: 'Document indisponible.' });
+
+    const expires = String(Math.floor(Date.now() / 1000) + 120);
+    const query = new URLSearchParams({
+        reviewer: req.user.id,
+        expires,
+        signature: documentSignature(req.params.id, req.user.id, expires)
+    });
+    res.set('Cache-Control', 'private, no-store');
+    return res.json({ url: `/api/evaluation/documents/${req.params.id}?${query}` });
+}));
 
 // Committee invitations
 router.get('/invitations', asyncRoute(async (req, res) => {
@@ -237,17 +298,26 @@ router.post(
 );
 
 // Final scientific decision
+router.post('/president/submissions/:id/remind', asyncRoute(async (req, res) => {
+    if (!isUUID(req.params.id)) return res.status(400).json({ message: 'Identifiant invalide.' });
+    const count = await callRPC(req, 'remind_submission_reviewers', { p_submission_id: req.params.id });
+    return res.json({ count });
+}));
+
 router.post(
     '/president/submissions/:id/decision',
     asyncRoute(async (req, res) => {
         const {
             decision,
-            comment = ''
+            comment = '',
+            accepted_format
         } = req.body || {};
 
         if (
             !isUUID(req.params.id) ||
             !['accept', 'reject', 'revision'].includes(decision) ||
+            (accepted_format !== undefined &&
+                (decision !== 'accept' || !['oral', 'poster'].includes(accepted_format))) ||
             typeof comment !== 'string' ||
             comment.length > 3000
         ) {
@@ -268,7 +338,8 @@ router.post(
         await callRPC(req, 'decide_submission', {
             p_submission_id: req.params.id,
             p_decision: decision,
-            p_comment: comment.trim()
+            p_comment: comment.trim(),
+            p_accepted_format: accepted_format ?? null
         });
 
         res.json({

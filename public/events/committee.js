@@ -437,11 +437,6 @@
                 || user.email
                 || 'Organisateur';
 
-            $('logoutButton').addEventListener(
-                'click',
-                () => logout()
-            );
-
             $('eventSelect').addEventListener(
                 'change',
                 event => selectEvent(event.target.value)

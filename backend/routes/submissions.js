@@ -71,13 +71,31 @@ router.get('/mine', async (req, res) => {
 });
 
 // Submit a scientific paper.
+router.get('/:id/report', async (req, res) => {
+    try {
+        if (!/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(req.params.id)) {
+            return res.status(400).json({ message: 'Identifiant invalide.' });
+        }
+        const { data, error } = await req.supabase.rpc('get_author_decision_report', {
+            p_submission_id: req.params.id
+        });
+        if (error) throw error;
+        if (!data) return res.status(404).json({ message: 'Rapport indisponible.' });
+        return res.json(data);
+    } catch (error) {
+        return handleError(res, error);
+    }
+});
+
 router.post('/', upload.single('file'), async (req, res) => {
     try {
         const {
             event_id,
             theme_id,
             title,
-            abstract
+            abstract,
+            language,
+            presentation_format
         } = req.body;
 
         let keywords;
@@ -104,6 +122,9 @@ router.post('/', upload.single('file'), async (req, res) => {
             typeof abstract !== 'string' ||
             !abstract.trim() ||
             abstract.length > 10000 ||
+            abstract.trim().split(/\s+/u).length > 300 ||
+            (language !== undefined && !['ar', 'fr', 'en'].includes(language)) ||
+            (presentation_format !== undefined && !['oral', 'poster'].includes(presentation_format)) ||
             !Array.isArray(keywords) ||
             keywords.length < 1 ||
             keywords.length > 10 ||
@@ -161,7 +182,9 @@ router.post('/', upload.single('file'), async (req, res) => {
                 p_abstract: abstract.trim(),
                 p_keywords: keywords.map(k => k.trim()),
                 p_file_path: filePath,
-                p_authors: authors
+                p_authors: authors,
+                p_language: language ?? null,
+                p_presentation_format: presentation_format ?? null
             }
         );
 

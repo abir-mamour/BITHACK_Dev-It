@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gestion du programme</title>
+    <link rel="stylesheet" href="/shared/style.css">
+    <script defer src="/shared/auth.js"></script>
+    <script defer src="/events/program.js"></script>
+</head>
+<body>
+    <main class="utility-page">
+        <p><a href="/events/organizer.html">Retour à l’espace organisateur</a></p>
+        <h1 id="program-title">Gestion du programme</h1>
+        <p id="program-status" role="status"></p>
+        <ul id="program-sessions"></ul>
+        <form id="program-form" hidden>
+            <h2 id="session-heading">Nouvelle session</h2>
+            <p><label>Titre <input name="title" maxlength="200" required></label></p>
+            <p>
+                <label>Type
+                    <select name="kind">
+                        <option value="oral">Communications orales</option>
+                        <option value="poster">Posters</option>
+                        <option value="keynote">Conférence invitée</option>
+                    </select>
+                </label>
+            </p>
+            <p><label>Début (heure d’Algérie) <input name="starts_at" type="datetime-local" required></label></p>
+            <p><label>Fin (heure d’Algérie) <input name="ends_at" type="datetime-local" required></label></p>
+            <p><label>Salle <input name="room" maxlength="200" list="program-rooms"></label>
+                <datalist id="program-rooms"></datalist></p>
+            <p><label>Lien de visioconférence <input name="video_url" type="url" maxlength="1000"></label></p>
+            <p><label>Président de séance <input name="chair" maxlength="200" required></label></p>
+            <fieldset>
+                <legend>Conférencier invité</legend>
+                <p><label>Nom <input name="guest_name" maxlength="200"></label></p>
+                <p><label>Affiliation <input name="guest_affiliation" maxlength="200"></label></p>
+                <p><label>Titre de l’intervention <input name="guest_title" maxlength="200"></label></p>
+                <p><label>E-mail <input name="guest_email" type="email" maxlength="254"></label></p>
+                <p><label><input name="guest_consent" type="checkbox"> Consentement à l’inscription obtenu</label></p>
+                <p><label><input name="guest_remote" type="checkbox"> Intervention à distance</label></p>
+            </fieldset>
+            <fieldset>
+                <legend>Communications acceptées</legend>
+                <div id="session-communications"></div>
+            </fieldset>
+            <p><label>Motif de la modification <input name="reason" maxlength="500" required></label></p>
+            <button type="submit">Enregistrer et publier</button>
+            <button type="button" id="reset-session">Nouvelle session</button>
+            <button type="button" id="delete-session" hidden>Supprimer la session</button>
+        </form>
+    </main>
+</body>
+</html>

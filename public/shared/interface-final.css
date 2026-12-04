@@ -70,7 +70,7 @@ body .dashboard-main,
 body .event-main,
 body .ubma-dashboard-content {
     position: relative !important;
-    padding-bottom: 150px !important;
+    padding-bottom: var(--footer-reserve, 150px) !important;
 }
 
 /* FULL-WIDTH FOOTER */
@@ -122,7 +122,7 @@ body > .site-footer {
     body .dashboard-main,
     body .event-main,
     body .ubma-dashboard-content {
-        padding-bottom: 170px !important;
+        padding-bottom: var(--footer-reserve, 170px) !important;
     }
 }
 

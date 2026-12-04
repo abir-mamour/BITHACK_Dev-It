@@ -688,6 +688,13 @@
             published || completed
         );
 
+        show('exportParticipantsCsv', published || completed);
+        show('exportParticipantsPdf', published || completed);
+        $('manageProgramLink').href = '/events/program.html?eventId=' + encodeURIComponent(selectedEvent.id);
+        show('manageProgramLink', published);
+        $('manageOrganizationLink').href = '/events/organization.html?eventId=' + encodeURIComponent(selectedEvent.id);
+        show('manageOrganizationLink');
+
         show('managementEventSummary');
 
         show('managementEventContent');
@@ -698,6 +705,21 @@
     // =========================================
     // EVENT SELECTION
     // =========================================
+
+    async function exportParticipants(format) {
+        const eventId = selectedEvent?.id;
+        if (!eventId) return;
+
+        notice('managementNotice');
+        try {
+            await downloadAuthenticatedFile(
+                `${API}/events/${encodeURIComponent(eventId)}/participants/export?format=${format}`,
+                `participants-${eventId}.${format}`
+            );
+        } catch (error) {
+            notice('managementNotice', error.message, 'error');
+        }
+    }
 
     async function selectEvent() {
 
@@ -1381,6 +1403,8 @@
 
             );
 
+            $('exportParticipantsCsv').addEventListener('click', () => exportParticipants('csv'));
+            $('exportParticipantsPdf').addEventListener('click', () => exportParticipants('pdf'));
             await loadEvents(user);
 
         } catch (error) {

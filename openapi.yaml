@@ -1,0 +1,370 @@
+openapi: 3.0.3
+info:
+  title: R6 — Manifestations scientifiques
+  version: 1.0.0
+  description: API R6, avec les opérations publiques, les espaces privés et le paiement CIB simulé.
+servers:
+  - url: /api
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      summary: Vérifier que le serveur répond
+      security: []
+      responses:
+        '200':
+          description: Serveur opérationnel
+  /auth/signup:
+    post:
+      summary: Créer un compte externe
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, full_name]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, format: password, minLength: 8, maxLength: 72 }
+                full_name: { type: string, maxLength: 150 }
+      responses:
+        '202': { description: Demande traitée }
+        '400': { description: Informations invalides }
+        '429': { description: Limite atteinte }
+  /public-events:
+    get:
+      summary: Consulter l’agenda public
+      security: []
+      responses:
+        '200': { description: Manifestations publiées }
+  /public-events/{id}:
+    get:
+      summary: Consulter une manifestation publiée
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: Manifestation, thèmes et comités }
+        '404': { description: Manifestation introuvable }
+  /events/reference:
+    get:
+      summary: Lire les types et délais de dépôt
+      responses:
+        '200': { description: Référentiel applicable }
+  /events/dashboard:
+    get:
+      summary: Consulter les indicateurs selon les droits du compte
+      responses:
+        '200': { description: Manifestations et agrégats autorisés }
+        '403': { description: Profil non autorisé }
+  /events/rooms:
+    get:
+      summary: Consulter le référentiel des salles de l’entité
+      parameters:
+        - name: event_id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200': { description: Liste des salles }
+  /submissions:
+    post:
+      summary: Déposer une communication
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [event_id, title, abstract, keywords, authors, file]
+              properties:
+                event_id:
+                  type: string
+                  format: uuid
+                theme_id:
+                  type: string
+                  format: uuid
+                title:
+                  type: string
+                  maxLength: 300
+                abstract:
+                  type: string
+                  maxLength: 10000
+                  description: Résumé de 300 mots au maximum.
+                language:
+                  type: string
+                  enum: [ar, fr, en]
+                presentation_format:
+                  type: string
+                  enum: [oral, poster]
+                keywords:
+                  type: string
+                  description: Tableau JSON de mots-clés.
+                authors:
+                  type: string
+                  description: Tableau JSON d’objets avec author_name, email et affiliation.
+                file:
+                  type: string
+                  format: binary
+                  description: PDF de 10 Mio au maximum.
+      responses:
+        '201':
+          description: Communication enregistrée avec son numéro.
+        '400':
+          description: Données invalides, délai dépassé ou nombre maximal de soumissions atteint.
+        '401':
+          description: Session absente ou expirée.
+  /notifications:
+    get:
+      summary: Lister ses notifications et compter les non lues
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 10000
+            default: 1
+      responses:
+        '200':
+          description: Page de 25 notifications au maximum.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, unread, hasMore]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: { type: string, format: uuid }
+                        event_id: { type: string, format: uuid, nullable: true }
+                        title: { type: string }
+                        message: { type: string }
+                        is_read: { type: boolean }
+                        created_at: { type: string, format: date-time, nullable: true }
+                        target_path: { type: string, nullable: true }
+                  unread: { type: integer }
+                  hasMore: { type: boolean }
+        '400':
+          description: Numéro de page invalide.
+        '401':
+          description: Session absente ou expirée.
+  /notifications/{id}/read:
+    patch:
+      summary: Marquer une notification personnelle comme lue
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '204':
+          description: Notification marquée comme lue.
+        '400':
+          description: Identifiant invalide.
+        '401':
+          description: Session absente ou expirée.
+        '404':
+          description: Notification introuvable pour ce compte.
+  /submissions/{id}/report:
+    get:
+      summary: Consulter le rapport anonymisé d’une décision
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: Décision et commentaires destinés aux auteurs }
+        '404': { description: Rapport indisponible pour ce compte }
+  /evaluation/assignments/{id}/document-link:
+    get:
+      summary: Créer un lien temporaire vers le PDF d’une attribution
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      responses:
+        '200': { description: URL signée valable deux minutes }
+        '404': { description: Document indisponible pour cet évaluateur }
+        '503': { description: Service PDF indisponible }
+  /program/{eventId}:
+    get:
+      summary: Consulter le programme publié
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+      responses:
+        '200': { description: Sessions et communications maintenues au programme }
+        '404': { description: Programme introuvable }
+  /program/{eventId}/manage:
+    get:
+      summary: Charger l’éditeur du programme
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+      responses:
+        '200': { description: Sessions et communications disponibles }
+        '403': { description: Accès réservé à l’organisateur }
+  /program/{eventId}/sessions:
+    put:
+      summary: Créer, modifier ou supprimer une session
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [session, reason]
+              properties:
+                id: { type: string, format: uuid }
+                reason: { type: string, maxLength: 500 }
+                session:
+                  type: object
+                  nullable: true
+                  required: [title, kind, starts_at, ends_at, chair]
+                  properties:
+                    title: { type: string }
+                    kind: { type: string, enum: [oral, poster, keynote] }
+                    starts_at: { type: string, format: date-time }
+                    ends_at: { type: string, format: date-time }
+                    room: { type: string }
+                    video_url: { type: string, format: uri }
+                    chair: { type: string }
+                    guest_name: { type: string }
+                    guest_affiliation: { type: string }
+                    guest_email: { type: string, format: email }
+                    guest_title: { type: string }
+                    guest_consent: { type: boolean }
+                    guest_remote: { type: boolean }
+                    submission_ids:
+                      type: array
+                      items: { type: string, format: uuid }
+      responses:
+        '200': { description: Session enregistrée ou supprimée }
+        '400': { description: Session invalide ou conflit détecté }
+        '403': { description: Accès réservé à l’organisateur }
+  /program/{eventId}/documents/{edition}:
+    get:
+      summary: Télécharger le programme ou le livre des résumés
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+        - name: edition
+          in: path
+          required: true
+          schema: { type: string, enum: [program, abstracts] }
+      responses:
+        '200':
+          description: Édition PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '404': { description: Édition introuvable }
+  /participation/events/{eventId}/participants/export:
+    get:
+      summary: Exporter les inscrits ou l’émargement d’une session
+      parameters:
+        - $ref: '#/components/parameters/EventId'
+        - name: format
+          in: query
+          required: true
+          schema: { type: string, enum: [csv, pdf] }
+        - name: session_id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Fichier d’export
+          content:
+            text/csv:
+              schema: { type: string }
+            application/pdf:
+              schema: { type: string, format: binary }
+        '403': { description: Compte non autorisé à exporter ces données }
+  /participation/registrations/{id}/payment/callback:
+    post:
+      summary: Recevoir le résultat du paiement CIB simulé
+      description: Un échec conserve l’inscription en attente. Une nouvelle livraison du même résultat et du même identifiant ne crée pas de transaction supplémentaire.
+      parameters:
+        - $ref: '#/components/parameters/Id'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [success, attempt_id]
+              properties:
+                success:
+                  type: boolean
+                attempt_id:
+                  type: string
+                  format: uuid
+            examples:
+              accepted:
+                value: { success: true, attempt_id: '20000000-0000-0000-0000-000000000001' }
+              declined:
+                value: { success: false, attempt_id: '20000000-0000-0000-0000-000000000002' }
+      responses:
+        '200':
+          description: Résultat de la simulation.
+        '400':
+          description: Identifiant ou résultat de simulation invalide.
+        '401':
+          description: Session absente ou expirée.
+        '403':
+          description: Inscription inaccessible à ce compte.
+        '409':
+          description: Identifiant de tentative déjà utilisé pour un autre résultat.
+  /participation/certificates/eligible:
+    get:
+      summary: Lister les attestations possibles pour le compte
+      responses:
+        '200': { description: Attestations accessibles }
+  /participation/certificates/{type}/{id}:
+    post:
+      summary: Générer une attestation vérifiable
+      parameters:
+        - $ref: '#/components/parameters/Id'
+        - name: type
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [communication_certificate, reviewer_certificate, committee_certificate, volunteer_certificate]
+      responses:
+        '200':
+          description: Attestation PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '403': { description: Compte non éligible }
+  /participation/documents/verify/{code}:
+    get:
+      summary: Vérifier un document
+      security: []
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        '200': { description: Résultat de la vérification }
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    EventId:
+      name: eventId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    Id:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid

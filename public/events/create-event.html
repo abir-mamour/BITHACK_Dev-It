@@ -211,7 +211,7 @@
                                         Portée *
                                     </label>
 
-                                    <select id="eventScope" required>
+                                    <select id="eventScope" aria-describedby="minimumDelay eventScopeMessage" required>
 
                                         <option value="">
                                             Sélectionnez une portée
@@ -234,6 +234,8 @@
                                     <small id="minimumDelay">
                                         Délai selon la portée sélectionnée.
                                     </small>
+                                    <small id="eventScopeMessage" class="error" aria-live="polite"></small>
+                                    <small>Le circuit de validation est déterminé automatiquement selon la portée et l’entité organisatrice.</small>
 
                                 </div>
 
@@ -379,10 +381,12 @@
 
                                     <input
                                         id="location"
+                                        list="eventRooms"
                                         type="text"
                                         placeholder="Université Badji Mokhtar - Annaba"
                                         required
                                     >
+                                    <datalist id="eventRooms"></datalist>
 
                                 </div>
 
@@ -425,6 +429,9 @@
                                 Budget prévisionnel
                             </h2>
 
+                            <div id="budgetItems"></div>
+                            <button type="button" id="addBudgetItem" class="btn-secondary">Ajouter un poste budgétaire</button>
+
                             <div class="form-field">
 
                                 <label for="budget">
@@ -453,6 +460,11 @@
                             </h2>
 
                             <div class="form-grid">
+
+                                <div class="form-field">
+                                    <label for="callOpensOn">Ouverture des soumissions</label>
+                                    <input id="callOpensOn" type="date">
+                                </div>
 
                                 <div class="form-field">
 

@@ -200,7 +200,11 @@
         const labels = {
             receipt: 'Reçu de paiement',
             badge: 'Badge participant',
-            attestation: 'Attestation de participation'
+            attestation: 'Attestation de participation',
+            communication_certificate: 'Attestation de communication',
+            reviewer_certificate: 'Attestation d’évaluation',
+            committee_certificate: 'Attestation de comité d’organisation',
+            volunteer_certificate: 'Attestation de bénévolat'
         };
 
         return labels[type] || type || 'Document';
@@ -858,10 +862,14 @@
                         free ||
                         $('simulationResult').value === 'success';
 
+                    const attemptKey = `cib:${registrationId}:${success}`;
+                    const attemptId = sessionStorage.getItem(attemptKey) || crypto.randomUUID();
+                    sessionStorage.setItem(attemptKey, attemptId);
                     const result = await post(
-                        `${API}/registrations/${registrationId}/payment`,
-                        { success }
+                        `${API}/registrations/${registrationId}/payment/callback`,
+                        { success, attempt_id: attemptId }
                     );
+                    sessionStorage.removeItem(attemptKey);
 
                     registration = {
                         ...registration,
@@ -1742,6 +1750,26 @@
 
                     );
 
+                    if (isDuringEvent(item)) {
+                        card.append(createButton('Voir les liens des sessions', async () => {
+                            const sessions = await apiFetch(`${API}/registrations/${item.id}/online-sessions`);
+                            const links = createElement('ul');
+                            for (const session of sessions) {
+                                const row = createElement('li');
+                                row.append(createButton(session.title, async () => {
+                                    const result = await post(`${API}/registrations/${item.id}/online-sessions/${session.id}`, {});
+                                    const href = new URL(result.url);
+                                    if (href.protocol === 'https:') window.location.href = href.href;
+                                }));
+                                links.append(row);
+                            }
+                            card.querySelector('[data-session-links]')?.remove();
+                            links.dataset.sessionLinks = '';
+                            if (!links.children.length) links.append(createElement('li', '', 'Aucun lien de session disponible.'));
+                            card.append(links);
+                        }));
+                    }
+
                 } else if (isDuringEvent(item)) {
 
                     card.append(
@@ -2084,9 +2112,11 @@
             const requestVersion =
                 ++participantRequestVersion;
 
-            const data = await apiFetch(
-                `${API}/events/${eventId}/participants`
-            );
+            const [data, programResponse] = await Promise.all([
+                apiFetch(`${API}/events/${eventId}/participants`),
+                fetch('/api/program/' + encodeURIComponent(eventId))
+            ]);
+            const program = programResponse.ok ? await programResponse.json() : null;
 
             if (
                 selectedEvent?.id !== eventId ||
@@ -2096,6 +2126,14 @@
             }
 
             participants = asArray(data);
+            const session = $('checkInSession');
+            const previous = session.dataset.eventId === eventId ? session.value : '';
+            session.dataset.eventId = eventId;
+            session.replaceChildren(
+                new Option('Accueil de la manifestation', ''),
+                ...(program?.sessions || []).map(item => new Option(item.title, item.id))
+            );
+            if ([...session.options].some(option => option.value === previous)) session.value = previous;
 
             renderStats();
 
@@ -2170,6 +2208,7 @@
             }
 
             const eventId = selectedEvent.id;
+            const sessionId = $('checkInSession').value || undefined;
 
             processing = true;
 
@@ -2192,13 +2231,14 @@
                     `${API}/attendance/check-in`,
                     {
                         event_id: eventId,
-                        registration_code: code
+                        registration_code: code,
+                        session_id: sessionId
                     }
                 );
 
                 setText(
                     'checkInResultTitle',
-                    result.already_checked_in
+                    result.already_checked_in && !result.session_checked_at
                         ? 'Présence déjà enregistrée'
                         : 'Présence enregistrée'
                 );
@@ -2210,7 +2250,7 @@
 
                 setText(
                     'checkInTime',
-                    formatDateTime(result.attended_at)
+                    formatDateTime(result.session_checked_at || result.attended_at)
                 );
 
                 setText(

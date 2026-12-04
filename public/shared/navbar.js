@@ -31,23 +31,23 @@
         brand.append(logo, title);
 
         const navigation = document.createElement('nav');
-
-        navigation.className = 'profile';
+        navigation.className = 'ubma-header-actions';
         navigation.setAttribute('aria-label', 'Navigation principale');
 
         const events = document.createElement('a');
 
         events.href = '/submissions/index.html';
         events.textContent = 'Manifestations';
-        events.className = 'secondary-button';
+        events.className = 'ubma-header-button';
 
         const account = document.createElement('a');
 
         account.href = '/shared/login.html';
         account.textContent = 'Mon espace';
-        account.className = 'secondary-button';
+        account.className = 'ubma-header-button';
 
-        navigation.append(events, account);
+        navigation.append(events);
+        if (!sessionStorage.getItem('access_token')) navigation.append(account);
 
         container.replaceChildren(brand, navigation);
     }

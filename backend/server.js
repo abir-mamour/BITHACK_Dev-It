@@ -146,6 +146,36 @@ app.get('/api/health', (req, res) => {
 // AUTHENTICATION
 // =========================================
 
+app.post('/api/auth/signup', async (req, res) => {
+    const { email, password, full_name } = req.body || {};
+    if (typeof email !== 'string' || email.length > 254 ||
+        !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ||
+        typeof password !== 'string' || password.length < 8 || password.length > 72 ||
+        typeof full_name !== 'string' || !full_name.trim() || full_name.length > 150) {
+        return res.status(400).json({ message: 'Vérifiez le nom, l’adresse e-mail et le mot de passe.' });
+    }
+
+    const client = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
+        auth: { persistSession: false, autoRefreshToken: false }
+    });
+    const { error } = await client.auth.signUp({
+        email: email.trim(),
+        password,
+        options: { data: { full_name: full_name.trim() } }
+    });
+
+    if (error && error.code !== 'user_already_exists') {
+        return res.status(error.status === 429 ? 429 : 400).json({
+            message: error.status === 429
+                ? 'Trop de tentatives. Réessayez dans quelques instants.'
+                : 'Inscription impossible. Vérifiez l’adresse et le mot de passe.'
+        });
+    }
+    return res.status(202).json({
+        message: 'Vous pouvez maintenant vous connecter. Si une confirmation est requise, consultez votre messagerie.'
+    });
+});
+
 app.post('/api/auth/login', async (req, res) => {
 
     try {
@@ -336,6 +366,9 @@ app.use(
     require('./routes/invitations')
 );
 
+app.use('/api/notifications', require('./routes/notifications'));
+app.use('/api/program', require('./routes/program'));
+
 
 // Public events
 
@@ -381,8 +414,11 @@ app.use((error, req, res, next) => {
 // START SERVER
 // =========================================
 
-app.listen(PORT, () => {
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+        require('./notification-email')();
+    });
+}
 
-    console.log(`Server running on http://localhost:${PORT}`);
-
-});
+module.exports = app;

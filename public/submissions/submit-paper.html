@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/submissions/submissions.css">
     <link rel="stylesheet" href="/shared/layout.css">
     <link rel="stylesheet" href="/shared/interface-final.css">
+    <link rel="stylesheet" href="/submissions/submit-paper.css">
 
     <script src="/shared/auth.js" defer></script>
     <script src="/shared/navbar.js" defer></script>
@@ -22,7 +23,7 @@
 
 </head>
 
-<body class="ubma-layout">
+<body class="ubma-layout paper-page">
 
     <!-- FIXED HEADER -->
 
@@ -50,10 +51,6 @@
                     <span>Soumission</span>
 
                 </div>
-
-                <span class="event-badge">
-                    SOUMISSION
-                </span>
 
                 <h1>Soumettre une communication</h1>
 
@@ -104,8 +101,6 @@
                             <section class="form-section">
 
                                 <div class="form-section-title">
-
-                                    <span>01</span>
 
                                     <div>
 
@@ -176,7 +171,7 @@
                                         </small>
 
                                         <small id="abstractCounter">
-                                            0 / 10000
+                                            0 / 300 mots
                                         </small>
 
                                     </div>
@@ -186,6 +181,25 @@
 
                                 <div class="form-group">
 
+                                    <label for="submissionLanguage">Langue *</label>
+                                    <select id="submissionLanguage" name="language" required>
+                                        <option value="">S?lectionner une langue</option>
+                                        <option value="ar">Arabe</option>
+                                        <option value="fr">Fran?ais</option>
+                                        <option value="en">Anglais</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="presentationFormat">Format souhait? *</label>
+                                    <select id="presentationFormat" name="presentation_format" required>
+                                        <option value="">S?lectionner un format</option>
+                                        <option value="oral">Oral</option>
+                                        <option value="poster">Poster</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
                                     <label for="keywords">
                                         Mots-clés *
                                     </label>
@@ -213,8 +227,6 @@
                             <section class="form-section">
 
                                 <div class="form-section-title">
-
-                                    <span>02</span>
 
                                     <div>
 
@@ -346,8 +358,6 @@
 
                                 <div class="form-section-title">
 
-                                    <span>03</span>
-
                                     <div>
 
                                         <h3>Document scientifique</h3>
@@ -370,22 +380,7 @@
 
                                 <div class="file-upload">
 
-                                    <div class="file-upload-icon">
-                                        📄
-                                    </div>
-
-                                    <h3>Déposez votre fichier ici</h3>
-
-                                    <p>
-                                        ou sélectionnez un fichier PDF
-                                    </p>
-
-                                    <label for="paperFile"
-                                           class="btn btn-secondary">
-
-                                        Choisir un fichier
-
-                                    </label>
+                                    <label for="paperFile">Déposez ou sélectionnez votre PDF</label>
 
                                     <input
                                         type="file"
@@ -416,8 +411,6 @@
                             <section class="form-section">
 
                                 <div class="form-section-title">
-
-                                    <span>04</span>
 
                                     <div>
 
@@ -465,6 +458,10 @@
 
                                     </label>
 
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="anonymousPaper" required>
+                                    <label for="anonymousPaper">J’ai retiré les noms et affiliations du contenu du PDF.</label>
                                 </div>
 
                             </section>

@@ -38,10 +38,14 @@ router.get('/:id', async (req, res) => {
             });
         }
 
-        const { data, error } = await supabase.rpc(
-            'get_public_event',
-            { p_event_id: id }
-        );
+        const [event, organization, details] = await Promise.all([
+            supabase.rpc('get_public_event', { p_event_id: id }),
+            supabase.rpc('public_organization_members', { p_event_id: id }),
+            supabase.from('public_events').select('format, scope, faculty, author_registration_deadline, call_opens_on')
+                .eq('id', id).maybeSingle()
+        ]);
+        const { data } = event;
+        const error = event.error || organization.error || details.error;
 
         if (error) throw error;
 
@@ -51,7 +55,7 @@ router.get('/:id', async (req, res) => {
             });
         }
 
-        res.json(data);
+        res.json({ ...data, ...details.data, organization: organization.data });
 
     } catch (error) {
         console.error('Public event:', error.message);

@@ -74,68 +74,69 @@ $('submissionSuccess').style.display = 'none';
 $('email').value = user.email;
 $('email').readOnly = true;
 
-submit.disabled = true;
+        submit.disabled = true;
 
-if (!uuidPattern.test(eventId || '')) {
-    showMessage('Veuillez sélectionner une manifestation.', true);
-    return;
-}
+        if (!uuidPattern.test(eventId || '')) {
+            showMessage('Veuillez sélectionner une manifestation.', true);
+            return;
+        }
 
-const response = await fetch(
-    `/api/public-events/${encodeURIComponent(eventId)}`
-);
+        const response = await fetch(
+            `/api/public-events/${encodeURIComponent(eventId)}`
+        );
 
-const event = await response.json();
+        const event = await response.json();
 
-if (!response.ok) {
-    showMessage(event.message || 'Manifestation introuvable.', true);
-    return;
-}
+        if (!response.ok) {
+            showMessage(event.message || 'Manifestation introuvable.', true);
+            return;
+        }
 
-function eventDate(value) {
-    return value
-        ? new Date(`${value}T00:00:00Z`).toLocaleDateString(
-            'fr-FR', { timeZone: 'UTC' }
-        )
-        : 'Non définie';
-}
+        function eventDate(value) {
+            return value
+                ? new Date(`${value}T00:00:00Z`).toLocaleDateString(
+                    'fr-FR', { timeZone: 'UTC' }
+                )
+                : 'Non définie';
+        }
 
-$('submissionEventTitle').textContent = event.title;
-$('sidebarEventTitle').textContent = event.title;
-$('sidebarEventLocation').textContent = event.location;
+        $('submissionEventTitle').textContent = event.title;
+        $('sidebarEventTitle').textContent = event.title;
+        $('sidebarEventLocation').textContent = event.location;
 
-$('sidebarEventDates').textContent =
-    `${eventDate(event.start_date)} — ${eventDate(event.end_date)}`;
+        $('sidebarEventDates').textContent =
+            `${eventDate(event.start_date)} — ${eventDate(event.end_date)}`;
 
-$('sidebarDeadline').textContent =
-    eventDate(event.call_deadline);
+        $('sidebarDeadline').textContent =
+            eventDate(event.call_deadline);
 
-$('eventHelpLink').href =
-    `/submissions/event-details.html?id=${encodeURIComponent(eventId)}`;
+        $('eventHelpLink').href =
+            `/submissions/event-details.html?id=${encodeURIComponent(eventId)}`;
 
-const themeSelect = $('themeId');
+        const themeSelect = $('themeId');
 
-for (const theme of event.themes) {
-    const option = element('option', '', theme.title);
-    option.value = theme.id;
-    themeSelect.append(option);
-}
+        for (const theme of event.themes) {
+            const option = element('option', '', theme.title);
+            option.value = theme.id;
+            themeSelect.append(option);
+        }
 
-themeSelect.required = event.themes.length > 0;
+        themeSelect.required = event.themes.length > 0;
 
-const today = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Africa/Algiers',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit'
-}).format(new Date());
+        const today = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Africa/Algiers',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).format(new Date());
 
-if (!event.call_deadline || event.call_deadline < today) {
-    showMessage('Les soumissions sont fermées.', true);
-    return;
-}
+        if (!event.call_deadline || event.call_deadline < today ||
+            (event.call_opens_on && event.call_opens_on > today)) {
+            showMessage('Les soumissions sont fermées.', true);
+            return;
+        }
 
-submit.disabled = false;
+        submit.disabled = false;
 
         const abstract = $('abstract');
         const authorsContainer = $('additionalAuthors');
@@ -143,7 +144,10 @@ submit.disabled = false;
 
         function updateCounter() {
             $('abstractCounter').textContent =
-                `${abstract.value.length} / ${abstract.maxLength}`;
+                `${abstract.value.trim() ? abstract.value.trim().split(/\s+/u).length : 0} / 300 mots`;
+            abstract.setCustomValidity(abstract.value.trim().split(/\s+/u).length > 300
+                ? 'Le r?sum? ne doit pas d?passer 300 mots.'
+                : '');
         }
 
         abstract.addEventListener('input', updateCounter);
@@ -327,9 +331,12 @@ submit.disabled = false;
 
             payload.append('event_id', eventId);
 
-            if (themeId) {
-                payload.append('theme_id', themeId);
+            if (themeSelect.value) {
+                payload.append('theme_id', themeSelect.value);
             }
+
+            payload.append('language', $('submissionLanguage').value);
+            payload.append('presentation_format', $('presentationFormat').value);
 
             payload.append('title', $('title').value.trim());
             payload.append('abstract', abstract.value.trim());
@@ -438,6 +445,26 @@ submit.disabled = false;
             );
 
             content.append(title, information, tracking);
+
+            if (submission.decision) {
+                const report = element('section', 'details-section');
+                const body = element('div', '', 'Chargement…');
+                report.append(element('h3', '', 'Rapport d’évaluation anonymisé'), body);
+                content.append(report);
+                apiFetch(`${API}/${encodeURIComponent(submission.id)}/report`).then(result => {
+                    body.replaceChildren();
+                    if (result.decision === 'accept' && result.accepted_format) {
+                        body.append(element('p', '', 'Format accepté : ' + result.accepted_format));
+                    }
+                    if (result.comment) body.append(element('p', '', result.comment));
+                    for (const [index, review] of result.reviews.entries()) {
+                        body.append(
+                            element('h4', '', 'Évaluation ' + (index + 1)),
+                            element('p', '', review.comment || 'Aucun commentaire.')
+                        );
+                    }
+                }).catch(error => { body.textContent = error.message; });
+            }
 
             if (submission.status === 'accepted') {
                 const link = element(
@@ -573,7 +600,7 @@ submit.disabled = false;
 
         } catch (error) {
             main.replaceChildren(
-                element('p', '', error.message)
+                element('p', isForm ? 'paper-page-error' : '', error.message)
             );
 
             main.hidden = false;

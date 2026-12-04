@@ -1,0 +1,217 @@
+.paper-page .form-hero {
+    background: #e6eff6;
+    border-bottom: 1px solid var(--border);
+}
+
+.paper-page .container {
+    width: min(72rem, 100% - 2rem);
+    margin-inline: auto;
+}
+
+.paper-page .form-hero .container {
+    padding-block: clamp(1.5rem, 4vw, 3rem);
+}
+
+.paper-page .breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+    font-size: 0.88rem;
+}
+
+.paper-page a:not(.secondary-button, .btn-primary) {
+    color: var(--primary-light);
+}
+
+.paper-page .form-hero h1 {
+    color: var(--primary);
+    font-size: clamp(1.7rem, 4vw, 2.8rem);
+    line-height: 1.15;
+}
+
+#submissionEventTitle {
+    margin-top: 0.55rem;
+    font-size: 1.05rem;
+}
+
+.paper-page .submission-form-section {
+    padding-block: clamp(1rem, 4vw, 2.75rem);
+}
+
+.paper-page .form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem);
+    align-items: start;
+    gap: 1.25rem;
+}
+
+.paper-page .form-card,
+.paper-page .sidebar-card,
+.paper-page .success-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: clamp(1rem, 3vw, 1.6rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.paper-page .form-header h2,
+.paper-page .form-section-title h3,
+.paper-page .sidebar-card h3,
+.paper-page .success-card h2 {
+    color: var(--primary);
+}
+
+.paper-page .required-note {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: 0.85rem;
+}
+
+.paper-page .form-section {
+    margin-top: 1.35rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--border);
+}
+
+.paper-page .form-section-title {
+    margin-bottom: 0.9rem;
+}
+
+.paper-page .form-layout label {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.paper-page .form-group {
+    min-width: 0;
+    margin-bottom: 0.85rem;
+}
+
+.paper-page .form-group :is(input, textarea, select) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    margin-top: 0.3rem;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid #a9bac9;
+    border-radius: 0.45rem;
+    color: var(--text);
+    background: #fff;
+    font: inherit;
+}
+
+.paper-page .form-group textarea {
+    resize: vertical;
+}
+
+.paper-page .form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.paper-page .field-footer,
+.paper-page .author-card-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.75rem;
+}
+
+.paper-page .author-card,
+.paper-page .file-upload {
+    margin-block: 0.75rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    background: var(--surface);
+}
+
+.paper-page .file-upload {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    border: 1px dashed #7297b2;
+}
+
+.paper-page input::file-selector-button {
+    padding: 0.5rem 0.7rem;
+    margin-inline-end: 0.65rem;
+    border: 1px solid #a9bac9;
+    border-radius: 0.45rem;
+    background: #fff;
+    color: var(--primary);
+    cursor: pointer;
+}
+
+.paper-page .checkbox-group {
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    margin-top: 0.55rem;
+}
+
+.paper-page .form-actions,
+.paper-page .success-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 1.25rem;
+}
+
+.paper-page .form-sidebar {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.paper-page .sidebar-info {
+    margin-top: 0.7rem;
+}
+
+.paper-page .deadline-card {
+    border-color: #d5ba77;
+    background: #fff9e9;
+}
+
+.paper-page .success-card {
+    width: min(100% - 2rem, 38rem);
+    margin: 2rem auto;
+}
+
+.paper-page-error {
+    width: min(100% - 2rem, 72rem);
+    margin: 1.5rem auto;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    background: #fff;
+    color: var(--danger);
+}
+
+.paper-page :is(a, button, input, textarea, select):focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 3px;
+}
+
+.paper-page button:disabled {
+    opacity: 0.60;
+    cursor: default;
+}
+
+@media (max-width: 48rem) {
+    .paper-page .form-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 34rem) {
+    .paper-page .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

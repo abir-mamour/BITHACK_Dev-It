@@ -225,7 +225,7 @@
                 if (item.status === 'pending') {
                     for (const [label, response] of [
                         ['Accepter', 'accepted'],
-                        ['Décliner', 'declined']
+                        ['Déclarer un conflit', 'declined']
                     ]) {
                         actions.append(button(label, async () => {
                             await request(
@@ -339,12 +339,20 @@
         document.querySelector('.deadline-card strong')
             .textContent = date(data.due_date);
 
-        // Private PDF integration is not available yet.
         const pdfButton = $('viewPaperBtn');
 
         pdfButton.removeAttribute('href');
-        pdfButton.textContent = 'PDF indisponible';
-        pdfButton.setAttribute('aria-disabled', 'true');
+        pdfButton.replaceWith(button('Télécharger le PDF', async () => {
+            const { url } = await request(`/assignments/${data.assignment_id}/document-link`);
+            await downloadAuthenticatedFile(url, 'communication.pdf');
+        }));
+        if (!completed) {
+            form.before(button('Déclarer un conflit d’intérêt', async () => {
+                if (!confirm('Déclarer le conflit et rendre cette attribution ?')) return;
+                await request(`/assignments/${data.assignment_id}`, 'PATCH', { response: 'declined' });
+                location.href = '/evaluation/reviewer.html';
+            }, true));
+        }
 
         document.querySelector('.document-info strong')
             .textContent = 'Document scientifique';
@@ -642,6 +650,13 @@
                     item.completed_reviews >= item.required_reviews &&
                     item.completed_reviews === item.assigned_reviews;
 
+                if (item.status === 'under_review' && item.assigned_reviews > item.completed_reviews) {
+                    actions.append(button('Relancer les évaluateurs', async () => {
+                        const result = await request(`/president/submissions/${item.id}/remind`, 'POST');
+                        message(result.count ? `${result.count} évaluateur(s) relancé(s).` : 'Aucune nouvelle relance.');
+                    }, true));
+                }
+
                 if (ready) {
                     const comment = element('textarea');
 
@@ -651,7 +666,12 @@
 
                     actions.append(comment);
 
-                    for (const [value, label] of Object.entries(decisions)) {
+                    for (const [value, label, acceptedFormat] of [
+                        ['accept', 'Accepter en oral', 'oral'],
+                        ['accept', 'Accepter en poster', 'poster'],
+                        ['revision', decisions.revision],
+                        ['reject', decisions.reject]
+                    ]) {
                         actions.append(button(label, async () => {
                             if (
                                 value !== 'accept' &&
@@ -671,6 +691,7 @@
                                 'POST',
                                 {
                                     decision: value,
+                                    accepted_format: acceptedFormat,
                                     comment: comment.value.trim()
                                 }
                             );

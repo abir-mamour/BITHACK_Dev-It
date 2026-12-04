@@ -2,6 +2,64 @@
 
 (function () {
 
+    function installAccountControls(header) {
+        if (!sessionStorage.getItem('access_token')) return;
+
+        let actions = header.querySelector('.ubma-header-actions');
+        if (!actions) {
+            actions = document.createElement('div');
+            actions.className = 'ubma-header-actions';
+            (header.querySelector('.profile') || header).append(actions);
+        }
+        if (actions.querySelector('.ubma-account-menu')) return;
+
+        const menu = document.createElement('details');
+        const summary = document.createElement('summary');
+        const linksList = document.createElement('ul');
+        menu.className = 'ubma-account-menu';
+        summary.className = 'ubma-header-button';
+        summary.textContent = 'Outils';
+        const links = [
+            ['Notifications', '/shared/notifications.html'],
+            ['Attestations', '/shared/certificates.html']
+        ];
+        const role = typeof getCurrentUser === 'function' ? getCurrentUser()?.role : null;
+        if (header.id === 'navbar' && typeof dashboards !== 'undefined' && Object.hasOwn(dashboards, role)) {
+            links.unshift(['Mon espace', dashboards[role]]);
+        }
+        if (['organizer', 'dean', 'rector'].includes(document.body.dataset.page)) {
+            links.push(['Agenda et indicateurs', '/events/reporting.html']);
+        }
+        for (const [label, href] of links) {
+            const item = document.createElement('li');
+            const link = document.createElement('a');
+            link.href = href;
+            link.textContent = label;
+            item.append(link);
+            linksList.append(item);
+        }
+        menu.append(summary, linksList);
+        menu.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && menu.open) {
+                menu.open = false;
+                summary.focus();
+            }
+        });
+        document.addEventListener('click', event => {
+            if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+        actions.append(menu);
+
+        if (typeof logout === 'function') {
+            const signOut = document.createElement('button');
+            signOut.type = 'button';
+            signOut.className = 'ubma-header-button ubma-sign-out';
+            signOut.textContent = 'Déconnexion';
+            signOut.addEventListener('click', logout);
+            actions.append(signOut);
+        }
+    }
+
     function initLayout() {
 
         if (document.body.dataset.layoutInitialized) {
@@ -41,6 +99,8 @@
             document.body.classList.add('ubma-layout');
 
             header.classList.add('ubma-fixed-header');
+
+            installAccountControls(header);
 
             function updateHeaderHeight() {
 
@@ -363,8 +423,31 @@
         const footer = document.querySelector('.site-footer');
 
         if (footer && footer.parentElement) {
+            if (!footer.querySelector('.site-footer-contact')) {
+                const contact = document.createElement('address');
+                contact.className = 'site-footer-contact';
+                for (const [label, href] of [
+                    ['contact@univ-annaba.dz', 'mailto:contact@univ-annaba.dz'],
+                    ['+213 38 57 02 05', 'tel:+21338570205']
+                ]) {
+                    const link = document.createElement('a');
+                    link.href = href;
+                    link.textContent = label;
+                    contact.append(link);
+                }
+                footer.append(contact);
+            }
 
             const parent = footer.parentElement;
+            if (parent.matches('.dashboard-main, .event-main, .ubma-dashboard-content') && 'ResizeObserver' in window) {
+                const reserveFootroom = () => {
+                    if (footer.offsetHeight) {
+                        parent.style.setProperty('--footer-reserve', (footer.offsetHeight + 32) + 'px');
+                    }
+                };
+                new ResizeObserver(reserveFootroom).observe(footer);
+                reserveFootroom();
+            }
 
             const observer = new MutationObserver(() => {
 

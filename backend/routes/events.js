@@ -93,6 +93,37 @@ router.get('/public/:slug', async (req, res) => {
 
 router.use(authenticate);
 
+router.get('/reference', async (req, res) => {
+    const { data, error } = await req.supabase.rpc('get_event_reference');
+    if (error) return handleError(res, error);
+    return res.json(data);
+});
+router.put('/reference/minimum-days', authorize('rectorat'), async (req, res) => {
+    const { scope, days } = req.body || {};
+    if (!['local', 'national', 'international'].includes(scope) || !Number.isInteger(days)) {
+        return res.status(400).json({ message: 'Portée ou délai invalide.' });
+    }
+    const { error } = await req.supabase.rpc('set_event_minimum_days', { p_scope: scope, p_days: days });
+    if (error) return handleError(res, error);
+    return res.sendStatus(204);
+});
+
+router.get('/dashboard', authorize(...organizerRoles), async (req, res) => {
+    const { data, error } = await req.supabase.rpc('get_event_dashboard');
+    if (error) return handleError(res, error);
+    return res.json(data);
+});
+
+router.get('/rooms', authorize(...organizerRoles), async (req, res) => {
+    const eventId = req.query.event_id;
+    if (eventId !== undefined &&
+        (typeof eventId !== 'string' || !/^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i.test(eventId))) {
+        return res.status(400).json({ message: 'Manifestation invalide.' });
+    }
+    const { data, error } = await req.supabase.rpc('list_event_rooms', { p_event_id: eventId ?? null });
+    if (error) return handleError(res, error);
+    return res.json(data);
+});
 
 // Retrieve authorized events.
 
@@ -230,14 +261,14 @@ router.post(
 // Retrieve an event dossier.
 
 router.get('/:id', async (req, res) => {
-    const { data, error } = await req.supabase
-        .rpc('get_event_dossier', {
-            p_event_id: req.params.id
-        });
-
+    const parameters = { p_event_id: req.params.id };
+    const [dossier, warnings] = await Promise.all([
+        req.supabase.rpc('get_event_dossier', parameters),
+        req.supabase.rpc('event_calendar_warnings', parameters)
+    ]);
+    const error = warnings.error || dossier.error;
     if (error) return handleError(res, error);
-
-    res.json(data);
+    return res.json({ ...dossier.data, warnings: warnings.data });
 });
 
 module.exports = router;
