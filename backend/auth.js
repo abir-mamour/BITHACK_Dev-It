@@ -1,16 +1,21 @@
 const supabase = require('./database');
+const { createUserClient } = require('./database');
 
 async function authenticate(req, res, next) {
     try {
-        const token = req.headers.authorization?.split(' ')[1];
+        const authorization = req.headers.authorization || '';
+        const match = authorization.match(/^Bearer\s+(\S+)$/i);
 
-        if (!token) {
+        if (!match) {
             return res.status(401).json({
                 message: 'Authentification requise'
             });
         }
 
-        const { data, error } = await supabase.auth.getUser(token);
+        const token = match[1];
+
+        const { data, error } =
+            await supabase.auth.getUser(token);
 
         if (error || !data.user) {
             return res.status(401).json({
@@ -18,14 +23,58 @@ async function authenticate(req, res, next) {
             });
         }
 
+        // Authenticated Supabase client
+        req.supabase = createUserClient(token);
         req.user = data.user;
+
+        // Retrieve the user's profile
+        const { data: profile, error: profileError } =
+            await req.supabase
+                .from('profiles')
+                .select('id, global_role')
+                .eq('id', req.user.id)
+                .maybeSingle();
+
+        if (profileError) {
+            console.error(profileError.message);
+
+            return res.status(500).json({
+                message: 'Erreur de récupération du profil'
+            });
+        }
+
+        if (!profile) {
+            return res.status(403).json({
+                message: 'Profil utilisateur introuvable'
+            });
+        }
+
+        req.profile = profile;
+        req.role = profile.global_role;
+
         next();
 
     } catch (error) {
-        res.status(500).json({
+        console.error(error.message);
+
+        return res.status(500).json({
             message: 'Erreur serveur'
         });
     }
 }
 
+// Restrict routes to authorized roles
+function authorize(...roles) {
+    return (req, res, next) => {
+        if (!req.role || !roles.includes(req.role)) {
+            return res.status(403).json({
+                message: 'Accès non autorisé'
+            });
+        }
+
+        next();
+    };
+}
+
 module.exports = authenticate;
+module.exports.authorize = authorize;
