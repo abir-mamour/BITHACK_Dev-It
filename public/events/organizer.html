@@ -4,33 +4,112 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tableau de bord | Manifestations scientifiques</title>
+
   <link rel="stylesheet" href="events.css">
+
+  <script src="/shared/auth.js" defer></script>
   <script src="events.js" defer></script>
 </head>
+
 <body data-page="organizer">
-  <p class="demo-notice">Mode démonstration locale — données non synchronisées avec Supabase.</p>
+
+  <p class="demo-notice">
+    Mode démonstration locale — données non synchronisées avec Supabase.
+  </p>
+
   <header class="dashboard-header">
-    <div class="logo-area"><div class="dashboard-logo">MS</div><div class="platform-name">Manifestations scientifiques</div></div>
-    <div class="profile"><div class="profile-role">Espace organisateur</div></div>
+    <div class="logo-area">
+      <div class="dashboard-logo">MS</div>
+      <div class="platform-name">
+        Manifestations scientifiques
+      </div>
+    </div>
+
+    <div class="profile">
+      <div class="profile-role">Espace organisateur</div>
+    </div>
   </header>
+
   <div class="dashboard-body">
+
     <aside class="sidebar">
       <nav class="menu" aria-label="Navigation">
-        <a class="menu-item active" href="organizer.html" aria-current="page">Tableau de bord</a>
-        <a class="menu-item" href="#events">Mes événements</a>
-        <a class="menu-item" href="create-event.html">Nouvel événement</a>
-        <a class="menu-item" href="committee.html">Comité scientifique</a>
+
+        <a class="menu-item active"
+           href="organizer.html"
+           aria-current="page">
+          Tableau de bord
+        </a>
+
+        <a class="menu-item" href="#events">
+          Mes événements
+        </a>
+
+        <a class="menu-item" href="create-event.html">
+          Nouvel événement
+        </a>
+
+        <a class="menu-item" href="committee.html">
+          Comité scientifique
+        </a>
+
       </nav>
     </aside>
+
     <main class="dashboard-main">
-      <section class="welcome"><h1>Tableau de bord</h1><p>Gérez vos manifestations scientifiques depuis cet espace.</p></section>
-      <section class="stats" aria-label="Statistiques">
-        <div class="stat-card"><div class="stat-icon">◫</div><div><div class="stat-number" id="totalCount">0</div><div class="stat-label">Événements</div></div></div>
-        <div class="stat-card"><div class="stat-icon">✓</div><div><div class="stat-number" id="approvedCount">0</div><div class="stat-label">Événements validés</div></div></div>
-        <div class="stat-card"><div class="stat-icon">◷</div><div><div class="stat-number" id="pendingCount">0</div><div class="stat-label">En attente de validation</div></div></div>
+
+      <section class="welcome">
+        <h1>Tableau de bord</h1>
+        <p>
+          Gérez vos manifestations scientifiques depuis cet espace.
+        </p>
       </section>
-      <section class="events-section" id="events"><h2>Mes événements</h2><div id="eventList" aria-live="polite"></div><a class="propose-btn" href="create-event.html">+ Proposer un événement</a></section>
+
+      <section class="stats" aria-label="Statistiques">
+
+        <div class="stat-card">
+          <div class="stat-icon">◫</div>
+          <div>
+            <div class="stat-number" id="totalCount">0</div>
+            <div class="stat-label">Événements</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">✓</div>
+          <div>
+            <div class="stat-number" id="approvedCount">0</div>
+            <div class="stat-label">Événements validés</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">◷</div>
+          <div>
+            <div class="stat-number" id="pendingCount">0</div>
+            <div class="stat-label">
+              En attente de validation
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <section class="events-section" id="events">
+
+        <h2>Mes événements</h2>
+
+        <div id="eventList" aria-live="polite"></div>
+
+        <a class="propose-btn" href="create-event.html">
+          + Proposer un événement
+        </a>
+
+      </section>
+
     </main>
+
   </div>
+
 </body>
 </html>
