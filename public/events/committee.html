@@ -1,32 +1,50 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
+
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Comité scientifique | Manifestations scientifiques</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
+    <title>Comité scientifique | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
     <link rel="stylesheet" href="/events/events.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
 
     <script src="/shared/auth.js" defer></script>
     <script src="/events/committee.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
 </head>
 
-<body>
+<body class="ubma-layout">
 
-    <header class="dashboard-header">
+    <!-- FIXED HEADER -->
+
+    <header class="dashboard-header ubma-fixed-header">
+
         <div class="logo-area">
-            <div class="dashboard-logo">MS</div>
+
+            <img
+                src="/shared/images/university-logo.png"
+                alt="Université Badji Mokhtar - Annaba"
+                class="ubma-university-logo"
+            >
 
             <div class="platform-name">
                 Manifestations scientifiques
             </div>
+
         </div>
 
         <div class="profile">
-            <div class="profile-icon">👤</div>
 
             <div>
+
                 <div class="profile-name" id="profileName">
                     Organisateur
                 </div>
@@ -34,6 +52,7 @@
                 <div class="profile-role">
                     Espace organisateur
                 </div>
+
             </div>
 
             <button
@@ -42,161 +61,289 @@
                 type="button">
                 Déconnexion
             </button>
+
         </div>
+
     </header>
 
-    <main class="workflow-body">
 
-        <div class="workflow-header">
+    <div class="dashboard-body ubma-dashboard-shell">
 
-            <a class="back-button" href="/events/organizer.html">
-                ← Retour au tableau de bord
-            </a>
+        <!-- FIXED SIDEBAR -->
 
-            <h1>Comité scientifique</h1>
+        <aside class="sidebar ubma-fixed-sidebar">
 
-            <p>
-                Constituez le comité scientifique de votre
-                manifestation et suivez les invitations.
-            </p>
+            <div class="menu-title">
+                Navigation
+            </div>
 
-        </div>
+            <nav class="menu" aria-label="Navigation">
 
-        <section class="validation-card">
+                <a class="menu-item"
+                   href="/events/organizer.html">
 
-            <div class="form-field">
+                    Tableau de bord
 
-                <label for="eventSelect">
-                    Sélectionner une manifestation
-                </label>
+                </a>
 
-                <select id="eventSelect" disabled>
-                    <option value="">Chargement...</option>
-                </select>
+                <a class="menu-item"
+                   href="/events/organizer.html#events">
+
+                    Mes événements
+
+                </a>
+
+                <a class="menu-item"
+                   href="/events/create-event.html">
+
+                    Nouvel événement
+
+                </a>
+
+                <a class="menu-item active"
+                   href="/events/committee.html"
+                   aria-current="page">
+
+                    Comité scientifique
+
+                </a>
+
+                <a class="menu-item"
+                   href="/submissions/index.html">
+
+                    Manifestations publiques
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main ubma-dashboard-content">
+
+            <div class="workflow-body"
+                 style="width:100%; max-width:none; padding:0; margin:0;">
+
+                <div class="workflow-header">
+
+                    <a class="back-button"
+                       href="/events/organizer.html">
+
+                        ← Retour au tableau de bord
+
+                    </a>
+
+                    <h1>Comité scientifique</h1>
+
+                    <p>
+                        Constituez le comité scientifique de votre
+                        manifestation et suivez les invitations.
+                    </p>
+
+                </div>
+
+
+                <!-- EVENT SELECTION -->
+
+                <section class="validation-card">
+
+                    <div class="form-field">
+
+                        <label for="eventSelect">
+
+                            Sélectionner une manifestation
+
+                        </label>
+
+                        <select id="eventSelect" disabled>
+
+                            <option value="">
+                                Chargement...
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SYSTEM MESSAGES -->
+
+                <p id="pageMessage"
+                   role="status"
+                   aria-live="polite"
+                   hidden>
+                </p>
+
+
+                <!-- COMMITTEE MANAGEMENT -->
+
+                <div
+                    id="committeeContent"
+                    class="validation-main extra-spacing"
+                    hidden>
+
+                    <!-- COMMITTEE MEMBERS -->
+
+                    <section class="dossier-card">
+
+                        <h2>Membres du comité</h2>
+
+                        <p id="memberCount">
+                            0 membre
+                        </p>
+
+                        <div id="memberList"
+                             aria-live="polite">
+                        </div>
+
+                    </section>
+
+
+                    <!-- ADD MEMBER FORM -->
+
+                    <section class="decision-card">
+
+                        <h2>Ajouter un membre</h2>
+
+                        <form id="committeeForm">
+
+                            <div class="form-field">
+
+                                <label for="memberName">
+                                    Nom complet *
+                                </label>
+
+                                <input
+                                    id="memberName"
+                                    type="text"
+                                    placeholder="Nom et prénom"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="memberEmail">
+                                    Adresse email *
+                                </label>
+
+                                <input
+                                    id="memberEmail"
+                                    type="email"
+                                    placeholder="chercheur@universite.dz"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="memberAffiliation">
+
+                                    Établissement / affiliation *
+
+                                </label>
+
+                                <input
+                                    id="memberAffiliation"
+                                    type="text"
+                                    placeholder="Université ou laboratoire"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="memberRole">
+                                    Fonction *
+                                </label>
+
+                                <select id="memberRole" required>
+
+                                    <option value="reviewer">
+                                        Évaluateur
+                                    </option>
+
+                                    <option value="president">
+                                        Président du comité
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="form-field">
+
+                                <label for="memberType">
+                                    Type de membre
+                                </label>
+
+                                <select id="memberType">
+
+                                    <option value="internal">
+                                        Interne
+                                    </option>
+
+                                    <option value="external">
+                                        Externe
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <div class="decision-buttons">
+
+                                <button
+                                    id="addMemberButton"
+                                    class="primary-button"
+                                    type="submit">
+
+                                    + Ajouter au comité
+
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </section>
+
+                </div>
 
             </div>
 
-        </section>
 
-        <p id="pageMessage" role="status" hidden></p>
+            <!-- FULL-WIDTH RECTANGULAR FOOTER -->
 
-        <div
-            id="committeeContent"
-            class="validation-main extra-spacing"
-            hidden>
+            <footer class="site-footer">
 
-            <section class="dossier-card">
+                <p>
+                    © 2026 Université Badji Mokhtar - Annaba
+                </p>
 
-                <h2>Membres du comité</h2>
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
 
-                <p id="memberCount">0 membre</p>
+            </footer>
 
-                <div id="memberList"></div>
+        </main>
 
-            </section>
-
-            <section class="decision-card">
-
-                <h2>Ajouter un membre</h2>
-
-                <form id="committeeForm">
-
-                    <div class="form-field">
-
-                        <label for="memberName">
-                            Nom complet *
-                        </label>
-
-                        <input
-                            id="memberName"
-                            type="text"
-                            placeholder="Nom et prénom"
-                            required>
-
-                    </div>
-
-                    <div class="form-field">
-
-                        <label for="memberEmail">
-                            Adresse email *
-                        </label>
-
-                        <input
-                            id="memberEmail"
-                            type="email"
-                            placeholder="chercheur@universite.dz"
-                            required>
-
-                    </div>
-
-                    <div class="form-field">
-
-                        <label for="memberAffiliation">
-                            Établissement / affiliation *
-                        </label>
-
-                        <input
-                            id="memberAffiliation"
-                            type="text"
-                            placeholder="Université ou laboratoire"
-                            required>
-
-                    </div>
-
-                    <div class="form-field">
-
-                        <label for="memberRole">
-                            Fonction *
-                        </label>
-
-                        <select id="memberRole" required>
-                            <option value="reviewer">
-                                Évaluateur
-                            </option>
-
-                            <option value="president">
-                                Président du comité
-                            </option>
-                        </select>
-
-                    </div>
-
-                    <div class="form-field">
-
-                        <label for="memberType">
-                            Type de membre
-                        </label>
-
-                        <select id="memberType">
-                            <option value="internal">
-                                Interne
-                            </option>
-
-                            <option value="external">
-                                Externe
-                            </option>
-                        </select>
-
-                    </div>
-
-                    <div class="decision-buttons">
-
-                        <button
-                            id="addMemberButton"
-                            class="primary-button"
-                            type="submit">
-                            + Ajouter au comité
-                        </button>
-
-                    </div>
-
-                </form>
-
-            </section>
-
-        </div>
-
-    </main>
+    </div>
 
 </body>
+
 </html>

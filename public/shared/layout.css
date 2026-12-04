@@ -1,0 +1,663 @@
+/* =========================================
+   UBMA - GLOBAL INTERFACE
+========================================= */
+
+:root {
+    --ubma-primary: #12345A;
+    --ubma-secondary: #1E5A91;
+    --ubma-accent: #2879A8;
+    --ubma-background: #F4F6F8;
+    --ubma-border: #DCE3E9;
+    --ubma-text: #263746;
+
+    --header-height: 80px;
+    --sidebar-width: 250px;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--ubma-background);
+    color: var(--ubma-text);
+}
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   FIXED HEADER
+========================================= */
+
+body.ubma-layout,
+body:has(.dashboard-header),
+body:has(#navbar) {
+    padding-top: var(--header-height) !important;
+    box-sizing: border-box;
+    overflow-y: auto !important;
+}
+
+body .dashboard-header,
+body #navbar,
+body .ubma-fixed-header {
+
+    position: fixed !important;
+
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+
+    width: 100% !important;
+    margin: 0 !important;
+
+    min-height: var(--header-height);
+
+    z-index: 9999 !important;
+
+    background: #12345A !important;
+
+    color: #FFFFFF !important;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+}
+
+body .dashboard-header {
+
+    display: flex !important;
+
+    align-items: center;
+    justify-content: space-between;
+
+    height: var(--header-height) !important;
+
+    padding: 10px 30px !important;
+
+    border: none !important;
+}
+
+.dashboard-header .platform-name,
+.dashboard-header .profile-name,
+.dashboard-header .profile-role {
+
+    color: #FFFFFF !important;
+}
+
+.dashboard-header .platform-name {
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.dashboard-header .profile {
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.dashboard-header .secondary-button {
+
+    background: transparent !important;
+
+    color: #FFFFFF !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.5);
+
+    border-radius: 8px;
+
+    padding: 10px 16px;
+
+    cursor: pointer;
+}
+
+.dashboard-header .secondary-button:hover {
+
+    background: rgba(255, 255, 255, 0.15) !important;
+}
+
+
+/* =========================================
+   REMOVE BLUE LOGO BOX
+========================================= */
+
+body .dashboard-logo {
+
+    background: transparent !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    width: 65px !important;
+    height: 65px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: flex !important;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+body .dashboard-logo img,
+body .ubma-university-logo,
+body img[src*="university-logo"] {
+
+    display: block;
+
+    width: 65px !important;
+    height: 65px !important;
+
+    max-width: none !important;
+    max-height: none !important;
+
+    object-fit: contain !important;
+
+    padding: 0 !important;
+
+    background: transparent !important;
+
+    border: none !important;
+    border-radius: 0 !important;
+
+    box-shadow: none !important;
+
+    flex-shrink: 0;
+}
+
+.logo-area {
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+/* =========================================
+   FIXED SIDEBAR
+========================================= */
+
+body .dashboard-body > .sidebar,
+body .event-page-body > .sidebar,
+body .dashboard-layout > .sidebar,
+body .ubma-fixed-sidebar {
+
+    position: fixed !important;
+
+    top: var(--header-height) !important;
+    left: 0 !important;
+    bottom: 0 !important;
+
+    width: var(--sidebar-width) !important;
+
+    height: calc(100vh - var(--header-height)) !important;
+
+    min-height: 0 !important;
+
+    margin: 0 !important;
+
+    padding: 24px 16px !important;
+
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+
+    overscroll-behavior: contain;
+
+    background: #FFFFFF !important;
+
+    border-right: 1px solid var(--ubma-border);
+
+    box-sizing: border-box;
+
+    z-index: 9990 !important;
+
+    scrollbar-width: thin;
+    scrollbar-color: #B9C9D9 transparent;
+}
+
+.sidebar::-webkit-scrollbar {
+
+    width: 6px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+
+    background: #B9C9D9;
+
+    border-radius: 10px;
+}
+
+.dashboard-body .sidebar .menu,
+.event-page-body .sidebar .menu,
+.ubma-fixed-sidebar .menu {
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    gap: 8px;
+}
+
+.dashboard-body .sidebar .menu-item,
+.event-page-body .sidebar .menu-item,
+.ubma-fixed-sidebar .menu-item {
+
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    color: var(--ubma-text);
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease;
+}
+
+.sidebar .menu-item:hover {
+
+    background: #EAF3F9 !important;
+
+    color: #12345A !important;
+}
+
+.sidebar .menu-item.active {
+
+    background: #12345A !important;
+
+    color: #FFFFFF !important;
+}
+
+.sidebar .menu-title {
+
+    margin-bottom: 20px;
+
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-transform: uppercase;
+
+    color: #718096;
+}
+
+
+/* =========================================
+   DASHBOARD MAIN CONTENT
+========================================= */
+
+body #dashboard,
+body #eventPage,
+body .workflow-page {
+
+    display: block !important;
+
+    overflow: visible !important;
+
+    transform: none !important;
+
+    height: auto !important;
+}
+
+body .dashboard-body,
+body .event-page-body,
+body .ubma-dashboard-shell {
+
+    display: block !important;
+
+    width: 100% !important;
+
+    height: auto !important;
+
+    min-height: calc(100vh - var(--header-height));
+
+    overflow: visible !important;
+
+    transform: none !important;
+
+    box-sizing: border-box;
+}
+
+body .dashboard-body > .dashboard-main,
+body .event-page-body > .event-main,
+body .dashboard-layout:has(> .sidebar) > main,
+body .ubma-dashboard-content {
+
+    margin-left: var(--sidebar-width) !important;
+
+    width: calc(100% - var(--sidebar-width)) !important;
+
+    min-width: 0 !important;
+
+    min-height: calc(100vh - var(--header-height));
+
+    height: auto !important;
+
+    max-height: none !important;
+
+    overflow: visible !important;
+
+    box-sizing: border-box;
+}
+
+body .dashboard-main,
+body .event-main {
+
+    background: var(--ubma-background);
+}
+
+.ubma-dashboard-content img {
+
+    max-width: 100%;
+}
+
+
+/* =========================================
+   SHARED NAVBAR
+========================================= */
+
+#navbar .navbar,
+#navbar .nav-container,
+#navbar .navbar-container {
+
+    background: #12345A !important;
+
+    color: #FFFFFF !important;
+}
+
+#navbar a {
+
+    color: #FFFFFF;
+}
+
+#navbar .brand,
+#navbar .navbar-brand,
+#navbar .nav-brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    color: #FFFFFF !important;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+body .site-footer {
+
+    display: flex !important;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 6px;
+
+    width: 100%;
+
+    margin-top: 40px;
+
+    padding: 24px 20px;
+
+    background: #12345A !important;
+
+    color: #FFFFFF !important;
+
+    border-radius: 8px 8px 0 0;
+
+    text-align: center;
+
+    box-sizing: border-box;
+}
+
+.site-footer p {
+
+    margin: 0;
+
+    font-size: 13px;
+
+    line-height: 1.6;
+
+    color: #FFFFFF !important;
+}
+
+.site-footer p:last-child {
+
+    color: #DCE8F5 !important;
+
+    font-size: 12px;
+}
+
+body > .site-footer {
+
+    border-radius: 0;
+}
+
+
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
+
+.ubma-menu-toggle {
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    border: 1px solid #FFFFFF;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: #FFFFFF;
+
+    font-size: 22px;
+
+    cursor: pointer;
+}
+
+.ubma-sidebar-overlay {
+
+    display: none;
+}
+
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+
+    :root {
+
+        --sidebar-width: 240px;
+        --header-height: 76px;
+    }
+
+    .ubma-menu-toggle {
+
+        display: inline-flex;
+
+        flex-shrink: 0;
+    }
+
+    body .ubma-fixed-sidebar {
+
+        transform: translateX(-100%);
+
+        transition: transform 0.25s ease;
+    }
+
+    body.ubma-sidebar-open .ubma-fixed-sidebar {
+
+        transform: translateX(0);
+    }
+
+    body .dashboard-body > .dashboard-main,
+    body .event-page-body > .event-main,
+    body .ubma-dashboard-content {
+
+        margin-left: 0 !important;
+
+        width: 100% !important;
+    }
+
+    body .dashboard-body > .sidebar:not(.ubma-fixed-sidebar),
+    body .event-page-body > .sidebar:not(.ubma-fixed-sidebar) {
+
+        position: relative !important;
+
+        top: auto !important;
+
+        width: 100% !important;
+
+        height: auto !important;
+    }
+
+    body.ubma-sidebar-open .ubma-sidebar-overlay {
+
+        display: block;
+
+        position: fixed;
+
+        top: var(--header-height);
+
+        left: 0;
+        right: 0;
+        bottom: 0;
+
+        background: rgba(0, 0, 0, 0.35);
+
+        z-index: 9980;
+    }
+
+    body .dashboard-header {
+
+        padding: 8px 16px !important;
+
+        gap: 10px;
+    }
+
+    .dashboard-header .platform-name {
+
+        font-size: 15px;
+    }
+
+    .dashboard-header .profile-icon {
+
+        display: none;
+    }
+
+    body .dashboard-logo,
+    body .dashboard-logo img,
+    body .ubma-university-logo {
+
+        width: 52px !important;
+        height: 52px !important;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .dashboard-header .profile-name,
+    .dashboard-header .profile-role {
+
+        display: none;
+    }
+
+    .dashboard-header .platform-name {
+
+        font-size: 12px;
+    }
+
+    .dashboard-header .logo-area {
+
+        gap: 8px;
+    }
+
+    body .dashboard-logo,
+    body .dashboard-logo img,
+    body .ubma-university-logo {
+
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    body .dashboard-main,
+    body .event-main,
+    body .ubma-dashboard-content {
+
+        padding: 16px !important;
+    }
+
+    body .site-footer {
+
+        margin-top: 25px;
+
+        padding: 20px 12px;
+    }
+}
+
+
+/* =========================================
+   PRINT
+========================================= */
+
+@media print {
+
+    body {
+
+        padding-top: 0 !important;
+    }
+
+    body .dashboard-header,
+    body #navbar,
+    body .sidebar,
+    body .ubma-fixed-header,
+    body .ubma-fixed-sidebar,
+    body .ubma-menu-toggle,
+    body .ubma-sidebar-overlay,
+    body .site-footer {
+
+        display: none !important;
+    }
+
+    body .dashboard-main,
+    body .event-main,
+    body .ubma-dashboard-content {
+
+        margin-left: 0 !important;
+
+        width: 100% !important;
+    }
+}

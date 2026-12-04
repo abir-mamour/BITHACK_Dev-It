@@ -5,8 +5,29 @@ const { authorize } = require('../auth');
 
 const router = express.Router();
 
+const organizerRoles = [
+    'organizer',
+    'department',
+    'lab_director',
+    'dean',
+    'rectorat'
+];
+
+const validatorRoles = [
+    'department',
+    'lab_director',
+    'dean',
+    'rectorat'
+];
+
 function handleError(res, error) {
     console.error(error.message);
+
+    if (error.code === '42501') {
+        return res.status(403).json({
+            message: 'Accès non autorisé.'
+        });
+    }
 
     if (error.code === 'P0001') {
         return res.status(400).json({
@@ -14,7 +35,13 @@ function handleError(res, error) {
         });
     }
 
-    if (['22P02', '22007', '23502', '23514'].includes(error.code)) {
+    if ([
+        '22P02',
+        '22007',
+        '23502',
+        '23503',
+        '23514'
+    ].includes(error.code)) {
         return res.status(400).json({
             message: 'Données invalides ou incomplètes.'
         });
@@ -25,7 +52,11 @@ function handleError(res, error) {
     });
 }
 
-// Public events
+
+// ========================================
+// PUBLIC EVENTS
+// ========================================
+
 router.get('/public', async (req, res) => {
     const { data, error } = await supabase
         .from('public_events')
@@ -37,7 +68,6 @@ router.get('/public', async (req, res) => {
     res.json(data);
 });
 
-// Public event details
 router.get('/public/:slug', async (req, res) => {
     const { data, error } = await supabase
         .from('public_events')
@@ -56,10 +86,16 @@ router.get('/public/:slug', async (req, res) => {
     res.json(data);
 });
 
-// All following routes require authentication
+
+// ========================================
+// AUTHENTICATED ROUTES
+// ========================================
+
 router.use(authenticate);
 
-// Private dashboard
+
+// Retrieve authorized events.
+
 router.get('/', async (req, res) => {
     const { data, error } = await req.supabase
         .rpc('get_my_events');
@@ -69,10 +105,12 @@ router.get('/', async (req, res) => {
     res.json(data);
 });
 
-// Create draft
+
+// Create an event draft.
+
 router.post(
     '/',
-    authorize('organizer', 'lab_director'),
+    authorize(...organizerRoles),
     async (req, res) => {
         const { data, error } = await req.supabase
             .rpc('save_event_draft', {
@@ -88,10 +126,12 @@ router.post(
     }
 );
 
-// Edit draft
+
+// Edit an event draft.
+
 router.put(
     '/:id',
-    authorize('organizer', 'lab_director'),
+    authorize(...organizerRoles),
     async (req, res) => {
         const { data, error } = await req.supabase
             .rpc('save_event_draft', {
@@ -108,10 +148,12 @@ router.put(
     }
 );
 
-// Submit for N2 validation
+
+// Submit an event for validation.
+
 router.post(
     '/:id/submit',
-    authorize('organizer', 'lab_director'),
+    authorize(...organizerRoles),
     async (req, res) => {
         const { data, error } = await req.supabase
             .rpc('submit_event', {
@@ -120,18 +162,42 @@ router.post(
 
         if (error) return handleError(res, error);
 
+        const {
+            data: dossier,
+            error: dossierError
+        } = await req.supabase.rpc(
+            'get_event_dossier',
+            {
+                p_event_id: req.params.id
+            }
+        );
+
+        if (dossierError) {
+            console.error(dossierError.message);
+        }
+
+        const status = dossier?.event?.status ?? null;
+
+        const level = status?.startsWith('pending_')
+            ? status.replace('pending_', '')
+            : null;
+
         res.json({
-            message: 'Dossier transmis pour validation N2.',
+            message: level
+                ? `Dossier transmis pour validation ${level}.`
+                : 'Dossier transmis pour validation.',
             id: data,
-            status: 'pending_N2'
+            status
         });
     }
 );
 
-// N2 / N3 decision
+
+// Approve or reject an event.
+
 router.post(
     '/:id/validate',
-    authorize('dean', 'rectorat'),
+    authorize(...validatorRoles),
     async (req, res) => {
         const {
             decision,
@@ -152,13 +218,17 @@ router.post(
         if (error) return handleError(res, error);
 
         res.json({
-            message: 'Décision enregistrée.',
+            message: data === 'published'
+                ? 'Manifestation publiée avec succès.'
+                : 'Décision enregistrée.',
             status: data
         });
     }
 );
 
-// Private event dossier
+
+// Retrieve an event dossier.
+
 router.get('/:id', async (req, res) => {
     const { data, error } = await req.supabase
         .rpc('get_event_dossier', {

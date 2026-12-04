@@ -1,206 +1,395 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Paiement - Manifestations scientifiques</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Paiement — UBMA</title>
 
     <!-- Shared CSS -->
+
     <link rel="stylesheet" href="/shared/style.css">
 
     <!-- Participation CSS -->
-    <link rel="stylesheet" href="/participation/participation.css">
+
+    <link rel="stylesheet"
+          href="/participation/participation.css">
+
+    <!-- Shared layout -->
+
+    <link rel="stylesheet" href="/shared/layout.css">
+
+    <link rel="stylesheet"
+          href="/shared/interface-final.css">
+
+    <!-- Shared JavaScript -->
+
+    <script src="/shared/auth.js" defer></script>
+
+    <script src="/shared/navbar.js" defer></script>
+
+    <script src="/shared/layout.js" defer></script>
+
+    <!-- Participation JavaScript -->
+
+    <script src="/participation/participation.js"
+            defer></script>
+
 </head>
 
-<body>
 
-    <!-- Navigation -->
-    <div id="navbar"></div>
+<body class="ubma-layout">
 
-    <main class="payment-page">
+
+    <!-- Fixed Header -->
+
+    <header id="navbar"
+            class="dashboard-header"></header>
+
+
+    <main class="payment-page"
+          id="paymentPage">
+
 
         <!-- Page Header -->
+
         <section class="page-header">
+
             <div>
-                <span class="page-label">INSCRIPTION</span>
+
+                <div class="breadcrumb">
+
+                    <a href="/submissions/index.html">
+                        Manifestations
+                    </a>
+
+                    <span>›</span>
+
+                    <a href="/participation/participant.html">
+                        Mes inscriptions
+                    </a>
+
+                    <span>›</span>
+
+                    <span>Paiement</span>
+
+                </div>
+
+
+                <span class="page-label">
+                    INSCRIPTION
+                </span>
+
                 <h1>Paiement</h1>
+
                 <p>
-                    Finalisez votre inscription à la manifestation scientifique.
+                    Finalisez votre inscription à la
+                    manifestation scientifique.
                 </p>
+
             </div>
+
+        </section>
+
+
+        <!-- Loading and messages -->
+
+        <section class="container">
+
+            <div id="paymentNotice"
+                 role="status"
+                 aria-live="polite">
+
+                Chargement de votre inscription...
+
+            </div>
+
         </section>
 
 
         <!-- Payment Container -->
-        <section class="payment-container">
+
+        <section class="payment-container"
+                 id="paymentContent"
+                 hidden>
+
 
             <!-- Registration Summary -->
+
             <div class="payment-summary">
 
                 <h2>Résumé de l'inscription</h2>
 
-                <div class="summary-item">
-                    <span>Événement</span>
-                    <strong>Journée d'étude sur l'intelligence artificielle</strong>
-                </div>
 
                 <div class="summary-item">
+
+                    <span>Manifestation</span>
+
+                    <strong id="paymentEvent">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
                     <span>Participant</span>
-                    <strong>Nino</strong>
+
+                    <strong id="paymentParticipant">
+                        —
+                    </strong>
+
                 </div>
 
+
                 <div class="summary-item">
+
                     <span>Catégorie</span>
-                    <strong>Étudiant</strong>
+
+                    <strong id="paymentCategory">
+                        —
+                    </strong>
+
                 </div>
+
+
+                <div class="summary-item">
+
+                    <span>Mode de participation</span>
+
+                    <strong id="paymentParticipation">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Statut de l'inscription</span>
+
+                    <strong id="paymentStatus">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item"
+                     id="paymentReferenceRow"
+                     hidden>
+
+                    <span>Référence de transaction</span>
+
+                    <strong id="paymentReference">
+                        —
+                    </strong>
+
+                </div>
+
 
                 <div class="summary-total">
-                    <span>Montant à payer</span>
-                    <strong>2 500 DA</strong>
+
+                    <span>Montant de l'inscription</span>
+
+                    <strong id="paymentAmount">
+                        —
+                    </strong>
+
                 </div>
 
             </div>
 
 
-            <!-- Payment Form -->
+            <!-- Payment Card -->
+
             <div class="payment-card">
 
+
                 <div class="payment-card-header">
-                    <h2>Paiement sécurisé</h2>
+
+                    <h2>Simulation de paiement CIB</h2>
+
                     <p>
-                        Paiement simulé — aucun débit réel ne sera effectué.
+
+                        Paiement simulé — aucun débit
+                        réel ne sera effectué.
+
                     </p>
-                </div>
-
-
-                <!-- Payment Method -->
-                <div class="payment-method">
-
-                    <h3>Mode de paiement</h3>
-
-                    <label class="payment-option">
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="card"
-                            checked
-                        >
-                        <span>Carte bancaire / CIB</span>
-                    </label>
-
-                    <label class="payment-option">
-                        <input
-                            type="radio"
-                            name="paymentMethod"
-                            value="dahabia"
-                        >
-                        <span>Carte Edahabia</span>
-                    </label>
 
                 </div>
 
 
                 <!-- Payment Form -->
+
                 <form id="paymentForm">
 
-                    <!-- Card Number -->
-                    <div class="form-group">
-                        <label for="cardNumber">
-                            Numéro de carte
+
+                    <!-- Payment Method -->
+
+                    <div class="payment-method">
+
+                        <h3>Mode de paiement</h3>
+
+                        <label class="payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="cib_simulated"
+                                   checked>
+
+                            <span>
+                                Carte interbancaire CIB
+                                — Simulation
+                            </span>
+
                         </label>
 
-                        <input
-                            type="text"
-                            id="cardNumber"
-                            name="cardNumber"
-                            placeholder="XXXX XXXX XXXX XXXX"
-                            maxlength="19"
-                            required
-                        >
                     </div>
 
 
-                    <!-- Card Information -->
-                    <div class="form-row">
+                    <!-- Simulation Result -->
 
-                        <div class="form-group">
-                            <label for="expiry">
-                                Date d'expiration
-                            </label>
+                    <div class="form-group"
+                         id="simulationResultGroup">
 
-                            <input
-                                type="text"
-                                id="expiry"
-                                name="expiry"
-                                placeholder="MM/AA"
-                                maxlength="5"
-                                required
-                            >
-                        </div>
+                        <label for="simulationResult">
 
+                            Résultat de la simulation
 
-                        <div class="form-group">
-                            <label for="cvv">
-                                CVV
-                            </label>
+                        </label>
 
-                            <input
-                                type="password"
-                                id="cvv"
-                                name="cvv"
-                                placeholder="•••"
-                                maxlength="3"
-                                required
-                            >
-                        </div>
+                        <select id="simulationResult"
+                                name="simulationResult"
+                                required>
+
+                            <option value="success">
+                                Paiement accepté
+                            </option>
+
+                            <option value="failure">
+                                Paiement refusé
+                            </option>
+
+                        </select>
+
+                        <small>
+
+                            Cette option permet de
+                            démontrer les deux scénarios
+                            de paiement.
+
+                        </small>
 
                     </div>
 
 
                     <!-- Payment Information -->
+
                     <div class="payment-info">
+
                         <span>🔒</span>
 
                         <p>
-                            Ceci est un paiement simulé destiné à la démonstration
-                            du processus d'inscription. Aucune transaction réelle
+
+                            Cette simulation est destinée
+                            à la démonstration du processus
+                            d'inscription.
+
+                            Aucune donnée bancaire réelle
+                            n'est demandée et aucune
+                            transaction bancaire réelle
                             ne sera effectuée.
+
                         </p>
+
+                    </div>
+
+
+                    <!-- Free Registration Information -->
+
+                    <div id="freePaymentNotice"
+                         class="payment-message success"
+                         hidden>
+
+                        Cette inscription est gratuite.
+
+                        Aucun paiement n'est nécessaire.
+
+                        Vous pouvez confirmer directement
+                        votre inscription.
+
                     </div>
 
 
                     <!-- Error Message -->
-                    <div
-                        id="paymentError"
-                        class="payment-message error"
-                        hidden
-                    >
-                        ❌ Le paiement a échoué.
-                        Veuillez vérifier vos informations et réessayer.
+
+                    <div id="paymentError"
+                         class="payment-message error"
+                         role="alert"
+                         hidden>
+
                     </div>
 
 
                     <!-- Success Message -->
-                    <div
-                        id="paymentSuccess"
-                        class="payment-message success"
-                        hidden
-                    >
-                        ✓ Paiement effectué avec succès.
+
+                    <div id="paymentSuccess"
+                         class="payment-message success"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
                     </div>
 
 
                     <!-- Pay Button -->
-                    <button
-                        type="submit"
-                        id="payButton"
-                        class="btn-primary"
-                    >
-                        Payer 2 500 DA
+
+                    <button type="submit"
+                            id="payButton"
+                            class="btn-primary"
+                            disabled>
+
+                        Confirmer le paiement
+
                     </button>
 
                 </form>
+
+
+                <!-- Confirmed Registration Actions -->
+
+                <div id="paymentCompletedActions"
+                     class="form-actions"
+                     hidden>
+
+                    <a href="/participation/participant.html"
+                       class="btn btn-primary">
+
+                        Accéder à mon espace participant →
+
+                    </a>
+
+                </div>
+
+
+                <!-- Navigation -->
+
+                <div class="form-actions">
+
+                    <a href="/participation/participant.html"
+                       class="btn btn-secondary">
+
+                        Retour à mes inscriptions
+
+                    </a>
+
+                </div>
 
             </div>
 
@@ -209,12 +398,20 @@
     </main>
 
 
-    <!-- Shared JavaScript -->
-    <script src="/shared/navbar.js"></script>
-    <script src="/shared/auth.js"></script>
+    <!-- Shared Footer -->
 
-    <!-- Participation JavaScript -->
-    <script src="/participation/participation.js"></script>
+    <footer class="ubma-footer">
+
+        <p>
+            Université Badji Mokhtar – Annaba
+        </p>
+
+        <p>
+            Plateforme de gestion des manifestations scientifiques
+        </p>
+
+    </footer>
 
 </body>
+
 </html>

@@ -1,115 +1,1094 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tableau de bord | Manifestations scientifiques</title>
 
-  <link rel="stylesheet" href="events.css">
+    <meta charset="UTF-8">
 
-  <script src="/shared/auth.js" defer></script>
-  <script src="events.js" defer></script>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Tableau de bord | Manifestations scientifiques</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/events/events.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/events/events.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+    <script src="/events/organizer-participation.js"
+            defer></script>
+
+    <style>
+
+        .management-panel {
+            background: white;
+            border: 1px solid #dce3e9;
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            scroll-margin-top: 110px;
+        }
+
+        .management-panel h2,
+        .management-panel h3 {
+            color: #12345a;
+        }
+
+        .management-panel h2 {
+            margin-top: 0;
+        }
+
+        .management-description {
+            color: #64748b;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .management-form {
+            display: grid;
+            gap: 18px;
+        }
+
+        .management-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(210px, 1fr));
+            gap: 18px;
+        }
+
+        .management-field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .management-field label {
+            font-weight: 600;
+            color: #263746;
+        }
+
+        .management-field input,
+        .management-field select,
+        .management-field textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #dce3e9;
+            border-radius: 6px;
+            background: white;
+            color: #263746;
+            font-size: 14px;
+        }
+
+        .management-field textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .management-field small {
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .management-field input:disabled,
+        .management-field select:disabled,
+        .management-field textarea:disabled {
+            background: #f1f5f9;
+            cursor: not-allowed;
+        }
+
+        .management-event-summary {
+            background: #f8fafc;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .management-event-summary h3 {
+            margin: 0 0 12px;
+        }
+
+        .management-event-summary p {
+            margin: 8px 0;
+            color: #475569;
+        }
+
+        .management-notice {
+            background: #eaf2fa;
+            color: #12345a;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin: 16px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .management-notice.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .management-notice.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .management-button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            background: #12345a;
+            color: white;
+            border: 1px solid #12345a;
+            border-radius: 6px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .management-button:hover {
+            background: #1e5a91;
+            color: white;
+        }
+
+        .management-button.secondary {
+            background: white;
+            color: #12345a;
+            border-color: #cbd5e1;
+        }
+
+        .management-button.secondary:hover {
+            background: #eaf2fa;
+        }
+
+        .management-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .management-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .management-table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .management-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 520px;
+        }
+
+        .management-table th {
+            background: #12345a;
+            color: white;
+            text-align: left;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        .management-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e5eaf0;
+            color: #263746;
+            font-size: 14px;
+        }
+
+        .management-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .management-help {
+            background: #f8fafc;
+            border-left: 4px solid #1e5a91;
+            padding: 16px 20px;
+            color: #475569;
+            line-height: 1.7;
+            margin-top: 20px;
+        }
+
+        .management-separator {
+            border: none;
+            border-top: 1px solid #dce3e9;
+            margin: 28px 0;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 600px) {
+
+            .management-panel {
+                padding: 18px;
+            }
+
+            .management-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .management-actions > * {
+                flex: 1 1 100%;
+            }
+
+        }
+
+    </style>
+
 </head>
 
-<body data-page="organizer">
 
-  <p class="demo-notice">
-    Mode démonstration locale — données non synchronisées avec Supabase.
-  </p>
+<body data-page="organizer" class="ubma-layout">
 
-  <header class="dashboard-header">
-    <div class="logo-area">
-      <div class="dashboard-logo">MS</div>
-      <div class="platform-name">
-        Manifestations scientifiques
-      </div>
-    </div>
 
-    <div class="profile">
-      <div class="profile-role">Espace organisateur</div>
-    </div>
-  </header>
+    <!-- Fixed Header -->
 
-  <div class="dashboard-body">
+    <header class="dashboard-header ubma-fixed-header">
 
-    <aside class="sidebar">
-      <nav class="menu" aria-label="Navigation">
+        <div class="logo-area">
 
-        <a class="menu-item active"
-           href="organizer.html"
-           aria-current="page">
-          Tableau de bord
-        </a>
+            <img
+                src="/shared/images/university-logo.png"
+                alt="Université Badji Mokhtar - Annaba"
+                class="ubma-university-logo"
+            >
 
-        <a class="menu-item" href="#events">
-          Mes événements
-        </a>
-
-        <a class="menu-item" href="create-event.html">
-          Nouvel événement
-        </a>
-
-        <a class="menu-item" href="committee.html">
-          Comité scientifique
-        </a>
-
-      </nav>
-    </aside>
-
-    <main class="dashboard-main">
-
-      <section class="welcome">
-        <h1>Tableau de bord</h1>
-        <p>
-          Gérez vos manifestations scientifiques depuis cet espace.
-        </p>
-      </section>
-
-      <section class="stats" aria-label="Statistiques">
-
-        <div class="stat-card">
-          <div class="stat-icon">◫</div>
-          <div>
-            <div class="stat-number" id="totalCount">0</div>
-            <div class="stat-label">Événements</div>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon">✓</div>
-          <div>
-            <div class="stat-number" id="approvedCount">0</div>
-            <div class="stat-label">Événements validés</div>
-          </div>
-        </div>
-
-        <div class="stat-card">
-          <div class="stat-icon">◷</div>
-          <div>
-            <div class="stat-number" id="pendingCount">0</div>
-            <div class="stat-label">
-              En attente de validation
+            <div class="platform-name">
+                Manifestations scientifiques
             </div>
-          </div>
+
         </div>
 
-      </section>
 
-      <section class="events-section" id="events">
+        <div class="profile">
 
-        <h2>Mes événements</h2>
+            <div>
 
-        <div id="eventList" aria-live="polite"></div>
+                <div class="profile-name"></div>
 
-        <a class="propose-btn" href="create-event.html">
-          + Proposer un événement
-        </a>
+                <div class="profile-role">
+                    Espace organisateur
+                </div>
 
-      </section>
+            </div>
 
-    </main>
+        </div>
 
-  </div>
+    </header>
+
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+
+        <!-- Fixed Sidebar -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="menu-title">
+                Navigation
+            </div>
+
+
+            <nav class="menu" aria-label="Navigation">
+
+                <a class="menu-item active"
+                   href="/events/organizer.html"
+                   aria-current="page">
+
+                    Tableau de bord
+
+                </a>
+
+
+                <a class="menu-item" href="#events">
+
+                    Mes événements
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="/events/create-event.html">
+
+                    Nouvel événement
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="/events/committee.html">
+
+                    Comité scientifique
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="#participationManagement">
+
+                    Gestion des inscriptions
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="#tariffManagement">
+
+                    Tarifs d'inscription
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="#attendanceStaffManagement">
+
+                    Affectation des agents ATS
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="/participation/check-in.html">
+
+                    Contrôle de présence
+
+                </a>
+
+
+                <a class="menu-item"
+                   href="/submissions/index.html">
+
+                    Manifestations publiques
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+
+        <main class="dashboard-main ubma-dashboard-content">
+
+
+            <!-- Welcome -->
+
+            <section class="welcome">
+
+                <h1>Tableau de bord</h1>
+
+                <p>
+
+                    Gérez vos manifestations scientifiques
+                    depuis cet espace.
+
+                </p>
+
+            </section>
+
+
+            <!-- Existing Statistics -->
+
+            <section class="stats" aria-label="Statistiques">
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◫</div>
+
+                    <div>
+
+                        <div class="stat-number" id="totalCount">
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Événements
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">✓</div>
+
+                    <div>
+
+                        <div class="stat-number" id="approvedCount">
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            Événements validés
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">◷</div>
+
+                    <div>
+
+                        <div class="stat-number" id="pendingCount">
+                            0
+                        </div>
+
+                        <div class="stat-label">
+                            En attente de validation
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Existing Events List -->
+
+            <section class="events-section" id="events">
+
+                <h2>Mes événements</h2>
+
+                <div id="eventList"
+                     aria-live="polite"></div>
+
+                <p id="pageMessage"
+                   role="status"></p>
+
+                <a class="propose-btn"
+                   href="/events/create-event.html">
+
+                    + Proposer un événement
+
+                </a>
+
+            </section>
+
+
+            <!-- Participation Management -->
+
+            <section class="management-panel"
+                     id="participationManagement">
+
+                <h2>Gestion des inscriptions</h2>
+
+                <p class="management-description">
+
+                    Configurez les tarifs de participation
+                    et les autorisations de contrôle de présence
+                    pour vos manifestations scientifiques.
+
+                </p>
+
+
+                <div id="managementNotice"
+                     class="management-notice"
+                     role="status"
+                     aria-live="polite">
+
+                    Chargement de vos manifestations...
+
+                </div>
+
+
+                <div id="managementContent" hidden>
+
+
+                    <div class="management-field">
+
+                        <label for="managementEvent">
+
+                            Manifestation scientifique
+
+                        </label>
+
+
+                        <select id="managementEvent">
+
+                            <option value="">
+
+                                -- Sélectionnez une manifestation --
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Selected Event Summary -->
+
+                    <div id="managementEventSummary"
+                         class="management-event-summary"
+                         hidden>
+
+                        <h3 id="managementEventTitle">
+                            —
+                        </h3>
+
+                        <p>
+
+                            <strong>Dates :</strong>
+
+                            <span id="managementEventDates">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Format :</strong>
+
+                            <span id="managementEventFormat">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Statut :</strong>
+
+                            <span id="managementEventStatus">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Capacité en présentiel :</strong>
+
+                            <span id="managementEventCapacity">
+                                —
+                            </span>
+
+                        </p>
+
+
+                        <div class="management-actions">
+
+                            <a id="managementPublicEvent"
+                               href="/submissions/index.html"
+                               class="management-button secondary"
+                               hidden>
+
+                                Page publique
+
+                            </a>
+
+
+                            <a id="managementAttendanceLink"
+                               href="/participation/check-in.html"
+                               class="management-button secondary"
+                               hidden>
+
+                                Gérer les présences
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Selected Event Management -->
+
+            <div id="managementEventContent" hidden>
+
+
+                <!-- Tariff Management -->
+
+                <section class="management-panel"
+                         id="tariffManagement">
+
+                    <h2>Tarifs d'inscription</h2>
+
+                    <p class="management-description">
+
+                        Définissez les tarifs selon la catégorie
+                        du participant et son mode de participation.
+
+                        Tous les montants sont exprimés en
+                        dinars algériens (DA).
+
+                    </p>
+
+
+                    <div id="tariffNotice"
+                         class="management-notice"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+
+                    <!-- Existing Tariffs -->
+
+                    <h3>Tarifs configurés</h3>
+
+
+                    <div class="management-table-wrapper">
+
+                        <table class="management-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>Catégorie</th>
+
+                                    <th>Participation</th>
+
+                                    <th>Tarif (DA)</th>
+
+                                    <th>Action</th>
+
+                                </tr>
+
+                            </thead>
+
+
+                            <tbody id="tariffsTableBody">
+
+                                <tr>
+
+                                    <td colspan="4">
+
+                                        Aucun tarif chargé.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+
+                    <div class="management-actions">
+
+                        <button type="button"
+                                id="refreshTariffs"
+                                class="management-button secondary">
+
+                            Actualiser les tarifs
+
+                        </button>
+
+                    </div>
+
+
+                    <hr class="management-separator">
+
+
+                    <!-- Add or Update Tariff -->
+
+                    <h3>Ajouter ou modifier un tarif</h3>
+
+
+                    <form id="tariffForm"
+                          class="management-form">
+
+
+                        <div class="management-grid">
+
+
+                            <!-- Category -->
+
+                            <div class="management-field">
+
+                                <label for="tariffCategory">
+
+                                    Catégorie
+
+                                </label>
+
+
+                                <select id="tariffCategory"
+                                        required
+                                        disabled>
+
+                                    <option value="">
+
+                                        -- Sélectionnez --
+
+                                    </option>
+
+                                    <option value="presenter">
+
+                                        Communicant
+
+                                    </option>
+
+                                    <option value="listener">
+
+                                        Auditeur
+
+                                    </option>
+
+                                    <option value="student">
+
+                                        Étudiant
+
+                                    </option>
+
+                                    <option value="invited">
+
+                                        Invité
+
+                                    </option>
+
+                                    <option value="volunteer">
+
+                                        Bénévole
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Participation Mode -->
+
+                            <div class="management-field">
+
+                                <label for="tariffMode">
+
+                                    Mode de participation
+
+                                </label>
+
+
+                                <select id="tariffMode"
+                                        required
+                                        disabled>
+
+                                    <option value="">
+
+                                        -- Sélectionnez --
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Amount -->
+
+                            <div class="management-field">
+
+                                <label for="tariffPrice">
+
+                                    Montant (DA)
+
+                                </label>
+
+
+                                <input type="number"
+                                       id="tariffPrice"
+                                       min="0"
+                                       max="1000000"
+                                       step="0.01"
+                                       placeholder="0.00"
+                                       required
+                                       disabled>
+
+
+                                <small id="tariffPriceHelp">
+
+                                    Saisissez 0 pour un tarif gratuit.
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Mandatory Reason -->
+
+                        <div class="management-field">
+
+                            <label for="tariffReason">
+
+                                Motif de création ou de modification
+
+                            </label>
+
+
+                            <textarea id="tariffReason"
+                                      maxlength="1000"
+                                      placeholder="Expliquez la raison de cette configuration tarifaire..."
+                                      required
+                                      disabled></textarea>
+
+
+                            <small>
+
+                                Le motif est obligatoire afin
+                                d'assurer la traçabilité des
+                                modifications tarifaires.
+
+                            </small>
+
+                        </div>
+
+
+                        <div class="management-actions">
+
+                            <button type="submit"
+                                    id="saveTariffButton"
+                                    class="management-button"
+                                    disabled>
+
+                                Enregistrer le tarif
+
+                            </button>
+
+
+                            <button type="button"
+                                    id="resetTariffButton"
+                                    class="management-button secondary">
+
+                                Réinitialiser
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <div class="management-help">
+
+                        <strong>Règles de tarification</strong>
+
+                        <p>
+
+                            Les communicants, auditeurs et
+                            étudiants peuvent disposer de
+                            tarifs différents.
+
+                        </p>
+
+                        <p>
+
+                            Les invités et bénévoles bénéficient
+                            obligatoirement de la gratuité.
+
+                        </p>
+
+                        <p>
+
+                            Une modification tarifaire ne change
+                            pas le montant des inscriptions
+                            déjà enregistrées.
+
+                        </p>
+
+                        <p>
+
+                            Les tarifs ne peuvent plus être
+                            modifiés à partir du premier jour
+                            de la manifestation.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ATS Assignment -->
+
+                <section class="management-panel"
+                         id="attendanceStaffManagement">
+
+                    <h2>Affectation des agents ATS</h2>
+
+                    <p class="management-description">
+
+                        Autorisez un agent administratif,
+                        technique ou de service à contrôler
+                        les présences pour la manifestation
+                        sélectionnée.
+
+                    </p>
+
+
+                    <div id="staffNotice"
+                         class="management-notice"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+
+                    <form id="attendanceStaffForm"
+                          class="management-form">
+
+
+                        <div class="management-field">
+
+                            <label for="attendanceStaffEmail">
+
+                                Adresse e-mail de l'agent ATS
+
+                            </label>
+
+
+                            <input type="email"
+                                   id="attendanceStaffEmail"
+                                   placeholder="agent@univ-annaba.dz"
+                                   maxlength="254"
+                                   autocomplete="off"
+                                   required
+                                   disabled>
+
+
+                            <small>
+
+                                L'agent doit déjà posséder
+                                un compte avec le rôle ATS
+                                sur la plateforme.
+
+                            </small>
+
+                        </div>
+
+
+                        <div class="management-actions">
+
+                            <button type="submit"
+                                    id="assignStaffButton"
+                                    class="management-button"
+                                    disabled>
+
+                                Autoriser l'agent ATS
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <!-- Assignment Confirmation -->
+
+                    <div id="staffAssignmentResult"
+                         class="management-event-summary"
+                         hidden>
+
+                        <h3>Affectation enregistrée</h3>
+
+                        <p>
+
+                            <strong>Agent :</strong>
+
+                            <span id="assignedStaffName">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p id="assignedStaffMessage"></p>
+
+                    </div>
+
+
+                    <div class="management-help">
+
+                        <strong>Autorisations de l'agent ATS</strong>
+
+                        <p>
+
+                            Consulter les participants confirmés
+                            de la manifestation attribuée.
+
+                        </p>
+
+                        <p>
+
+                            Scanner les badges et enregistrer
+                            les présences sur place.
+
+                        </p>
+
+                        <p>
+
+                            Consulter les statistiques de présence.
+
+                        </p>
+
+                        <p>
+
+                            L'affectation ne donne pas accès
+                            aux montants des paiements ni aux
+                            références des transactions.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Existing Footer -->
+
+            <footer class="site-footer">
+
+                <p>
+
+                    © 2026 Université Badji Mokhtar - Annaba
+
+                </p>
+
+                <p>
+
+                    Plateforme de gestion des manifestations scientifiques
+
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>

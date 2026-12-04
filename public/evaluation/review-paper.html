@@ -1,34 +1,61 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Évaluation scientifique</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Évaluation scientifique | UBMA</title>
 
     <link rel="stylesheet" href="/shared/style.css">
     <link rel="stylesheet" href="/evaluation/evaluation.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/evaluation/evaluation.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
 </head>
 
-<body>
+<body class="ubma-layout">
 
-    <header id="navbar"></header>
+    <!-- FIXED HEADER -->
+
+    <header id="navbar"
+            class="dashboard-header ubma-fixed-header">
+    </header>
+
+
+    <!-- MAIN CONTENT -->
 
     <main class="evaluation-page" hidden>
 
         <section class="evaluation-hero">
+
             <div class="container">
 
                 <div class="breadcrumb">
+
                     <a href="/evaluation/reviewer.html">
                         Espace évaluateur
                     </a>
+
                     <span>›</span>
+
                     <span>Évaluation</span>
+
                 </div>
 
+
                 <div class="hero-content">
+
                     <div>
+
                         <span class="page-badge">
                             ÉVALUATION EN DOUBLE AVEUGLE
                         </span>
@@ -39,55 +66,85 @@
                             Évaluez cette communication selon les
                             critères scientifiques du comité.
                         </p>
+
                     </div>
+
                 </div>
 
             </div>
+
         </section>
 
+
+        <!-- REVIEW CONTENT -->
+
         <section class="review-section">
+
             <div class="container">
+
                 <div class="review-layout">
 
                     <div class="review-main">
 
+                        <!-- SUBMISSION INFORMATION -->
+
                         <article class="submission-card paper-card">
 
                             <div class="submission-card-header">
+
                                 <div>
+
                                     <span class="submission-id"></span>
+
                                     <h2></h2>
+
                                 </div>
 
                                 <span class="status-badge"></span>
+
                             </div>
 
                             <div class="submission-meta"></div>
 
+
                             <div class="anonymous-notice anonymity-notice">
+
                                 <span>🔒</span>
 
                                 <div>
-                                    <strong>Communication anonyme</strong>
+
+                                    <strong>
+                                        Communication anonyme
+                                    </strong>
 
                                     <p>
                                         L'identité des auteurs et leurs
                                         affiliations ne sont pas affichées.
                                     </p>
+
                                 </div>
+
                             </div>
 
                         </article>
 
+
+                        <!-- ABSTRACT -->
+
                         <article class="paper-content-card paper-card">
 
                             <div class="card-heading">
+
                                 <span class="heading-number">01</span>
 
                                 <div>
+
                                     <h2>Résumé de la communication</h2>
+
                                     <p>Contenu scientifique soumis.</p>
+
                                 </div>
+
                             </div>
 
                             <div class="abstract-content"></div>
@@ -96,79 +153,140 @@
 
                         </article>
 
+
+                        <!-- SCIENTIFIC DOCUMENT -->
+
                         <article class="paper-content-card paper-card">
 
                             <div class="card-heading">
+
                                 <span class="heading-number">02</span>
 
                                 <div>
+
                                     <h2>Document soumis</h2>
-                                    <p>Document scientifique au format PDF.</p>
+
+                                    <p>
+                                        Document scientifique au format PDF.
+                                    </p>
+
                                 </div>
+
                             </div>
 
+
                             <div class="document-preview">
-                                <div class="document-icon">📄</div>
+
+                                <div class="document-icon">
+                                    📄
+                                </div>
 
                                 <div class="document-info">
-                                    <strong>Document scientifique</strong>
+
+                                    <strong>
+                                        Document scientifique
+                                    </strong>
+
                                     <span>PDF</span>
+
                                 </div>
 
                                 <a id="viewPaperBtn"
                                    class="btn btn-secondary"
                                    aria-disabled="true">
+
                                     PDF indisponible
+
                                 </a>
+
                             </div>
 
                         </article>
 
+
+                        <!-- EVALUATION FORM -->
+
                         <form id="evaluationForm">
+
+                            <!-- EVALUATION CRITERIA -->
 
                             <article class="evaluation-form-card paper-card">
 
                                 <div class="card-heading">
+
                                     <span class="heading-number">03</span>
 
                                     <div>
+
                                         <h2>Critères d'évaluation</h2>
 
                                         <p>
                                             Attribuez une note pour
                                             chaque critère.
                                         </p>
+
                                     </div>
+
                                 </div>
 
-                                <!-- Criteria loaded from the database -->
+
+                                <!--
+                                    Criteria dynamically loaded
+                                    from the database.
+                                -->
+
 
                                 <div class="score-preview total-score">
+
                                     <div>
+
                                         <span>Score global</span>
-                                        <small>Calculé automatiquement</small>
+
+                                        <small>
+                                            Calculé automatiquement
+                                        </small>
+
                                     </div>
 
-                                    <strong id="globalScore">— / 20</strong>
+                                    <strong id="globalScore"
+                                            aria-live="polite">
+
+                                        — / 20
+
+                                    </strong>
+
                                 </div>
 
                             </article>
 
+
+                            <!-- COMMENTS -->
+
                             <article class="evaluation-form-card paper-card">
 
                                 <div class="card-heading">
+
                                     <span class="heading-number">04</span>
 
                                     <div>
+
                                         <h2>Commentaires</h2>
-                                        <p>Remarques et recommandations.</p>
+
+                                        <p>
+                                            Remarques et recommandations.
+                                        </p>
+
                                     </div>
+
                                 </div>
+
 
                                 <div class="form-group">
 
                                     <label for="authorComment">
+
                                         Commentaire pour l'auteur
+
                                     </label>
 
                                     <textarea
@@ -179,6 +297,7 @@
                                     ></textarea>
 
                                     <div class="field-footer">
+
                                         <small>
                                             Communicable à l'auteur.
                                         </small>
@@ -186,14 +305,18 @@
                                         <span id="authorCommentCounter">
                                             0 / 3000
                                         </span>
+
                                     </div>
 
                                 </div>
 
+
                                 <div class="form-group confidential-field">
 
                                     <label for="confidentialComment">
+
                                         Commentaire confidentiel
+
                                     </label>
 
                                     <textarea
@@ -204,35 +327,48 @@
                                     ></textarea>
 
                                     <div class="field-footer">
-                                        <small>🔒 Comité uniquement</small>
+
+                                        <small>
+                                            🔒 Comité uniquement
+                                        </small>
 
                                         <span id="confidentialCommentCounter">
                                             0 / 2000
                                         </span>
+
                                     </div>
 
                                 </div>
 
                             </article>
 
+
+                            <!-- RECOMMENDATION -->
+
                             <article class="evaluation-form-card paper-card">
 
                                 <div class="card-heading">
+
                                     <span class="heading-number">05</span>
 
                                     <div>
+
                                         <h2>Recommandation</h2>
 
                                         <p>
                                             Indiquez votre recommandation
                                             au comité scientifique.
                                         </p>
+
                                     </div>
+
                                 </div>
+
 
                                 <div class="recommendation-options">
 
                                     <label class="recommendation-option">
+
                                         <input
                                             type="radio"
                                             name="recommendation"
@@ -241,14 +377,20 @@
                                         >
 
                                         <span class="recommendation-content">
+
                                             <strong>✓ Accepter</strong>
+
                                             <small>
                                                 Communication satisfaisante.
                                             </small>
+
                                         </span>
+
                                     </label>
 
+
                                     <label class="recommendation-option">
+
                                         <input
                                             type="radio"
                                             name="recommendation"
@@ -256,14 +398,22 @@
                                         >
 
                                         <span class="recommendation-content">
-                                            <strong>↻ Révision mineure</strong>
+
+                                            <strong>
+                                                ↻ Révision mineure
+                                            </strong>
+
                                             <small>
                                                 Modifications nécessaires.
                                             </small>
+
                                         </span>
+
                                     </label>
 
+
                                     <label class="recommendation-option">
+
                                         <input
                                             type="radio"
                                             name="recommendation"
@@ -271,28 +421,39 @@
                                         >
 
                                         <span class="recommendation-content">
+
                                             <strong>✕ Refuser</strong>
+
                                             <small>
-                                                Critères scientifiques non satisfaits.
+                                                Critères scientifiques
+                                                non satisfaits.
                                             </small>
+
                                         </span>
+
                                     </label>
 
                                 </div>
 
                             </article>
 
+
+                            <!-- FORM ACTIONS -->
+
                             <div class="evaluation-actions review-actions">
 
                                 <a href="/evaluation/reviewer.html"
                                    class="btn btn-secondary">
+
                                     ← Retour aux évaluations
+
                                 </a>
 
                                 <button
                                     type="submit"
                                     class="btn btn-primary"
-                                    id="submitEvaluationBtn">
+                                    id="submitEvaluationBtn"
+                                >
                                     Envoyer l'évaluation →
                                 </button>
 
@@ -302,11 +463,16 @@
 
                     </div>
 
+
+                    <!-- REVIEW INFORMATION SIDEBAR -->
+
                     <aside class="review-sidebar">
 
                         <div class="sidebar-card paper-card">
 
-                            <h3>🔒 Évaluation en double aveugle</h3>
+                            <h3>
+                                🔒 Évaluation en double aveugle
+                            </h3>
 
                             <p>
                                 Basez votre évaluation uniquement
@@ -315,15 +481,19 @@
 
                         </div>
 
+
                         <div class="sidebar-card paper-card">
 
                             <h3>Barème</h3>
 
                             <div class="scoring-guide">
+
                                 Le barème dépend des critères configurés.
+
                             </div>
 
                         </div>
+
 
                         <div class="sidebar-card deadline-card paper-card">
 
@@ -336,6 +506,7 @@
                             </p>
 
                         </div>
+
 
                         <div class="sidebar-card paper-card">
 
@@ -351,14 +522,29 @@
                     </aside>
 
                 </div>
+
             </div>
+
         </section>
 
     </main>
 
-    <script src="/shared/auth.js" defer></script>
-    <script src="/shared/navbar.js" defer></script>
-    <script src="/evaluation/evaluation.js" defer></script>
+
+    <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+    <footer class="site-footer"
+            style="width:100%; box-sizing:border-box; border-radius:0;">
+
+        <p>
+            © 2026 Université Badji Mokhtar - Annaba
+        </p>
+
+        <p>
+            Plateforme de gestion des manifestations scientifiques
+        </p>
+
+    </footer>
 
 </body>
+
 </html>

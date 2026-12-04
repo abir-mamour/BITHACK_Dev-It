@@ -1,299 +1,589 @@
 <!DOCTYPE html>
 <html lang="fr">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>
-   Proposer un événement | Manifestations scientifiques
-  </title>
-  <link href="events.css" rel="stylesheet"/>
-  <script defer="" src="events.js">
-  </script>
- </head>
- <body data-page="create-event">
-  <div class="demo-notice">
-   Mode démonstration locale — aucune décision réelle ni publication sur Supabase.
-  </div>
-  <div id="eventPage">
-   <!-- HEADER -->
-   <header class="dashboard-header">
-    <div class="logo-area">
-     <div class="dashboard-logo">
-      MS
-     </div>
-     <div class="platform-name">
-      Manifestations scientifiques
-     </div>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Proposer un événement | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/events/events.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/events/events.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body data-page="create-event" class="ubma-layout">
+
+    <div id="eventPage">
+
+        <!-- FIXED HEADER -->
+
+        <header class="dashboard-header ubma-fixed-header">
+
+            <div class="logo-area">
+
+                <img
+                    src="/shared/images/university-logo.png"
+                    alt="Université Badji Mokhtar - Annaba"
+                    class="ubma-university-logo"
+                >
+
+                <div class="platform-name">
+                    Manifestations scientifiques
+                </div>
+
+            </div>
+
+            <div class="profile">
+
+                <div>
+                    <div class="profile-name"></div>
+                    <div class="profile-role"></div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="event-page-body ubma-dashboard-shell">
+
+            <!-- FIXED SIDEBAR -->
+
+            <aside class="sidebar ubma-fixed-sidebar">
+
+                <div class="menu-title">
+                    Navigation
+                </div>
+
+                <nav class="menu" aria-label="Navigation">
+
+                    <a class="menu-item"
+                       href="/events/organizer.html"
+                       data-action="showDashboard">
+                        Tableau de bord
+                    </a>
+
+                    <a class="menu-item"
+                       href="/events/organizer.html#events">
+                        Mes événements
+                    </a>
+
+                    <a class="menu-item active"
+                       href="/events/create-event.html"
+                       aria-current="page">
+                        Nouvel événement
+                    </a>
+
+                    <a class="menu-item"
+                       href="/events/committee.html">
+                        Comité scientifique
+                    </a>
+
+                    <a class="menu-item"
+                       href="/submissions/index.html">
+                        Manifestations publiques
+                    </a>
+
+                </nav>
+
+            </aside>
+
+
+            <!-- MAIN CONTENT -->
+
+            <main class="event-main ubma-dashboard-content">
+
+                <div class="page-header">
+
+                    <button
+                        class="back-button"
+                        data-action="showDashboard"
+                        type="button"
+                    >
+                        ← Retour au tableau de bord
+                    </button>
+
+                    <h1>Proposer un événement</h1>
+
+                    <p>
+                        Renseignez les informations de votre
+                        manifestation scientifique.
+                    </p>
+
+                </div>
+
+
+                <div class="event-form-container">
+
+                    <div class="draft-status">
+
+                        <span class="draft-dot"></span>
+
+                        <span id="draftStatus">
+                            Nouveau brouillon
+                        </span>
+
+                    </div>
+
+
+                    <form id="eventForm" novalidate>
+
+                        <!-- GENERAL INFORMATION -->
+
+                        <section class="form-section">
+
+                            <h2 class="form-section-title">
+                                Informations générales
+                            </h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+
+                                    <label for="eventType">
+                                        Type de manifestation *
+                                    </label>
+
+                                    <select id="eventType" required>
+
+                                        <option value="">
+                                            Sélectionnez un type
+                                        </option>
+
+                                        <option value="international_conference">
+                                            Conférence internationale
+                                        </option>
+
+                                        <option value="national_conference">
+                                            Conférence nationale
+                                        </option>
+
+                                        <option value="international_colloquium">
+                                            Colloque international
+                                        </option>
+
+                                        <option value="national_colloquium">
+                                            Colloque national
+                                        </option>
+
+                                        <option value="thematic_school">
+                                            École thématique
+                                        </option>
+
+                                        <option value="study_day">
+                                            Journée d'étude
+                                        </option>
+
+                                        <option value="seminar">
+                                            Séminaire
+                                        </option>
+
+                                        <option value="workshop">
+                                            Atelier
+                                        </option>
+
+                                        <option value="doctoral_day">
+                                            Journée doctorale
+                                        </option>
+
+                                        <option value="round_table">
+                                            Table ronde
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="eventScope">
+                                        Portée *
+                                    </label>
+
+                                    <select id="eventScope" required>
+
+                                        <option value="">
+                                            Sélectionnez une portée
+                                        </option>
+
+                                        <option value="local">
+                                            Locale
+                                        </option>
+
+                                        <option value="national">
+                                            Nationale
+                                        </option>
+
+                                        <option value="international">
+                                            Internationale
+                                        </option>
+
+                                    </select>
+
+                                    <small id="minimumDelay">
+                                        Délai selon la portée sélectionnée.
+                                    </small>
+
+                                </div>
+
+
+                                <div class="form-field full">
+
+                                    <label for="eventTitle">
+                                        Titre *
+                                    </label>
+
+                                    <input
+                                        id="eventTitle"
+                                        type="text"
+                                        placeholder="Titre de la manifestation"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="organizer">
+                                        Organisateur
+                                    </label>
+
+                                    <input
+                                        id="organizer"
+                                        type="text"
+                                        readonly
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="entity">
+                                        Entité organisatrice
+                                    </label>
+
+                                    <input
+                                        id="entity"
+                                        type="text"
+                                        placeholder="Attribuée automatiquement"
+                                        readonly
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="eventFormat">
+                                        Format *
+                                    </label>
+
+                                    <select id="eventFormat" required>
+
+                                        <option value="in_person">
+                                            Présentiel
+                                        </option>
+
+                                        <option value="hybrid">
+                                            Hybride
+                                        </option>
+
+                                        <option value="online">
+                                            En ligne
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="capacity">
+                                        Capacité en présentiel
+                                    </label>
+
+                                    <input
+                                        id="capacity"
+                                        type="number"
+                                        min="1"
+                                        step="1"
+                                        placeholder="Ex. 200"
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- DATES AND LOCATION -->
+
+                        <section class="form-section">
+
+                            <h2 class="form-section-title">
+                                Dates et lieu
+                            </h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+
+                                    <label for="startDate">
+                                        Date de début *
+                                    </label>
+
+                                    <input
+                                        id="startDate"
+                                        type="date"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="endDate">
+                                        Date de fin *
+                                    </label>
+
+                                    <input
+                                        id="endDate"
+                                        type="date"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field full">
+
+                                    <label for="location">
+                                        Lieu ou plateforme *
+                                    </label>
+
+                                    <input
+                                        id="location"
+                                        type="text"
+                                        placeholder="Université Badji Mokhtar - Annaba"
+                                        required
+                                    >
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- SCIENTIFIC OBJECTIVES -->
+
+                        <section class="form-section">
+
+                            <h2 class="form-section-title">
+                                Objectifs scientifiques
+                            </h2>
+
+                            <div class="form-field full">
+
+                                <label for="objectives">
+                                    Objectifs de la manifestation *
+                                </label>
+
+                                <textarea
+                                    id="objectives"
+                                    rows="6"
+                                    placeholder="Décrivez les objectifs scientifiques..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- BUDGET -->
+
+                        <section class="form-section">
+
+                            <h2 class="form-section-title">
+                                Budget prévisionnel
+                            </h2>
+
+                            <div class="form-field">
+
+                                <label for="budget">
+                                    Budget prévisionnel (DA) *
+                                </label>
+
+                                <input
+                                    id="budget"
+                                    type="number"
+                                    min="0"
+                                    step="0.01"
+                                    required
+                                >
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- CALL FOR PAPERS -->
+
+                        <section class="form-section">
+
+                            <h2 class="form-section-title">
+                                Appel à communications
+                            </h2>
+
+                            <div class="form-grid">
+
+                                <div class="form-field">
+
+                                    <label for="callDeadline">
+                                        Date limite de soumission
+                                    </label>
+
+                                    <input
+                                        id="callDeadline"
+                                        type="date"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field">
+
+                                    <label for="reviewDeadline">
+                                        Date limite d'évaluation
+                                    </label>
+
+                                    <input
+                                        id="reviewDeadline"
+                                        type="date"
+                                    >
+
+                                </div>
+
+
+                                <div class="form-field full">
+
+                                    <label for="authorRegistrationDeadline">
+                                        Date limite d'inscription des auteurs
+                                    </label>
+
+                                    <input
+                                        id="authorRegistrationDeadline"
+                                        type="date"
+                                    >
+
+                                    <small>
+                                        Par défaut : 15 jours avant
+                                        la manifestation.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- PROGRAM -->
+
+                        <section class="form-section">
+
+                            <h2 class="form-section-title">
+                                Programme prévisionnel
+                            </h2>
+
+                            <div class="form-field full">
+
+                                <label for="program">
+                                    Description du programme
+                                </label>
+
+                                <textarea
+                                    id="program"
+                                    rows="6"
+                                    placeholder="Sessions, conférences, ateliers..."
+                                ></textarea>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- MESSAGES -->
+
+                        <p id="pageMessage" role="status"></p>
+
+
+                        <!-- FORM ACTIONS -->
+
+                        <div class="form-actions">
+
+                            <button
+                                type="button"
+                                class="btn-secondary"
+                                data-action="saveDraft"
+                                id="saveDraftBtn"
+                            >
+                                Enregistrer le brouillon
+                            </button>
+
+                            <button
+                                type="submit"
+                                class="btn-primary"
+                                data-action="submitEvent"
+                                id="submitEventBtn"
+                            >
+                                Soumettre pour validation
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+
+                <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+                <footer class="site-footer">
+
+                    <p>
+                        © 2026 Université Badji Mokhtar - Annaba
+                    </p>
+
+                    <p>
+                        Plateforme de gestion des manifestations scientifiques
+                    </p>
+
+                </footer>
+
+            </main>
+
+        </div>
+
     </div>
-    <div class="profile">
-     <div class="profile-icon">
-      👤
-     </div>
-     <div>
-      <div class="profile-name">
-       Dr. Organisateur
-      </div>
-      <div class="profile-role">
-       Organisateur
-      </div>
-     </div>
-    </div>
-   </header>
-   <div class="event-page-body">
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-     <div class="menu-title">
-      Navigation
-     </div>
-     <nav class="menu">
-      <a class="menu-item" href="organizer.html">
-       <span class="menu-icon">
-        ▦
-       </span>
-       <span class="menu-text">
-        Tableau de bord
-       </span>
-      </a>
-      <a class="menu-item active" href="create-event.html">
-       <span class="menu-icon">
-        +
-       </span>
-       <span class="menu-text">
-        Nouvel événement
-       </span>
-      </a>
-      <a class="menu-item" href="../submissions/index.html">
-       <span class="menu-icon">
-        ▤
-       </span>
-       <span class="menu-text">
-        Soumissions
-       </span>
-      </a>
-      <a class="menu-item" href="committee.html">
-       <span class="menu-icon">
-        ♧
-       </span>
-       <span class="menu-text">
-        Comité scientifique
-       </span>
-      </a>
-     </nav>
-    </aside>
-    <!-- MAIN FORM -->
-    <main class="event-main">
-     <div class="page-header">
-      <button class="back-button" data-action="showDashboard" type="button">
-       ← Retour au tableau de bord
-      </button>
-      <h1>
-       Proposer un événement
-      </h1>
-      <p>
-       Remplissez les informations de votre manifestation scientifique.
-                        Vous pouvez sauvegarder votre proposition en brouillon à tout moment.
-      </p>
-     </div>
-     <!-- FORM -->
-     <div class="event-form-container">
-      <!-- DRAFT STATUS -->
-      <div class="draft-status">
-       <span class="draft-dot">
-       </span>
-       <span id="draftStatus">
-        Brouillon prêt à être enregistré
-       </span>
-      </div>
-      <form id="eventForm" novalidate="">
-       <!-- =================================================
-                             SECTION 1 — INFORMATIONS GÉNÉRALES
-                        ================================================== -->
-       <section class="form-section">
-        <h2 class="form-section-title">
-         Informations générales
-        </h2>
-        <div class="form-grid">
-         <!-- TYPE -->
-         <div class="form-field">
-          <label for="eventType">
-           Type d'événement
-           <span class="required">
-            *
-           </span>
-          </label>
-          <select id="eventType" name="eventType" required="">
-           <option value="">
-            Sélectionnez un type
-           </option>
-           <option value="Conférence nationale">
-            Conférence nationale
-           </option>
-           <option value="Conférence internationale">
-            Conférence internationale
-           </option>
-           <option value="Journée d'étude">
-            Journée d'étude
-           </option>
-           <option value="Workshop">
-            Workshop
-           </option>
-           <option value="Séminaire">
-            Séminaire
-           </option>
-          </select>
-          <div class="validation-message" id="eventTypeMessage">
-          </div>
-         </div>
-         <!-- TITRE -->
-         <div class="form-field">
-          <label for="eventTitle">
-           Titre
-           <span class="required">
-            *
-           </span>
-          </label>
-          <input id="eventTitle" name="eventTitle" placeholder="Ex. Journée d'étude sur l'intelligence artificielle" required="" type="text"/>
-          <div class="validation-message" id="eventTitleMessage">
-          </div>
-         </div>
-         <!-- ORGANISATEUR -->
-         <div class="form-field">
-          <label for="organizer">
-           Organisateur
-           <span class="required">
-            *
-           </span>
-          </label>
-          <input id="organizer" name="organizer" placeholder="Nom de l'organisateur" required="" type="text" value=""/>
-          <div class="validation-message" id="organizerMessage">
-          </div>
-         </div>
-         <!-- ENTITÉ -->
-         <div class="form-field">
-          <label for="entity">
-           Laboratoire / département / faculté
-           <span class="required">
-            *
-           </span>
-          </label>
-          <input id="entity" name="entity" placeholder="Ex. Département Informatique" required="" type="text"/>
-          <div class="validation-message" id="entityMessage">
-          </div>
-         </div>
-        </div>
-       </section>
-       <!-- =================================================
-                             SECTION 2 — DATES ET LIEU
-                        ================================================== -->
-       <section class="form-section">
-        <h2 class="form-section-title">
-         Dates et lieu
-        </h2>
-        <div class="form-grid">
-         <!-- DATE DEBUT -->
-         <div class="form-field">
-          <label for="startDate">
-           Date de début
-           <span class="required">
-            *
-           </span>
-          </label>
-          <input id="startDate" name="startDate" required="" type="date"/>
-          <div class="validation-message" id="startDateMessage">
-          </div>
-         </div>
-         <!-- DATE FIN -->
-         <div class="form-field">
-          <label for="endDate">
-           Date de fin
-           <span class="required">
-            *
-           </span>
-          </label>
-          <input id="endDate" name="endDate" required="" type="date"/>
-          <div class="validation-message" id="endDateMessage">
-          </div>
-         </div>
-         <!-- LIEU -->
-         <div class="form-field full">
-          <label for="location">
-           Lieu
-           <span class="required">
-            *
-           </span>
-          </label>
-          <input id="location" name="location" placeholder="Ex. Université Badji Mokhtar - Annaba" required="" type="text"/>
-          <div class="validation-message" id="locationMessage">
-          </div>
-         </div>
-        </div>
-       </section>
-       <!-- =================================================
-                             SECTION 3 — OBJECTIFS
-                        ================================================== -->
-       <section class="form-section">
-        <h2 class="form-section-title">
-         Objectifs de l'événement
-        </h2>
-        <div class="form-grid">
-         <div class="form-field full">
-          <label for="objectives">
-           Objectifs
-           <span class="required">
-            *
-           </span>
-          </label>
-          <textarea id="objectives" name="objectives" placeholder="Décrivez les objectifs scientifiques de la manifestation..." required=""></textarea>
-          <span class="form-help">
-           Présentez brièvement les objectifs et l'intérêt scientifique de l'événement.
-          </span>
-          <div class="validation-message" id="objectivesMessage">
-          </div>
-         </div>
-        </div>
-       </section>
-       <!-- =================================================
-                             SECTION 4 — BUDGET
-                        ================================================== -->
-       <section class="form-section">
-        <h2 class="form-section-title">
-         Budget prévisionnel
-        </h2>
-        <div class="form-grid">
-         <div class="form-field">
-          <label for="budget">
-           Budget prévisionnel
-           <span class="required">
-            *
-           </span>
-          </label>
-          <div class="budget-wrapper">
-           <input id="budget" min="0" name="budget" placeholder="Ex. 250000" required="" step="0.01" type="number"/>
-           <span class="budget-unit">
-            DA
-           </span>
-          </div>
-          <span class="form-help">
-           Montant estimatif total du budget de l'événement.
-          </span>
-          <div class="validation-message" id="budgetMessage">
-          </div>
-         </div>
-        </div>
-       </section>
-       <!-- ACTIONS -->
-       <div class="form-actions">
-        <button class="secondary-button" data-action="saveDraft" type="button">
-         Enregistrer comme brouillon
-        </button>
-        <button class="primary-button" type="submit">
-         Soumettre la proposition
-        </button>
-       </div>
-      </form>
-     </div>
-    </main>
-   </div>
-  </div>
- </body>
+
+</body>
+
 </html>

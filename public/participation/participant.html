@@ -1,196 +1,737 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Reçu de paiement - Manifestations scientifiques</title>
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Espace participant — UBMA</title>
 
     <!-- Shared CSS -->
+
     <link rel="stylesheet" href="/shared/style.css">
 
     <!-- Participation CSS -->
-    <link rel="stylesheet" href="/participation/participation.css">
-</head>
 
-<body>
+    <link rel="stylesheet"
+          href="/participation/participation.css">
 
-    <!-- Navigation -->
-    <div id="navbar"></div>
+    <!-- Shared layout -->
 
+    <link rel="stylesheet"
+          href="/shared/layout.css">
 
-    <main class="receipt-page">
-
-        <!-- Success Header -->
-        <section class="receipt-success">
-
-            <div class="success-icon">
-                ✓
-            </div>
-
-            <h1>Paiement réussi</h1>
-
-            <p>
-                Votre inscription à la manifestation scientifique
-                a été confirmée avec succès.
-            </p>
-
-        </section>
-
-
-        <!-- Receipt Card -->
-        <section class="receipt-card">
-
-            <div class="receipt-header">
-                <span class="page-label">REÇU DE PAIEMENT</span>
-
-                <h2>
-                    Journée d'étude sur l'intelligence artificielle
-                </h2>
-
-                <p>
-                    Université Badji Mokhtar — Annaba
-                </p>
-            </div>
-
-
-            <!-- Registration Information -->
-            <div class="receipt-section">
-
-                <h3>Informations d'inscription</h3>
-
-                <div class="receipt-row">
-                    <span>Numéro d'inscription</span>
-                    <strong>INS-00231</strong>
-                </div>
-
-                <div class="receipt-row">
-                    <span>Participant</span>
-                    <strong>Nino</strong>
-                </div>
-
-                <div class="receipt-row">
-                    <span>Catégorie</span>
-                    <strong>Étudiant</strong>
-                </div>
-
-                <div class="receipt-row">
-                    <span>Événement</span>
-                    <strong>Journée d'étude</strong>
-                </div>
-
-            </div>
-
-
-            <!-- Payment Information -->
-            <div class="receipt-section">
-
-                <h3>Détails du paiement</h3>
-
-                <div class="receipt-row">
-                    <span>Montant payé</span>
-                    <strong>2 500 DA</strong>
-                </div>
-
-                <div class="receipt-row">
-                    <span>Date</span>
-                    <strong>03/12/2026</strong>
-                </div>
-
-                <div class="receipt-row">
-                    <span>Référence de transaction</span>
-                    <strong>TXN-83921</strong>
-                </div>
-
-                <div class="receipt-row">
-                    <span>Statut</span>
-                    <strong class="status-success">
-                        Paiement confirmé
-                    </strong>
-                </div>
-
-            </div>
-
-
-            <!-- Confirmation -->
-            <div class="receipt-confirmation">
-
-                <div class="confirmation-icon">
-                    ✓
-                </div>
-
-                <div>
-                    <h3>Inscription confirmée</h3>
-
-                    <p>
-                        Conservez ce reçu. Il pourra être utilisé
-                        pour accéder à votre badge et à votre espace participant.
-                    </p>
-                </div>
-
-            </div>
-
-
-            <!-- Actions -->
-            <div class="receipt-actions">
-
-                <button
-                    type="button"
-                    class="btn-primary"
-                    id="downloadReceipt"
-                >
-                    Télécharger le reçu PDF
-                </button>
-
-                <a
-                    href="/participation/participant.html"
-                    class="btn-secondary"
-                >
-                    Voir mon espace participant
-                </a>
-
-            </div>
-
-        </section>
-
-
-        <!-- Event Information -->
-        <section class="event-info">
-
-            <h2>Informations sur l'événement</h2>
-
-            <div class="event-details">
-
-                <div>
-                    <span>Date</span>
-                    <strong>12 — 13 Mars 2027</strong>
-                </div>
-
-                <div>
-                    <span>Lieu</span>
-                    <strong>Université Badji Mokhtar — Annaba</strong>
-                </div>
-
-                <div>
-                    <span>Statut</span>
-                    <strong class="status-success">
-                        Inscription confirmée
-                    </strong>
-                </div>
-
-            </div>
-
-        </section>
-
-    </main>
-
+    <link rel="stylesheet"
+          href="/shared/interface-final.css">
 
     <!-- Shared JavaScript -->
-    <script src="/shared/navbar.js"></script>
-    <script src="/shared/auth.js"></script>
+
+    <script src="/shared/auth.js" defer></script>
+
+    <script src="/shared/navbar.js" defer></script>
+
+    <script src="/shared/layout.js" defer></script>
+
+    <!-- PDF generation -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"
+        defer>
+    </script>
+
+    <!-- QR code generation -->
+
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+        defer>
+    </script>
 
     <!-- Participation JavaScript -->
-    <script src="/participation/participation.js"></script>
+
+    <script src="/participation/participation.js"
+            defer></script>
+
+
+    <style>
+
+        .participant-page {
+            background: #f4f6f8;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .participant-hero {
+            background: #12345a;
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .participant-hero h1 {
+            color: white;
+            margin: 8px 0 12px;
+            font-size: 30px;
+        }
+
+        .participant-hero p {
+            color: #e1eaf3;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .participant-hero .page-label {
+            color: #cbdced;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .participant-stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .participant-stat {
+            background: white;
+            border: 1px solid #dce3e9;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .participant-stat span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .participant-stat strong {
+            display: block;
+            color: #12345a;
+            font-size: 30px;
+            margin-top: 10px;
+        }
+
+        .participant-panel {
+            background: white;
+            border: 1px solid #dce3e9;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            scroll-margin-top: 110px;
+        }
+
+        .participant-panel h2 {
+            color: #12345a;
+            margin: 0 0 10px;
+        }
+
+        .participant-panel-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .participant-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .participant-toolbar select {
+            padding: 10px 14px;
+            border: 1px solid #dce3e9;
+            border-radius: 6px;
+            background: white;
+            color: #263746;
+        }
+
+        .participant-list {
+            display: grid;
+            gap: 18px;
+        }
+
+        .participant-registration-card {
+            border: 1px solid #dce3e9;
+            border-radius: 10px;
+            padding: 20px;
+            background: white;
+        }
+
+        .participant-registration-card h3 {
+            color: #12345a;
+            margin: 0 0 12px;
+        }
+
+        .participant-registration-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .participant-registration-details {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(160px, 1fr));
+            gap: 15px;
+            margin: 18px 0;
+        }
+
+        .participant-registration-details span {
+            display: block;
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .participant-registration-details strong {
+            color: #263746;
+            overflow-wrap: anywhere;
+        }
+
+        .participant-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 15px;
+            border-top: 1px solid #e5eaf0;
+        }
+
+        .participant-status {
+            display: inline-block;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .participant-status.paid {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .participant-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .participant-status.failed {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .participant-empty {
+            padding: 35px 20px;
+            text-align: center;
+            color: #64748b;
+            border: 1px dashed #dce3e9;
+            border-radius: 8px;
+        }
+
+        .participant-notice {
+            padding: 14px 18px;
+            background: #eaf2fa;
+            color: #12345a;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .participant-notice.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .participant-notice.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .participant-document-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border: 1px solid #dce3e9;
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .participant-document-card h3 {
+            color: #12345a;
+            margin: 0 0 6px;
+        }
+
+        .participant-document-card p {
+            color: #64748b;
+            margin: 5px 0;
+        }
+
+        .participant-help {
+            background: #f8fafc;
+            border-left: 4px solid #1e5a91;
+            padding: 16px 20px;
+            line-height: 1.7;
+            color: #475569;
+        }
+
+        .participant-page [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+
+            .participant-page {
+                padding: 16px;
+            }
+
+            .participant-hero {
+                padding: 24px;
+            }
+
+            .participant-hero h1 {
+                font-size: 24px;
+            }
+
+            .participant-panel {
+                padding: 18px;
+            }
+
+            .participant-actions > * {
+                flex: 1 1 180px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="ubma-layout">
+
+
+    <!-- Fixed Header -->
+
+    <header id="navbar"
+            class="dashboard-header"></header>
+
+
+    <!-- Dashboard Layout -->
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+
+        <!-- Fixed Sidebar -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="sidebar-header">
+
+                <h3>Espace participant</h3>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="/participation/participant.html"
+                   class="sidebar-link active">
+
+                    Tableau de bord
+
+                </a>
+
+
+                <a href="#myRegistrations"
+                   class="sidebar-link">
+
+                    Mes inscriptions
+
+                </a>
+
+
+                <a href="#myDocuments"
+                   class="sidebar-link">
+
+                    Mes documents
+
+                </a>
+
+
+                <a href="/submissions/my-submissions.html"
+                   class="sidebar-link">
+
+                    Mes communications
+
+                </a>
+
+
+                <a href="/submissions/index.html"
+                   class="sidebar-link">
+
+                    Manifestations scientifiques
+
+                </a>
+
+
+                <a href="#participantHelp"
+                   class="sidebar-link">
+
+                    Aide et informations
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+
+        <main class="participant-page ubma-dashboard-content"
+              id="participantPage">
+
+
+            <!-- Dashboard Header -->
+
+            <section class="participant-hero">
+
+                <span class="page-label">
+
+                    ESPACE PERSONNEL
+
+                </span>
+
+                <h1>
+
+                    Bienvenue,
+
+                    <span id="participantName">
+                        Participant
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Retrouvez vos inscriptions, vos paiements,
+                    vos badges et vos attestations de participation
+                    aux manifestations scientifiques.
+
+                </p>
+
+            </section>
+
+
+            <!-- Loading and messages -->
+
+            <div id="participantNotice"
+                 class="participant-notice"
+                 role="status"
+                 aria-live="polite">
+
+                Chargement de votre espace participant...
+
+            </div>
+
+
+            <!-- Authenticated Content -->
+
+            <div id="participantContent" hidden>
+
+
+                <!-- Statistics -->
+
+                <section class="participant-stats">
+
+                    <div class="participant-stat">
+
+                        <span>Mes inscriptions</span>
+
+                        <strong id="totalRegistrations">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="participant-stat">
+
+                        <span>Inscriptions confirmées</span>
+
+                        <strong id="confirmedRegistrations">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="participant-stat">
+
+                        <span>Paiements à finaliser</span>
+
+                        <strong id="pendingPayments">
+                            —
+                        </strong>
+
+                    </div>
+
+
+                    <div class="participant-stat">
+
+                        <span>Présences confirmées</span>
+
+                        <strong id="confirmedAttendance">
+                            —
+                        </strong>
+
+                    </div>
+
+                </section>
+
+
+                <!-- My Registrations -->
+
+                <section class="participant-panel"
+                         id="myRegistrations">
+
+                    <h2>Mes inscriptions</h2>
+
+                    <p class="participant-panel-description">
+
+                        Consultez vos manifestations et
+                        gérez vos inscriptions.
+
+                    </p>
+
+
+                    <div class="participant-toolbar">
+
+                        <select id="registrationFilter"
+                                aria-label="Filtrer les inscriptions">
+
+                            <option value="all">
+                                Toutes les inscriptions
+                            </option>
+
+                            <option value="paid">
+                                Confirmées
+                            </option>
+
+                            <option value="pending">
+                                En attente de paiement
+                            </option>
+
+                            <option value="failed">
+                                Paiement refusé
+                            </option>
+
+                        </select>
+
+
+                        <a href="/submissions/index.html"
+                           class="btn btn-primary">
+
+                            + Nouvelle inscription
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Dynamic Registration Cards -->
+
+                    <div id="registrationsList"
+                         class="participant-list">
+
+                        <div class="participant-empty">
+
+                            Chargement des inscriptions...
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- My Documents -->
+
+                <section class="participant-panel"
+                         id="myDocuments">
+
+                    <h2>Mes documents</h2>
+
+                    <p class="participant-panel-description">
+
+                        Retrouvez les documents générés
+                        pour vos manifestations scientifiques.
+
+                        Chaque document dispose d'un code
+                        de vérification unique.
+
+                    </p>
+
+
+                    <div id="documentsList"
+                         class="participant-list">
+
+                        <div class="participant-empty">
+
+                            Aucun document chargé.
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Online Participation -->
+
+                <section class="participant-panel"
+                         id="onlineParticipation">
+
+                    <h2>Participation à distance</h2>
+
+                    <p class="participant-panel-description">
+
+                        Accédez à vos manifestations
+                        en ligne depuis votre espace personnel.
+
+                    </p>
+
+
+                    <div id="onlineEventsList"
+                         class="participant-list">
+
+                        <div class="participant-empty">
+
+                            Aucune manifestation en ligne.
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="participant-help"
+                         style="margin-top: 20px;">
+
+                        Votre connexion personnelle peut
+                        être enregistrée pendant les dates
+                        officielles de la manifestation.
+
+                        Les liens de visioconférence seront
+                        disponibles selon le programme scientifique.
+
+                    </div>
+
+                </section>
+
+
+                <!-- Help and Conditions -->
+
+                <section class="participant-panel"
+                         id="participantHelp">
+
+                    <h2>Informations importantes</h2>
+
+
+                    <div class="participant-help">
+
+                        <p>
+
+                            <strong>Reçu de paiement :</strong>
+
+                            disponible après confirmation
+                            du paiement simulé.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Badge participant :</strong>
+
+                            disponible après confirmation
+                            de votre inscription.
+
+                            Présentez votre QR code à l'agent
+                            chargé du contrôle de présence
+                            lors d'une participation sur place.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Attestation de participation :</strong>
+
+                            disponible après la fin de la
+                            manifestation si votre présence
+                            a été confirmée.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Vérification des documents :</strong>
+
+                            les documents peuvent être vérifiés
+                            à l'aide de leur QR code ou de leur
+                            code de vérification.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="participant-actions">
+
+                        <a href="/participation/verify.html"
+                           class="btn btn-secondary">
+
+                            Vérifier un document
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Shared Footer -->
+
+            <footer class="ubma-footer">
+
+                <p>
+                    Université Badji Mokhtar – Annaba
+                </p>
+
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
 
 </body>
+
 </html>
