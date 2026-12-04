@@ -108,10 +108,12 @@ app.get('/api/auth/me', authenticate, (req, res) => {
 
 // Module routes
 app.use('/api/events', require('./routes/events'));
+app.use('/api/committee', require('./routes/committee'));
 
 // app.use('/api/submissions', require('./routes/submissions'));
 // app.use('/api/evaluation', require('./routes/evaluation'));
 // app.use('/api/participation', require('./routes/participation'));
+
 
 app.use('/api', (req, res) => {
     res.status(404).json({
