@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Badge participant - Manifestations scientifiques</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/participation/participation.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <main class="badge-page">
+
+        <!-- Header -->
+        <section class="page-header">
+            <span class="page-label">ACCÈS À L'ÉVÉNEMENT</span>
+
+            <h1>Votre badge</h1>
+
+            <p>
+                Présentez ce badge à l'entrée de l'événement.
+            </p>
+        </section>
+
+
+        <!-- Badge -->
+        <section class="badge-card">
+
+            <div class="badge-header">
+                <span class="badge-event-type">
+                    MANIFESTATION SCIENTIFIQUE
+                </span>
+
+                <h2>
+                    Journée d'étude sur l'intelligence artificielle
+                </h2>
+
+                <p>
+                    Université Badji Mokhtar — Annaba
+                </p>
+            </div>
+
+
+            <!-- Participant -->
+            <div class="badge-participant">
+
+                <h3>Nino</h3>
+
+                <p class="participant-role">
+                    PARTICIPANTE
+                </p>
+
+            </div>
+
+
+            <!-- QR Code -->
+            <div class="qr-section">
+
+                <div
+                    id="qrCode"
+                    class="qr-code"
+                    aria-label="QR Code du participant"
+                >
+                    QR
+                </div>
+
+                <p>
+                    Scannez ce QR Code pour vérifier votre inscription.
+                </p>
+
+            </div>
+
+
+            <!-- Registration ID -->
+            <div class="badge-id">
+
+                <span>ID d'inscription</span>
+
+                <strong>INS-00231</strong>
+
+            </div>
+
+
+            <!-- Status -->
+            <div class="badge-status">
+
+                <span class="status-icon">✓</span>
+
+                <div>
+                    <strong>Inscription confirmée</strong>
+
+                    <p>
+                        Paiement confirmé
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Event Dates -->
+            <div class="badge-event-details">
+
+                <div>
+                    <span>Date</span>
+                    <strong>12 — 13 Mars 2027</strong>
+                </div>
+
+                <div>
+                    <span>Lieu</span>
+                    <strong>Université Badji Mokhtar — Annaba</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="badge-actions">
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    id="downloadBadge"
+                >
+                    Télécharger mon badge
+                </button>
+
+                <button
+                    type="button"
+                    class="btn-secondary"
+                    id="printBadge"
+                >
+                    Imprimer
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/shared/navbar.js"></script>
+    <script src="/shared/auth.js"></script>
+    <script src="/participation/participation.js"></script>
+
+</body>
+</html>

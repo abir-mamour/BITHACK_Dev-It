@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inscription à l'événement</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="/shared/style.css">
+
+    <!-- Participation CSS -->
+    <link rel="stylesheet" href="/participation/participation.css">
+
+    <!-- Shared JS -->
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+
+    <!-- Participation JS -->
+    <script src="/participation/participation.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <header id="navbar"></header>
+
+    <main class="registration-page">
+
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="container">
+                <div class="breadcrumb">
+                    <a href="/events/committee.html">Événement</a>
+                    <span>›</span>
+                    <span>Inscription</span>
+                </div>
+
+                <h1>Inscription à l'événement</h1>
+
+                <p>
+                    Inscrivez-vous à la manifestation scientifique
+                    et réservez votre participation.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- Event Summary -->
+        <section class="event-summary">
+            <div class="container">
+
+                <div class="event-summary-card">
+
+                    <div class="event-summary-info">
+                        <span class="event-label">Manifestation scientifique</span>
+
+                        <h2>
+                            Journée Nationale de l'Innovation
+                            et des Technologies
+                        </h2>
+
+                        <p>
+                            <strong>📅 Date :</strong>
+                            15 – 16 Avril 2027
+                        </p>
+
+                        <p>
+                            <strong>📍 Lieu :</strong>
+                            Université Badji Mokhtar – Annaba
+                        </p>
+                    </div>
+
+                    <div class="event-summary-status">
+                        <span class="status-badge">
+                            Inscriptions ouvertes
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Registration Content -->
+        <section class="registration-section">
+            <div class="container">
+
+                <div class="registration-layout">
+
+                    <!-- Main Form -->
+                    <div class="registration-card">
+
+                        <div class="card-header">
+                            <span class="step-number">1</span>
+
+                            <div>
+                                <h2>Informations personnelles</h2>
+                                <p>
+                                    Veuillez renseigner vos informations
+                                    pour finaliser votre inscription.
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <form id="registrationForm">
+
+                            <!-- First name / Last name -->
+                            <div class="form-row">
+
+                                <div class="form-group">
+                                    <label for="firstName">
+                                        Prénom
+                                        <span>*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="firstName"
+                                        name="firstName"
+                                        placeholder="Ex : Abir"
+                                        required
+                                    >
+                                </div>
+
+
+                                <div class="form-group">
+                                    <label for="lastName">
+                                        Nom
+                                        <span>*</span>
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="lastName"
+                                        name="lastName"
+                                        placeholder="Ex : Mamour"
+                                        required
+                                    >
+                                </div>
+
+                            </div>
+
+
+                            <!-- Email -->
+                            <div class="form-group">
+
+                                <label for="email">
+                                    Adresse e-mail
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    placeholder="exemple@email.com"
+                                    required
+                                >
+
+                                <small>
+                                    Votre reçu et votre confirmation
+                                    d'inscription seront envoyés à cette adresse.
+                                </small>
+
+                            </div>
+
+
+                            <!-- Phone -->
+                            <div class="form-group">
+
+                                <label for="phone">
+                                    Numéro de téléphone
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                    type="tel"
+                                    id="phone"
+                                    name="phone"
+                                    placeholder="05 XX XX XX XX"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- Category -->
+                            <div class="card-header category-header">
+                                <span class="step-number">2</span>
+
+                                <div>
+                                    <h2>Type de participant</h2>
+                                    <p>
+                                        Sélectionnez la catégorie correspondant
+                                        à votre profil.
+                                    </p>
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="category">
+                                    Catégorie
+                                    <span>*</span>
+                                </label>
+
+                                <select
+                                    id="category"
+                                    name="category"
+                                    required
+                                >
+                                    <option value="">
+                                        -- Sélectionnez une catégorie --
+                                    </option>
+
+                                    <option value="student" data-price="1000">
+                                        Étudiant(e) — 1 000 DA
+                                    </option>
+
+                                    <option value="researcher" data-price="2500">
+                                        Enseignant(e) / Chercheur(e) — 2 500 DA
+                                    </option>
+
+                                    <option value="professional" data-price="3000">
+                                        Professionnel(le) — 3 000 DA
+                                    </option>
+
+                                    <option value="external" data-price="3500">
+                                        Participant externe — 3 500 DA
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <!-- Institution -->
+                            <div class="form-group">
+
+                                <label for="institution">
+                                    Établissement / Organisme
+                                    <span>*</span>
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="institution"
+                                    name="institution"
+                                    placeholder="Ex : Université Badji Mokhtar - Annaba"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <!-- Student ID -->
+                            <div
+                                class="form-group"
+                                id="studentIdGroup"
+                            >
+
+                                <label for="studentId">
+                                    Matricule étudiant
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="studentId"
+                                    name="studentId"
+                                    placeholder="Ex : 202312345"
+                                >
+
+                            </div>
+
+
+                            <!-- Participation type -->
+                            <div class="card-header category-header">
+
+                                <span class="step-number">3</span>
+
+                                <div>
+                                    <h2>Type de participation</h2>
+                                    <p>
+                                        Précisez comment vous souhaitez
+                                        participer à l'événement.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="participation-options">
+
+                                <label class="radio-card">
+
+                                    <input
+                                        type="radio"
+                                        name="participationType"
+                                        value="presentiel"
+                                        checked
+                                    >
+
+                                    <span class="radio-content">
+                                        <strong>Présentiel</strong>
+                                        <small>
+                                            Participation sur place
+                                        </small>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="radio-card">
+
+                                    <input
+                                        type="radio"
+                                        name="participationType"
+                                        value="en-ligne"
+                                    >
+
+                                    <span class="radio-content">
+                                        <strong>En ligne</strong>
+                                        <small>
+                                            Participation à distance
+                                        </small>
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- Options -->
+                            <div class="card-header category-header">
+
+                                <span class="step-number">4</span>
+
+                                <div>
+                                    <h2>Options supplémentaires</h2>
+                                    <p>
+                                        Sélectionnez les options souhaitées.
+                                    </p>
+                                </div>
+
+                            </div>
+
+
+                            <div class="checkbox-group">
+
+                                <label class="checkbox-card">
+
+                                    <input
+                                        type="checkbox"
+                                        id="certificate"
+                                        name="certificate"
+                                    >
+
+                                    <span>
+                                        <strong>
+                                            Certificat de participation
+                                        </strong>
+
+                                        <small>
+                                            Recevoir une attestation numérique
+                                            après l'événement.
+                                        </small>
+                                    </span>
+
+                                </label>
+
+
+                                <label class="checkbox-card">
+
+                                    <input
+                                        type="checkbox"
+                                        id="lunch"
+                                        name="lunch"
+                                        data-price="500"
+                                    >
+
+                                    <span>
+                                        <strong>
+                                            Déjeuner
+                                        </strong>
+
+                                        <small>
+                                            Déjeuner inclus pendant la journée
+                                            de l'événement — +500 DA.
+                                        </small>
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- Consent -->
+                            <div class="form-consent">
+
+                                <label>
+
+                                    <input
+                                        type="checkbox"
+                                        id="terms"
+                                        name="terms"
+                                        required
+                                    >
+
+                                    <span>
+                                        J'accepte les conditions d'inscription
+                                        et autorise le traitement de mes
+                                        informations dans le cadre de cet
+                                        événement.
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+
+                            <!-- Submit -->
+                            <div class="form-actions">
+
+                                <a
+                                    href="/events/committee.html"
+                                    class="btn btn-secondary"
+                                >
+                                    Annuler
+                                </a>
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-primary"
+                                >
+                                    Continuer vers le paiement →
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- Registration Summary -->
+                    <aside class="registration-summary">
+
+                        <div class="summary-card">
+
+                            <div class="summary-header">
+                                <h2>Résumé</h2>
+                            </div>
+
+
+                            <div class="summary-event">
+
+                                <span>Événement</span>
+
+                                <strong>
+                                    Journée Nationale de l'Innovation
+                                    et des Technologies
+                                </strong>
+
+                            </div>
+
+
+                            <div class="summary-details">
+
+                                <div class="summary-line">
+                                    <span>Catégorie</span>
+                                    <strong id="summaryCategory">
+                                        Non sélectionnée
+                                    </strong>
+                                </div>
+
+
+                                <div class="summary-line">
+                                    <span>Participation</span>
+                                    <strong id="summaryParticipation">
+                                        Présentiel
+                                    </strong>
+                                </div>
+
+
+                                <div class="summary-line">
+                                    <span>Inscription</span>
+                                    <strong id="registrationPrice">
+                                        0 DA
+                                    </strong>
+                                </div>
+
+
+                                <div
+                                    class="summary-line"
+                                    id="lunchSummary"
+                                    hidden
+                                >
+                                    <span>Déjeuner</span>
+                                    <strong>
+                                        +500 DA
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="summary-total">
+
+                                <span>Total</span>
+
+                                <strong id="totalPrice">
+                                    0 DA
+                                </strong>
+
+                            </div>
+
+
+                            <div class="payment-info">
+
+                                <span>🔒</span>
+
+                                <p>
+                                    Le paiement sera effectué à l'étape
+                                    suivante via une simulation de paiement
+                                    sécurisée.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Help -->
+                        <div class="help-card">
+
+                            <h3>Besoin d'aide ?</h3>
+
+                            <p>
+                                Pour toute question concernant votre
+                                inscription, contactez le comité
+                                d'organisation.
+                            </p>
+
+                            <a href="mailto:contact@sciflow.dz">
+                                contact@sciflow.dz
+                            </a>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+</body>
+</html>

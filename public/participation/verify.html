@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Vérification du badge - Manifestations scientifiques</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/participation/participation.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+
+    <main class="verification-page">
+
+        <!-- Header -->
+        <section class="page-header">
+
+            <span class="page-label">VÉRIFICATION</span>
+
+            <h1>Vérification du badge</h1>
+
+            <p>
+                Vérifiez l'authenticité d'une inscription à une
+                manifestation scientifique.
+            </p>
+
+        </section>
+
+
+        <!-- Verification Form -->
+        <section class="verification-card">
+
+            <div class="verification-icon">
+                ✓
+            </div>
+
+            <h2>Inscription valide</h2>
+
+            <p class="verification-message">
+                Le badge présenté correspond à une inscription
+                valide et à un paiement confirmé.
+            </p>
+
+
+            <!-- Participant Information -->
+            <div class="verification-details">
+
+                <div class="verification-row">
+                    <span>Nom</span>
+                    <strong>Nino</strong>
+                </div>
+
+                <div class="verification-row">
+                    <span>Événement</span>
+                    <strong>
+                        Journée d'étude sur l'intelligence artificielle
+                    </strong>
+                </div>
+
+                <div class="verification-row">
+                    <span>Date</span>
+                    <strong>12 — 13 Mars 2027</strong>
+                </div>
+
+                <div class="verification-row">
+                    <span>Statut</span>
+                    <strong class="status-success">
+                        Paiement confirmé
+                    </strong>
+                </div>
+
+                <div class="verification-row">
+                    <span>Inscription</span>
+                    <strong>INS-00231</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Verification Code -->
+            <div class="verification-code">
+
+                <span>Code de vérification</span>
+
+                <strong>VER-83921</strong>
+
+            </div>
+
+
+            <!-- Search Another Badge -->
+            <div class="verify-again">
+
+                <h3>Vérifier une autre inscription</h3>
+
+                <form id="verificationForm">
+
+                    <label for="registrationId">
+                        Numéro d'inscription
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registrationId"
+                        name="registrationId"
+                        placeholder="Ex. INS-00231"
+                        required
+                    >
+
+                    <button
+                        type="submit"
+                        class="btn-primary"
+                    >
+                        Vérifier
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="/shared/navbar.js"></script>
+    <script src="/participation/participation.js"></script>
+
+</body>
+</html>

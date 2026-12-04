@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Reçu de paiement - Manifestations scientifiques</title>
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="/shared/style.css">
+
+    <!-- Participation CSS -->
+    <link rel="stylesheet" href="/participation/participation.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <div id="navbar"></div>
+
+
+    <main class="receipt-page">
+
+        <!-- Success Header -->
+        <section class="receipt-success">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h1>Paiement réussi</h1>
+
+            <p>
+                Votre inscription à la manifestation scientifique
+                a été confirmée avec succès.
+            </p>
+
+        </section>
+
+
+        <!-- Receipt Card -->
+        <section class="receipt-card">
+
+            <div class="receipt-header">
+                <span class="page-label">REÇU DE PAIEMENT</span>
+
+                <h2>
+                    Journée d'étude sur l'intelligence artificielle
+                </h2>
+
+                <p>
+                    Université Badji Mokhtar — Annaba
+                </p>
+            </div>
+
+
+            <!-- Registration Information -->
+            <div class="receipt-section">
+
+                <h3>Informations d'inscription</h3>
+
+                <div class="receipt-row">
+                    <span>Numéro d'inscription</span>
+                    <strong>INS-00231</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Participant</span>
+                    <strong>Nino</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Catégorie</span>
+                    <strong>Étudiant</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Événement</span>
+                    <strong>Journée d'étude</strong>
+                </div>
+
+            </div>
+
+
+            <!-- Payment Information -->
+            <div class="receipt-section">
+
+                <h3>Détails du paiement</h3>
+
+                <div class="receipt-row">
+                    <span>Montant payé</span>
+                    <strong>2 500 DA</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Date</span>
+                    <strong>03/12/2026</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Référence de transaction</span>
+                    <strong>TXN-83921</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Statut</span>
+                    <strong class="status-success">
+                        Paiement confirmé
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <!-- Confirmation -->
+            <div class="receipt-confirmation">
+
+                <div class="confirmation-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <h3>Inscription confirmée</h3>
+
+                    <p>
+                        Conservez ce reçu. Il pourra être utilisé
+                        pour accéder à votre badge et à votre espace participant.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Actions -->
+            <div class="receipt-actions">
+
+                <button
+                    type="button"
+                    class="btn-primary"
+                    id="downloadReceipt"
+                >
+                    Télécharger le reçu PDF
+                </button>
+
+                <a
+                    href="/participation/participant.html"
+                    class="btn-secondary"
+                >
+                    Voir mon espace participant
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- Event Information -->
+        <section class="event-info">
+
+            <h2>Informations sur l'événement</h2>
+
+            <div class="event-details">
+
+                <div>
+                    <span>Date</span>
+                    <strong>12 — 13 Mars 2027</strong>
+                </div>
+
+                <div>
+                    <span>Lieu</span>
+                    <strong>Université Badji Mokhtar — Annaba</strong>
+                </div>
+
+                <div>
+                    <span>Statut</span>
+                    <strong class="status-success">
+                        Inscription confirmée
+                    </strong>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Shared JavaScript -->
+    <script src="/shared/navbar.js"></script>
+    <script src="/shared/auth.js"></script>
+
+    <!-- Participation JavaScript -->
+    <script src="/participation/participation.js"></script>
+
+</body>
+</html>
