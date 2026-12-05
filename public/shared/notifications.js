@@ -19,12 +19,13 @@ async function loadNotifications(page = notificationPage) {
         notificationItems.replaceChildren(...result.items.map(notification => {
             const item = document.createElement('li');
             const header = document.createElement('header');
-            const title = document.createElement('h2');
+            const title = document.createElement('h3');
             const metadata = document.createElement('div');
             const message = document.createElement('p');
             item.className = 'notifications-item';
             header.className = 'notifications-item-heading';
             metadata.className = 'notifications-metadata';
+            message.className = 'notifications-message';
             title.textContent = notification.title;
             message.textContent = notification.message;
             if (!notification.is_read) {

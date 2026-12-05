@@ -677,6 +677,15 @@ textarea.valid {
     gap: 0.6rem;
 }
 
+.review-budget-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.review-budget-actions .secondary-button { text-decoration: none; }
+#budgetReview { scroll-margin-block-start: 1rem; }
+
 .budget-optimizer-summary > div,
 #budgetOptimizerChanges > li {
     padding: 0.7rem;

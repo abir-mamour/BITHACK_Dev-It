@@ -2,6 +2,30 @@
 
 (function () {
 
+    function installThemeToggle(container) {
+        if (!window.ubmaAppearance) return;
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'ubma-theme-toggle ubma-pastel-icon';
+        toggle.setAttribute('aria-label', 'Mode sombre');
+        for (const [side, glyph] of [['sun', '☀︎'], ['moon', '☾']]) {
+            const icon = document.createElement('span');
+            icon.className = `ubma-theme-${side}`;
+            icon.setAttribute('aria-hidden', 'true');
+            icon.textContent = glyph;
+            toggle.append(icon);
+        }
+        function renderThemeToggle() {
+            const dark = document.documentElement.dataset.theme === 'dark';
+            toggle.setAttribute('aria-pressed', String(dark));
+            toggle.title = dark ? 'Passer au mode clair' : 'Passer au mode sombre';
+        }
+        renderThemeToggle();
+        window.addEventListener('ubma:themechange', renderThemeToggle);
+        toggle.addEventListener('click', window.ubmaAppearance.toggle);
+        container.append(toggle);
+    }
+
     function installAccountControls(header) {
         if (!sessionStorage.getItem('access_token')) return;
 
@@ -15,7 +39,8 @@
 
         const bell = document.createElement('a');
         bell.href = '/shared/notifications.html';
-        bell.className = 'ubma-header-button ubma-notification-bell';
+        bell.className = 'ubma-header-button ubma-notification-bell ubma-pastel-icon';
+        bell.dataset.iconTone = 'lilac';
         bell.setAttribute('aria-label', 'Notifications');
         bell.title = 'Notifications';
 
@@ -80,6 +105,16 @@
 
         document.body.dataset.layoutInitialized = 'true';
 
+        const main = document.querySelector('main');
+        if (main) {
+            main.id ||= 'ubmaMain';
+            if (!main.hasAttribute('tabindex')) main.tabIndex = -1;
+            const skip = document.createElement('a');
+            skip.className = 'ubma-skip-link';
+            skip.href = '#' + main.id;
+            skip.textContent = 'Aller au contenu';
+            document.body.prepend(skip);
+        }
 
         // =========================================
         // LOAD GLOBAL STYLESHEET
@@ -113,6 +148,8 @@
             header.classList.add('ubma-fixed-header');
 
             installAccountControls(header);
+            const headerActions = header.querySelector('.ubma-header-actions') || header.querySelector('.profile');
+            installThemeToggle(headerActions || header);
 
             function updateHeaderHeight() {
 
@@ -142,6 +179,11 @@
 
                 observer.observe(header);
             }
+        } else if (window.ubmaAppearance) {
+            const appearanceHeader = document.createElement('header');
+            appearanceHeader.className = 'ubma-appearance-header';
+            installThemeToggle(appearanceHeader);
+            document.body.prepend(appearanceHeader);
         }
 
 
@@ -267,7 +309,7 @@
 
 
             // =====================================
-            // MOBILE NAVIGATION
+            // COLLAPSIBLE SIDEBAR
             // =====================================
 
             if (content) {
@@ -276,19 +318,8 @@
 
                 toggle.type = 'button';
 
-                toggle.className = 'ubma-menu-toggle';
-
-                toggle.textContent = '☰';
-
-                toggle.setAttribute(
-                    'aria-label',
-                    'Ouvrir le menu'
-                );
-
-                toggle.setAttribute(
-                    'aria-expanded',
-                    'false'
-                );
+                toggle.className = 'ubma-menu-toggle ubma-pastel-icon';
+                toggle.dataset.iconTone = 'blue';
 
                 if (!sidebar.id) {
                     sidebar.id = 'ubmaSidebar';
@@ -318,72 +349,58 @@
                     header.prepend(toggle);
                 }
 
-                function closeSidebar() {
+                const mobileLayout = window.matchMedia('(max-width: 900px)');
+                const classes = document.body.classList;
+                const sidebarPreference = 'ubma-desktop-sidebar-collapsed';
+                classes.toggle('ubma-sidebar-collapsed', sessionStorage.getItem(sidebarPreference) === 'true');
 
-                    document.body.classList.remove(
-                        'ubma-sidebar-open'
-                    );
+                function updateToggle() {
+                    const expanded = mobileLayout.matches
+                        ? classes.contains('ubma-sidebar-open')
+                        : !classes.contains('ubma-sidebar-collapsed');
+                    toggle.setAttribute('aria-expanded', String(expanded));
+                    const label = expanded ? 'Masquer le menu' : 'Afficher le menu';
+                    toggle.setAttribute('aria-label', label);
+                    toggle.title = label;
+                }
 
-                    toggle.setAttribute(
-                        'aria-expanded',
-                        'false'
-                    );
-
-                    toggle.setAttribute(
-                        'aria-label',
-                        'Ouvrir le menu'
-                    );
+                function closeMobileSidebar() {
+                    if (mobileLayout.matches && classes.contains('ubma-sidebar-open')) {
+                        classes.remove('ubma-sidebar-open');
+                        updateToggle();
+                    }
                 }
 
                 toggle.addEventListener('click', () => {
-
-                    const opened =
-                        document.body.classList.toggle(
-                            'ubma-sidebar-open'
-                        );
-
-                    toggle.setAttribute(
-                        'aria-expanded',
-                        String(opened)
-                    );
-
-                    toggle.setAttribute(
-                        'aria-label',
-                        opened
-                            ? 'Fermer le menu'
-                            : 'Ouvrir le menu'
-                    );
+                    if (mobileLayout.matches) {
+                        classes.toggle('ubma-sidebar-open');
+                    } else {
+                        const collapsed = classes.toggle('ubma-sidebar-collapsed');
+                        sessionStorage.setItem(sidebarPreference, String(collapsed));
+                    }
+                    updateToggle();
                 });
 
-                overlay.addEventListener(
-                    'click',
-                    closeSidebar
-                );
-
-                sidebar.querySelectorAll('a')
-                    .forEach(link => {
-
-                        link.addEventListener(
-                            'click',
-                            closeSidebar
-                        );
-                    });
+                overlay.addEventListener('click', () => {
+                    closeMobileSidebar();
+                    toggle.focus();
+                });
+                sidebar.addEventListener('click', event => {
+                    if (event.target.closest('a')) closeMobileSidebar();
+                });
 
                 document.addEventListener('keydown', event => {
-
-                    if (event.key === 'Escape') {
-
-                        closeSidebar();
+                    if (event.key === 'Escape' && classes.contains('ubma-sidebar-open')) {
+                        closeMobileSidebar();
+                        toggle.focus();
                     }
                 });
 
-                window.addEventListener('resize', () => {
-
-                    if (window.innerWidth > 900) {
-
-                        closeSidebar();
-                    }
+                mobileLayout.addEventListener('change', () => {
+                    classes.remove('ubma-sidebar-open');
+                    updateToggle();
                 });
+                updateToggle();
             }
         }
 
@@ -439,14 +456,38 @@
             if (!footer.querySelector('.site-footer-contact')) {
                 const contact = document.createElement('address');
                 contact.className = 'site-footer-contact';
-                for (const [label, href] of [
-                    ['contact@univ-annaba.dz', 'mailto:contact@univ-annaba.dz'],
-                    ['+213 38 57 02 05', 'tel:+21338570205']
+                for (const [title, value, href, tone, outline] of [
+                    ['Adresse', 'Université Badji Mokhtar – Annaba, Algérie', null, 'peach',
+                        'M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z'],
+                    ['Téléphone', '+213 38 57 02 05', 'tel:+21338570205', 'mint',
+                        'M8 3 5 3 3 5c0 8 8 16 16 16l2-2v-3l-5-2-2 2a12 12 0 0 1-6-6l2-2-2-5Z'],
+                    ['E-mail', 'contact@univ-annaba.dz', 'mailto:contact@univ-annaba.dz', 'blue',
+                        'M3 5h18v14H3z M3 6l9 7 9-7']
                 ]) {
-                    const link = document.createElement('a');
-                    link.href = href;
-                    link.textContent = label;
-                    contact.append(link);
+                    const column = document.createElement('div');
+                    column.className = 'site-footer-contact-item';
+                    const iconBox = document.createElement('span');
+                    iconBox.className = 'site-footer-contact-icon ubma-pastel-icon';
+                    iconBox.dataset.iconTone = tone;
+                    iconBox.setAttribute('aria-hidden', 'true');
+                    const svgNamespace = 'http://www.w3.org/2000/svg';
+                    const icon = document.createElementNS(svgNamespace, 'svg');
+                    icon.setAttribute('viewBox', '0 0 24 24');
+                    icon.setAttribute('focusable', 'false');
+                    const path = document.createElementNS(svgNamespace, 'path');
+                    path.setAttribute('d', outline);
+                    icon.append(path);
+                    iconBox.append(icon);
+
+                    const details = document.createElement('div');
+                    const label = document.createElement('strong');
+                    label.textContent = title;
+                    const info = document.createElement(href ? 'a' : 'span');
+                    if (href) info.href = href;
+                    info.textContent = value;
+                    details.append(label, info);
+                    column.append(iconBox, details);
+                    contact.append(column);
                 }
                 footer.append(contact);
             }

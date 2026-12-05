@@ -43,8 +43,14 @@
         const account = document.createElement('a');
 
         account.href = '/shared/login.html';
-        account.textContent = 'Mon espace';
-        account.className = 'ubma-header-button';
+        account.className = 'ubma-header-button ubma-account-button';
+        const accountIcon = document.createElement('span');
+        accountIcon.className = 'ubma-account-icon';
+        accountIcon.setAttribute('aria-hidden', 'true');
+        const accountLabel = document.createElement('span');
+        accountLabel.className = 'ubma-account-label';
+        accountLabel.textContent = 'Mon espace';
+        account.append(accountIcon, accountLabel);
 
         navigation.append(events);
         if (!sessionStorage.getItem('access_token')) {

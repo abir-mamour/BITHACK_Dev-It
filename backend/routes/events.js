@@ -149,23 +149,25 @@ router.get('/suggestions', authorize(...organizerRoles), async (req, res) => {
     return res.json(data);
 });
 
-router.post('/budget-optimization', authorize(...organizerRoles), async (req, res) => {
-    const { type, scope, format, capacity, duration, items, event_id } = req.body || {};
+router.post('/budget-optimization', authorize('dean', 'rectorat'), async (req, res) => {
+    const { event_id } = req.body || {};
     const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
-    if (typeof type !== 'string' || type.length > 100 ||
-        !['local', 'national', 'international'].includes(scope) ||
-        !['in_person', 'hybrid', 'online'].includes(format) ||
-        !Number.isInteger(duration) || duration < 1 || duration > 2147483647 ||
-        (format !== 'online' && (!Number.isInteger(capacity) || capacity < 1 || capacity > 2147483647)) ||
-        !Array.isArray(items) || items.length < 1 || items.length > 50 ||
-        (event_id != null && (typeof event_id !== 'string' || !uuid.test(event_id)))) {
-        return res.status(400).json({ message: 'Critères ou postes budgétaires invalides.' });
+    if (typeof event_id !== 'string' || !uuid.test(event_id)) {
+        return res.status(400).json({ message: 'Dossier invalide.' });
     }
 
-    const { data, error } = await req.supabase.rpc('optimize_event_budget', {
-        p_type: type, p_scope: scope, p_format: format, p_capacity: format === 'online' ? null : capacity,
-        p_duration: duration, p_items: items, p_event_id: event_id ?? null
+    const { data, error } = await req.supabase.rpc('review_event_budget', {
+        p_event_id: event_id
     });
+    if (error?.code === 'PGRST202') {
+        return res.status(503).json({ message: 'La comparaison budgétaire requiert la migration R6 numéro 43.' });
+    }
+    if (error) return handleError(res, error);
+    return res.json(data);
+});
+
+router.get('/final-budgets', authorize(...organizerRoles), async (req, res) => {
+    const { data, error } = await req.supabase.rpc('list_own_final_event_budgets');
     if (error) return handleError(res, error);
     return res.json(data);
 });

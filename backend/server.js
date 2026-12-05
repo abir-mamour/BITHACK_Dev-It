@@ -61,6 +61,9 @@ app.use(async (req, res, next) => {
 
         let html = await fs.readFile(realPath, 'utf8');
 
+        html = html.replace(/<meta\s+charset=["']?utf-8["']?\s*\/?>/i,
+            '$&\n    <script src="/shared/appearance.js"></script>'
+        );
 
         // Shared layout stylesheet.
 
@@ -98,7 +101,10 @@ app.use(async (req, res, next) => {
         }
 
         html = html.replace(/<\/head>/i,
-            '    <link rel="stylesheet" href="/shared/confera.css">\n</head>'
+            '    <link rel="stylesheet" href="/shared/confera.css">\n' +
+            '    <link rel="stylesheet" href="/shared/theme.css">\n' +
+            '    <link rel="stylesheet" href="/shared/pastel-controls.css">\n' +
+            '    <link rel="stylesheet" href="/shared/design-system.css">\n</head>'
         ).replace(/<\/body>/i,
             '    <script src="/shared/confera.js" defer></script>\n</body>'
         );

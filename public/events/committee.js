@@ -39,12 +39,12 @@
         element.style.borderRadius = '8px';
 
         element.style.backgroundColor = isError
-            ? '#FFF0EE'
-            : '#E8F5E9';
+            ? 'var(--night-error-surface, #FFF0EE)'
+            : 'var(--night-positive-surface, #E8F5E9)';
 
         element.style.color = isError
-            ? '#A93226'
-            : '#25633D';
+            ? 'var(--night-error, #A93226)'
+            : 'var(--night-positive, #25633D)';
     }
 
     function setBusy(value) {

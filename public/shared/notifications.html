@@ -6,26 +6,44 @@
     <title>Notifications</title>
     <link rel="stylesheet" href="/shared/style.css">
     <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
     <link rel="stylesheet" href="/shared/notifications.css">
-    <script defer src="/shared/layout.js"></script>
     <script defer src="/shared/auth.js"></script>
+    <script defer src="/shared/navbar.js"></script>
+    <script defer src="/shared/layout.js"></script>
     <script defer src="/shared/notifications.js"></script>
 </head>
-<body class="utility-shell">
-    <main class="notifications-page">
-        <header class="notifications-heading">
-            <nav class="notifications-actions" aria-label="Navigation">
-                <button id="notification-dashboard" class="notifications-button" type="button">← Retour au tableau de bord</button>
-                <a class="notifications-button" href="/submissions/">Voir les manifestations</a>
+<body class="ubma-layout">
+    <header id="navbar" class="dashboard-header"></header>
+
+    <div class="dashboard-body ubma-dashboard-shell">
+        <aside class="sidebar ubma-fixed-sidebar">
+            <p class="menu-title">Mon espace</p>
+            <nav class="menu" aria-label="Mon espace">
+                <a href="/shared/notifications.html" class="menu-item active" aria-current="page">Notifications</a>
+                <a href="/submissions/" class="menu-item">Voir les manifestations</a>
             </nav>
-            <h1>Notifications</h1>
-        </header>
-        <p id="notification-status" class="notifications-status" role="status">Chargement des notifications…</p>
-        <ul id="notification-items" class="notifications-list"></ul>
-        <nav class="notifications-actions notifications-pagination" aria-label="Pagination des notifications">
-            <button id="previous-notifications" class="notifications-button" type="button" disabled>Précédent</button>
-            <button id="next-notifications" class="notifications-button" type="button" disabled>Suivant</button>
-        </nav>
-    </main>
+        </aside>
+
+        <main class="notifications-page ubma-dashboard-content">
+            <div class="notifications-shell">
+                <header class="notifications-heading">
+                    <h1>Notifications</h1>
+                    <button id="notification-dashboard" class="notifications-button" type="button">← Retour au tableau de bord</button>
+                </header>
+                <section class="notifications-inbox" aria-labelledby="notification-inbox-title">
+                    <header class="notifications-inbox-heading">
+                        <h2 id="notification-inbox-title">Boîte de réception</h2>
+                        <p id="notification-status" class="notifications-status" role="status">Chargement des notifications…</p>
+                    </header>
+                    <ul id="notification-items" class="notifications-list"></ul>
+                    <nav class="notifications-actions notifications-pagination" aria-label="Pagination des notifications">
+                        <button id="previous-notifications" class="notifications-button" type="button" disabled>Précédent</button>
+                        <button id="next-notifications" class="notifications-button" type="button" disabled>Suivant</button>
+                    </nav>
+                </section>
+            </div>
+        </main>
+    </div>
 </body>
 </html>

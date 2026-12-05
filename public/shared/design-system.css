@@ -1,0 +1,441 @@
+/* Shared visual primitives. Feature styles retain their own layout and states. */
+:root {
+    --ui-font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    --ui-page: #eaf0fb;
+    --ui-surface: #f9f7ff;
+    --ui-subtle: #edf4fb;
+    --ui-field: #f1f4fd;
+    --ui-ink: #192a40;
+    --ui-muted: #485c75;
+    --ui-link: #255782;
+    --ui-line: #b5c3da;
+    --ui-field-line: #8297b0;
+    --ui-focus: #305f9c;
+    --ui-nav: #e9e9f8;
+    --ui-footer: #12345a;
+    --ui-footer-ink: #fff;
+    --ui-hero: #d5e6fa;
+    --ui-hero-edge: #e7dbf7;
+    --ui-hero-grid: #526d9a21;
+    --ui-positive: var(--pastel-mint-ink);
+    --ui-positive-surface: var(--pastel-mint);
+    --ui-warning: var(--pastel-honey-ink);
+    --ui-warning-surface: var(--pastel-honey);
+    --ui-error: var(--pastel-peach-ink);
+    --ui-error-surface: var(--pastel-peach);
+    --ui-shadow: 0 1px 2px #142c4709, 0 8px 24px #142c4709;
+    --ui-shadow-raised: 0 2px 6px #142c4710, 0 14px 30px #142c4714;
+    --ui-card-radius: 1rem;
+    --ui-control-radius: 0.625rem;
+    --ui-gutter: clamp(1rem, 3.5vw, 3rem);
+    --ui-space: clamp(1rem, 2vw, 1.5rem);
+    --ui-content: 82rem;
+    --ui-duration: 160ms;
+}
+
+:root[data-theme="dark"] {
+    --ui-page: var(--night-page);
+    --ui-surface: var(--night-card);
+    --ui-subtle: #1c2940;
+    --ui-field: var(--night-field);
+    --ui-ink: var(--night-text);
+    --ui-muted: var(--night-muted);
+    --ui-link: var(--night-link);
+    --ui-line: #465b75;
+    --ui-field-line: #738ba7;
+    --ui-focus: #90c5f3;
+    --ui-nav: var(--night-field);
+    --ui-hero: #1c3248;
+    --ui-hero-edge: #262e48;
+    --ui-hero-grid: #c7e0ff12;
+    --ui-positive: var(--night-positive);
+    --ui-positive-surface: var(--night-positive-surface);
+    --ui-warning: var(--night-warning);
+    --ui-warning-surface: var(--night-warning-surface);
+    --ui-error: var(--night-error);
+    --ui-error-surface: var(--night-error-surface);
+    --ui-shadow: 0 1px 2px #0002, 0 8px 24px #0002;
+    --ui-shadow-raised: 0 2px 6px #0002, 0 14px 30px #0003;
+}
+
+:root[data-theme="light"] {
+    --background: var(--ui-surface);
+    --surface: var(--ui-page);
+    --text: var(--ui-ink);
+    --muted: var(--ui-muted);
+    --accent-bg: var(--ui-hero);
+    --light-blue: var(--ui-hero);
+    --border: var(--ui-line);
+    --ubma-background: var(--ui-page);
+    --ubma-border: var(--ui-line);
+}
+
+[data-theme="light"] body[data-page] {
+    --background: var(--ui-page);
+    --surface: var(--ui-surface);
+}
+
+html { scrollbar-gutter: stable; }
+html body { font-family: var(--ui-font); }
+html body :where(main) { min-inline-size: 0; }
+html body :where(h1, h2, h3, legend) { text-wrap: balance; }
+html body :where(h1, h2) { letter-spacing: -0.025em; }
+html body :where(p, dd, th, td) { overflow-wrap: anywhere; }
+html body :where(button, input, select, textarea) { font-family: inherit; }
+html body :where(dt, label, legend) { line-height: 1.4; }
+
+.ubma-skip-link {
+    position: fixed;
+    inset-block-start: 0.5rem;
+    inset-inline-start: 0.5rem;
+    z-index: 11000;
+    transform: translateY(-160%);
+    padding: 0.75rem 1rem;
+    border-radius: var(--ui-control-radius);
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    font-weight: 700;
+}
+
+.ubma-skip-link:focus { transform: none; }
+
+/* Keep the fixed 64px header and the existing desktop and mobile navigation. */
+html[data-theme] body :is(.dashboard-header.ubma-fixed-header, #navbar) {
+    background: var(--ui-nav) !important;
+    color: var(--ui-ink) !important;
+    border-block-end: 1px solid var(--ui-line) !important;
+    box-shadow: 0 2px 10px #172d4610;
+}
+
+html[data-theme] body .dashboard-header :is(.platform-name, .profile-name, .profile-role) {
+    color: var(--ui-ink) !important;
+}
+
+html[data-theme] .dashboard-header .platform-name {
+    font-family: var(--ui-font);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+html[data-theme] body .ubma-fixed-sidebar {
+    background: var(--ui-nav) !important;
+    border-color: var(--ui-line);
+}
+
+html[data-theme] body .site-footer {
+    background: var(--ui-footer) !important;
+    color: var(--ui-footer-ink) !important;
+}
+
+html[data-theme] body .site-footer :is(p, .site-footer-contact a) { color: var(--ui-footer-ink) !important; }
+
+.ubma-fixed-sidebar .menu-item {
+    min-block-size: 44px;
+    border-radius: var(--ui-control-radius);
+    transition: background-color var(--ui-duration), color var(--ui-duration);
+}
+
+.ubma-fixed-sidebar .menu-title { color: var(--ui-muted); }
+/* Shared page width, hero treatment and reading hierarchy. */
+html[data-theme] body :is(.dashboard-main, .event-main, .ubma-dashboard-content,
+    .evaluation-page, .catalogue, .submissions-page, .event-details-page, .registration-shell,
+    .payment-shell, .utility-shell, .my-submissions-page, #loginPage) {
+    background: var(--ui-page);
+    color: var(--ui-ink);
+}
+
+html[data-theme] :is(.catalogue-shell, main .container) { max-inline-size: var(--ui-content); }
+
+html[data-theme] body :is(.participant-hero, .notifications-heading, .attendance-hero,
+    .verify-heading, .registration-event, .payment-summary, .paper-page .form-hero) {
+    background: linear-gradient(125deg, var(--ui-hero), var(--ui-hero-edge));
+    border-color: var(--ui-line);
+    color: var(--ui-ink);
+}
+
+html[data-theme] body :is(.participant-hero, .attendance-hero, .notifications-heading, .verify-heading) h1 {
+    color: var(--ui-ink);
+}
+
+html[data-theme] .catalogue-intro {
+    margin: var(--ui-space) auto 0;
+    width: min(var(--ui-content), calc(100% - 2 * var(--ui-gutter)));
+    border: 1px solid var(--ui-line);
+    border-radius: calc(var(--ui-card-radius) + 0.4rem);
+    background:
+        radial-gradient(ellipse at 94% 0%, var(--ui-hero-edge), transparent 60%),
+        repeating-linear-gradient(90deg, transparent 0 31px, var(--ui-hero-grid) 31px 32px),
+        linear-gradient(120deg, var(--ui-hero), var(--ui-surface));
+    box-shadow: var(--ui-shadow);
+}
+
+html[data-theme] .catalogue-intro .catalogue-shell {
+    width: 100%;
+    padding: clamp(1.25rem, 5vw, 4rem);
+    align-items: center;
+}
+
+html[data-theme] .catalogue-intro h1 {
+    max-inline-size: 18ch;
+    color: var(--ui-ink);
+    font-size: clamp(2.15rem, 6vw, 4.2rem);
+    letter-spacing: -0.055em;
+}
+
+html[data-theme] .catalogue-intro p { color: var(--ui-muted); }
+
+html[data-theme] .catalogue-content { padding-block-start: var(--ui-space); }
+
+.catalogue :is(.catalogue-card, .catalogue-filters) { padding: var(--ui-space); }
+.catalogue-card :is(.catalogue-detail-link, .catalogue-register-link) { min-block-size: 44px; }
+.catalogue-card .catalogue-register-link {
+    display: inline-flex;
+    align-items: center;
+    padding-inline: 0.75rem;
+    border-radius: var(--ui-control-radius);
+    text-decoration: none;
+}
+.catalogue-card .catalogue-card-meta { padding: 0.65rem 0; }
+
+html[data-theme] .event-details-page .event-hero {
+    padding: clamp(1rem, 4vw, 3rem);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-card-radius);
+    background: linear-gradient(125deg, var(--ui-hero), var(--ui-hero-edge));
+}
+
+html[data-theme] .event-details-page .event-hero h1 {
+    color: var(--ui-ink);
+    font-size: clamp(1.85rem, 4.2vw, 3.15rem);
+    line-height: 1.12;
+}
+
+html[data-theme] .event-main > .page-header {
+    max-inline-size: 1100px;
+    padding: var(--ui-space);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-card-radius);
+    background: linear-gradient(125deg, var(--ui-hero), var(--ui-hero-edge));
+    color: var(--ui-ink);
+}
+
+html[data-theme] .event-main > .page-header h1 {
+    color: var(--ui-ink);
+    font-size: clamp(1.85rem, 4vw, 2.7rem);
+}
+
+[data-theme="dark"] :is(.evaluation-page, .management-panel) :is(h2, h3, label, legend) {
+    color: var(--ui-ink);
+}
+
+html[data-theme] :is(.evaluation-page, .management-panel) :is(p, small):not([role="alert"], [role="status"]) {
+    color: var(--ui-muted);
+}
+
+.event-main #eventForm .form-section-title { margin-block-end: 0.85rem; }
+
+/* Consistent edges across catalogue, forms, dashboards and utility views. */
+html[data-theme] body :is(.catalogue-filters, .catalogue-card, .event-section, .submission-card,
+    .submission-filters, .utility-page, .participant-panel, .participant-stat, .registration-card,
+    .payment-card, .verify-card, .attendance-panel, .attendance-stat, .notifications-inbox,
+    .stat-card, .event-card, .events-section, .event-form-container, .validation-card, .dossier-card,
+    .decision-card, .management-panel, .evaluation-stat, .review-card, .president-review-card, .paper-card,
+    .paper-page .form-card, .paper-page .sidebar-card, .paper-page .success-card) {
+    background: var(--ui-surface);
+    border-color: var(--ui-line);
+    border-radius: var(--ui-card-radius);
+    box-shadow: var(--ui-shadow);
+}
+
+html[data-theme] body :is(.participant-registration-card, .participant-document-card,
+    .notifications-item:not(.notifications-item-unread), .management-event-summary, .management-help,
+    .price-summary, .information-card, .verify-details > div, .registration-consent,
+    .event-program-session, .paper-page .author-card, .paper-page .file-upload,
+    .document-preview, .confidential-field, .event-suggestions li, .budget-optimizer-summary > div,
+    #budgetOptimizerChanges > li, .request-queue .event-card) {
+    background: var(--ui-subtle);
+    border-color: var(--ui-line);
+}
+
+html[data-theme] body :is(.event-suggestions, .budget-optimizer, .participant-notice,
+    .registration-notice, .payment-message, .attendance-notice, .verify-notice, .verify-payment-note,
+    .notifications-item-unread, .notifications-status, .registration-status, .anonymity-notice,
+    .heading-number, .keyword, .total-score, .theme-tag, .catalogue-card-type, .registration-option:has(input:checked)) {
+    background: color-mix(in srgb, var(--ui-hero) 65%, var(--ui-surface));
+    color: var(--ui-ink);
+}
+
+html[data-theme] body :is(.registration-option:not(:has(input:checked)), .empty-state,
+    .attendance-scanner-preview, .my-submissions-page .details-section, .my-submissions-page .submission-empty,
+    .paper-page-error, .login-container, .catalogue-message) {
+    background: var(--ui-surface);
+    border-color: var(--ui-line);
+    color: var(--ui-ink);
+}
+
+html[data-theme] .registration-public-rules {
+    background: var(--ui-subtle) !important;
+    border-color: var(--ui-line) !important;
+    color: var(--ui-ink);
+}
+
+html[data-theme] body :is(.participant-status.pending, .payment-status, .status-large,
+    .demo-notice, .status-pending, .status-review, .status-evaluation, .deadline-warning,
+    .submission-deadline, .paper-page .deadline-card) {
+    background: var(--ui-warning-surface);
+    color: var(--ui-warning);
+}
+
+html[data-theme] body :is(.participant-status.paid, .payment-status[data-status="paid"], .payment-message.success,
+    .verify-valid .verify-result-header > span, .attendance-status.present, .attendance-notice.success,
+    .attendance-result, .approved-large, .success-message, .management-notice.success, .participant-notice.success,
+    .status-accepted, .final-decision, .evaluation-report-status, .event-status, .catalogue-call.is-open) {
+    background: var(--ui-positive-surface);
+    color: var(--ui-positive);
+}
+
+html[data-theme] body :is(.participant-status.failed, .payment-status[data-status="failed"], .payment-message.error,
+    .verify-invalid, .verify-invalid .verify-result-header > span, .verify-notice.error, .attendance-notice.error,
+    .participant-notice.error, .registration-notice.error, .management-notice.error, .status-declined, .status-rejected) {
+    background: var(--ui-error-surface);
+    color: var(--ui-error);
+}
+
+.catalogue-card {
+    transition: transform var(--ui-duration), box-shadow var(--ui-duration), border-color var(--ui-duration);
+}
+
+@media (hover: hover) {
+    .catalogue .catalogue-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--ui-shadow-raised);
+        border-color: var(--ui-focus);
+    }
+}
+
+html[data-theme] :is(#loginPage .login-container, .confera-panel) {
+    border-color: var(--ui-line);
+    border-radius: calc(var(--ui-card-radius) + 0.2rem);
+    box-shadow: var(--ui-shadow-raised);
+}
+
+html[data-theme] .confera {
+    --confera-border: var(--ui-line);
+    color: var(--ui-ink);
+}
+
+html[data-theme] .confera :is(.confera-panel, .confera-message:not(.confera-user)) { background: var(--ui-surface); }
+html[data-theme] .confera .confera-log { background: var(--ui-page); }
+html[data-theme] .confera :is(.confera-header, .confera-user) {
+    background: linear-gradient(135deg, var(--ui-hero), var(--ui-hero-edge));
+    color: var(--ui-ink);
+}
+
+html[data-theme] .confera-message a { color: var(--ui-link); }
+
+html[data-theme] #loginPage .login-left {
+    background: linear-gradient(145deg, var(--ui-hero), var(--ui-hero-edge));
+    color: var(--ui-ink);
+}
+
+[data-theme="dark"] #loginPage .login-left {
+    background:
+        radial-gradient(ellipse at 10% 0%, #628ec24f, transparent 65%),
+        linear-gradient(150deg, #15385e, #142747);
+}
+
+html[data-theme] #loginPage .login-left p { color: var(--ui-ink); }
+
+html[data-theme] .utility-page :is(form, section) {
+    border-color: var(--ui-line);
+}
+
+/* Native controls, existing button sizes and independently scrolling tables. */
+html[data-theme] body :is(main, .confera) :is(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"]),
+    select, textarea) {
+    max-inline-size: 100%;
+    background-color: var(--ui-field);
+    border-color: var(--ui-field-line);
+    border-radius: var(--ui-control-radius);
+    transition: border-color var(--ui-duration), box-shadow var(--ui-duration);
+}
+
+html[data-theme] #loginForm input {
+    background-color: var(--ui-field);
+    border-color: var(--ui-field-line);
+}
+
+html[data-theme] body :is(main, .confera) :is(input, select, textarea):focus-visible {
+    border-color: var(--ui-focus);
+    outline: 2px solid var(--ui-focus);
+    outline-offset: 2px;
+}
+
+html[data-theme] body :is(.management-table-wrapper, .attendance-table-wrapper, .utility-table-scroll) {
+    max-inline-size: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-control-radius);
+}
+
+html[data-theme] body :is(.management-table, .attendance-table, .utility-page table) :is(th, td) {
+    border-color: var(--ui-line);
+    text-align: start;
+}
+
+html[data-theme] body :is(.management-table, .attendance-table, .utility-page table) th {
+    background: var(--ui-subtle);
+    color: var(--ui-ink);
+    font-weight: 700;
+}
+
+html[data-theme] body :is(.management-table, .attendance-table, .utility-page table) tbody tr:hover {
+    background: var(--ui-subtle);
+}
+
+html[data-theme] body :is(.status-badge, .decision-badge, .catalogue-call, .event-status, .payment-status) {
+    border-radius: 999px;
+}
+
+.catalogue-card-type {
+    padding: 0.22rem 0.5rem;
+    border-radius: 999px;
+}
+
+html[data-theme] body :is(.ubma-header-button, .btn, .payment-button,
+    .catalogue-detail-link, .notifications-button, .management-button) {
+    font-family: var(--ui-font);
+    border-radius: var(--ui-control-radius);
+    transition: background-color var(--ui-duration), border-color var(--ui-duration), box-shadow var(--ui-duration);
+}
+
+.confera-panel:not([hidden]) { animation: ubma-panel-in var(--ui-duration) ease-out; }
+
+@keyframes ubma-panel-in {
+    from { opacity: 0; transform: translateY(0.35rem); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    html[data-theme] .catalogue-intro { border-radius: var(--ui-card-radius); }
+    html[data-theme] .catalogue-filters { gap: 0.75rem; }
+    html[data-theme] body :is(.utility-page, .participant-panel, .notifications-inbox) {
+        padding-inline: 1rem;
+    }
+}
+
+@media (min-width: 22rem) and (max-width: 24rem) {
+    .catalogue .catalogue-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+@media print {
+    .ubma-appearance-header, .ubma-skip-link { display: none; }
+}
