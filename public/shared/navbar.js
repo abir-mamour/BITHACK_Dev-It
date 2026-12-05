@@ -47,7 +47,15 @@
         account.className = 'ubma-header-button';
 
         navigation.append(events);
-        if (!sessionStorage.getItem('access_token')) navigation.append(account);
+        if (!sessionStorage.getItem('access_token')) {
+            navigation.append(account);
+        } else if (!document.querySelector('.ubma-fixed-sidebar')) {
+            const role = typeof getCurrentUser === 'function' ? getCurrentUser()?.role : null;
+            if (role && typeof dashboards !== 'undefined' && Object.hasOwn(dashboards, role)) {
+                account.href = role === 'participant' ? '/participation/participant.html' : dashboards[role];
+                navigation.append(account);
+            }
+        }
 
         container.replaceChildren(brand, navigation);
     }

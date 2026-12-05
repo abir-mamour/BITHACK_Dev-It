@@ -4,6 +4,7 @@ const QRCode = require('qrcode');
 const { authenticate } = require('../auth');
 const { createUserClient } = require('../database');
 const createPdf = require('../pdf');
+const createParticipationPdf = require('../participation-pdf');
 
 const router = express.Router();
 
@@ -755,6 +756,8 @@ router.post('/registrations/:id/online-sessions/:sessionId', authenticate, endpo
     });
 }));
 
+const participationDocumentTypes = ['receipt', 'badge', 'attestation'];
+
 router.post(
     '/registrations/:id/documents',
     authenticate,
@@ -772,11 +775,7 @@ router.post(
 
         }
 
-        if (![
-            'receipt',
-            'badge',
-            'attestation'
-        ].includes(type)) {
+        if (!participationDocumentTypes.includes(type)) {
 
             return invalid(
                 res,
@@ -797,6 +796,21 @@ router.post(
 
     })
 );
+
+router.post('/registrations/:id/documents/:type/pdf', authenticate, endpoint(async (req, res) => {
+    const { id, type } = req.params;
+    if (!isUUID(id) || !participationDocumentTypes.includes(type)) {
+        return invalid(res, 'Inscription ou type de document invalide.');
+    }
+    const { data, error } = await req.supabase.rpc('generate_participation_document', {
+        p_registration_id: id, p_type: type
+    });
+    if (error) throw error;
+    const origin = process.env.PUBLIC_ORIGIN || `http://localhost:${process.env.PORT || 3000}`;
+    const pdf = await createParticipationPdf(data, origin);
+    res.set('Cache-Control', 'no-store');
+    return res.attachment(`${type}-${id}.pdf`).type('application/pdf').send(pdf);
+}));
 
 
 // =====================================================

@@ -1311,6 +1311,14 @@
     async function initialize() {
 
         try {
+            const role = typeof getToken === 'function' && getToken() ? getCurrentUser()?.role : null;
+            if (role && typeof dashboards !== 'undefined' && Object.hasOwn(dashboards, role)) {
+                const destination = role === 'participant' ? '/participation/participant.html' : dashboards[role];
+                document.querySelectorAll('[data-dashboard-link]').forEach(link => {
+                    link.href = destination;
+                    link.hidden = false;
+                });
+            }
 
             if ($('publicEventsList')) {
 

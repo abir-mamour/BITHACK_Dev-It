@@ -55,15 +55,20 @@ migration_r6_review_documents.sql
 migration_r6_payment_callback.sql
 migration_r6_event_proposals.sql
 migration_r6_dean_reminders.sql
+migration_r6_dean_committee.sql
+migration_r6_event_suggestions.sql
+migration_r6_budget_optimizer.sql
 ```
 
 Sur une base déjà utilisée, exécutez d’abord [`database/check_migrations.sql`](database/check_migrations.sql) dans le SQL Editor. Cette requête en lecture seule vérifie les principaux objets de chaque étape. `PRESENT` signifie que l’objet témoin existe, `MISSING` qu’il manque, et `CHECK SEED DATA` que l’étape charge des données à vérifier séparément. Si les objets d’une migration sont déjà présents, ne rejouez pas son script. Une migration ancienne peut remplacer une fonction plus récente même quand PostgreSQL accepte le script.
 
-Le script `database/seed.sql` charge des exemples et suppose qu’au moins un compte Supabase Auth dispose d’un profil. Pour la démo complète, utilisez les comptes et les données du kit R6. Renseignez `profiles.global_role` pour les rôles globaux et attribuez les rôles de président et d’évaluateur dans le comité de la manifestation.
+Le [guide de démonstration R6](database/DEMO.md) décrit la création des comptes, le chargement des données et les scénarios de vérification. L’ancien script `database/seed.sql` charge un exemple de conférence et suppose qu’au moins un compte Supabase Auth dispose d’un profil.
 
 Importez le calendrier R2 dans `academic_calendar_periods` avec les colonnes `label`, `kind` (`holiday`, `vacation` ou `exam`), `starts_on` et `ends_on`. Les périodes sont inclusives.
 
-Importez le référentiel des salles dans `event_rooms` avec les colonnes `entity_id` et `name`. L’application expose le référentiel et contrôle les réservations dans la base locale.
+Importez le référentiel des salles dans `event_rooms` avec `entity_id`, `name` et `capacity` (nombre entier de places). Les suggestions excluent les salles dont la capacité est inconnue ou insuffisante. Le formulaire recherche cinq créneaux au maximum sur 90 jours, écarte les périodes du calendrier R2 et les réservations de salles, puis privilégie les dates où moins de manifestations se chevauchent.
+
+L’optimisation du budget compare les prévisions de manifestations passées de la même faculté et de profil comparable. Elle propose un prix médian seulement pour un poste marqué négociable et retrouvé dans au moins trois budgets. Les postes essentiels sont protégés et seuls les postes déclarés facultatifs peuvent être supprimés. Vérifiez l’équivalence de la prestation avant d’appliquer une économie.
 
 Pour la démo SMTP, configurez un serveur de test (par exemple MailHog sur le port 1025) dans `.env` avec `SMTP_HOST`, `SMTP_FROM`, `PUBLIC_ORIGIN` et la clé serveur `SUPABASE_SERVICE_ROLE_KEY`. La clé doit rester dans l’environnement du serveur. Les notifications créées pour les comptes externes sont mises en file et les tentatives échouées sont relancées.
 

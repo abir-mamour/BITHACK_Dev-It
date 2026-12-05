@@ -586,13 +586,13 @@ textarea.valid {
 
 [data-page="create-event"] .budget-item-row {
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: end;
     gap: 0.75rem;
     padding-block-end: 0.75rem;
 }
 
-[data-page="create-event"] .budget-item-row input {
+[data-page="create-event"] .budget-item-row :is(input, select) {
     display: block;
     width: 100%;
     min-width: 0;
@@ -604,6 +604,140 @@ textarea.valid {
 
 [data-page="create-event"] #addBudgetItem {
     margin-block: 0.35rem 1rem;
+}
+
+.event-suggestions {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    background: #f0f5f9;
+}
+
+.event-suggestions-heading,
+.event-suggestions li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+}
+
+.event-suggestions h3 {
+    color: var(--primary);
+}
+
+.event-suggestions ol {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    list-style: none;
+}
+
+.event-suggestions li {
+    padding: 0.7rem;
+    border-radius: 0.45rem;
+    background: #fff;
+}
+
+.event-suggestions p,
+.event-suggestions small {
+    color: var(--muted);
+    line-height: 1.45;
+}
+
+.budget-optimizer {
+    display: grid;
+    gap: 0.75rem;
+    padding: 1rem;
+    margin-top: 1rem;
+    background: #f0f5f9;
+    border: 1px solid var(--border);
+    border-radius: 0.65rem;
+    line-height: 1.5;
+}
+
+.budget-optimizer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+}
+
+.budget-optimizer h3,
+.budget-breakdown figcaption {
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.budget-optimizer-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: 0.6rem;
+}
+
+.budget-optimizer-summary > div,
+#budgetOptimizerChanges > li {
+    padding: 0.7rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border);
+    background: #fff;
+    overflow-wrap: anywhere;
+}
+
+.budget-optimizer-summary span,
+.budget-optimizer-summary strong {
+    display: block;
+}
+
+.budget-optimizer-summary > div:last-child strong {
+    color: #205638;
+}
+
+#budgetOptimizerChanges {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 0.7rem;
+    list-style: none;
+}
+
+#budgetOptimizerStatus:empty,
+#budgetOptimizerChanges:empty {
+    display: none;
+}
+
+.budget-breakdown-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 0.65rem;
+}
+
+.budget-pie {
+    width: min(9rem, 100%);
+    aspect-ratio: 1;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.budget-legend {
+    min-width: 0;
+    list-style: none;
+}
+
+.budget-legend li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.45rem;
+    overflow-wrap: anywhere;
+}
+
+.budget-swatch {
+    flex: 0 0 0.7rem;
+    height: 0.7rem;
+    border-radius: 0.15rem;
 }
 
 @media (max-width: 37rem) {
@@ -883,6 +1017,17 @@ textarea.valid {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
+}
+
+:is(#labValidationQueue, #deanValidationQueue) {
+    margin-block: 0 1.5rem;
+    scroll-margin-top: calc(var(--header-height, 80px) + 0.75rem);
+    border-inline-start: 4px solid var(--primary-light);
+    background: #fff;
+}
+
+:is(#labValidationQueue, #deanValidationQueue) .event-title {
+    overflow-wrap: anywhere;
 }
 
 .request-queue h2 {

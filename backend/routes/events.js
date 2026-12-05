@@ -38,6 +38,7 @@ function handleError(res, error) {
     if ([
         '22P02',
         '22007',
+        '22008',
         '23502',
         '23503',
         '23514'
@@ -121,6 +122,50 @@ router.get('/rooms', authorize(...organizerRoles), async (req, res) => {
         return res.status(400).json({ message: 'Manifestation invalide.' });
     }
     const { data, error } = await req.supabase.rpc('list_event_rooms', { p_event_id: eventId ?? null });
+    if (error) return handleError(res, error);
+    return res.json(data);
+});
+
+router.get('/suggestions', authorize(...organizerRoles), async (req, res) => {
+    const { scope, format, capacity, duration, not_before, event_id } = req.query;
+    const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+    const participants = Number(capacity);
+    const days = Number(duration);
+    if (!['local', 'national', 'international'].includes(scope) ||
+        !['in_person', 'hybrid', 'online'].includes(format) ||
+        typeof duration !== 'string' || !/^\d+$/.test(duration) || days < 1 || days > 366 ||
+        (format !== 'online' && (typeof capacity !== 'string' || !/^\d+$/.test(capacity) ||
+            participants < 1 || participants > 2147483647)) ||
+        (not_before !== undefined && (typeof not_before !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(not_before))) ||
+        (event_id !== undefined && (typeof event_id !== 'string' || !uuid.test(event_id)))) {
+        return res.status(400).json({ message: 'Critères de recherche de créneaux invalides.' });
+    }
+
+    const { data, error } = await req.supabase.rpc('suggest_event_slots', {
+        p_scope: scope, p_format: format, p_capacity: format === 'online' ? null : participants,
+        p_duration: days, p_not_before: not_before ?? null, p_event_id: event_id ?? null
+    });
+    if (error) return handleError(res, error);
+    return res.json(data);
+});
+
+router.post('/budget-optimization', authorize(...organizerRoles), async (req, res) => {
+    const { type, scope, format, capacity, duration, items, event_id } = req.body || {};
+    const uuid = /^[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$/i;
+    if (typeof type !== 'string' || type.length > 100 ||
+        !['local', 'national', 'international'].includes(scope) ||
+        !['in_person', 'hybrid', 'online'].includes(format) ||
+        !Number.isInteger(duration) || duration < 1 || duration > 2147483647 ||
+        (format !== 'online' && (!Number.isInteger(capacity) || capacity < 1 || capacity > 2147483647)) ||
+        !Array.isArray(items) || items.length < 1 || items.length > 50 ||
+        (event_id != null && (typeof event_id !== 'string' || !uuid.test(event_id)))) {
+        return res.status(400).json({ message: 'Critères ou postes budgétaires invalides.' });
+    }
+
+    const { data, error } = await req.supabase.rpc('optimize_event_budget', {
+        p_type: type, p_scope: scope, p_format: format, p_capacity: format === 'online' ? null : capacity,
+        p_duration: duration, p_items: items, p_event_id: event_id ?? null
+    });
     if (error) return handleError(res, error);
     return res.json(data);
 });

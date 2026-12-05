@@ -11,6 +11,7 @@
     ).get('id');
 
     let user;
+    let deanFacultyEvents;
     let busy = false;
 
     const types = {
@@ -324,7 +325,7 @@
     // EVENT CARDS
     // =========================================
 
-    function eventCard(event, actionLabel, target) {
+    function eventCard(event, actionLabel, target, statusLabel = labels[event.status] || event.status) {
 
         const card = element('article', 'event-card');
         const info = element('div');
@@ -334,7 +335,7 @@
             element(
                 'p',
                 'status',
-                labels[event.status] || event.status
+                statusLabel
             ),
             element(
                 'p',
@@ -365,6 +366,12 @@
         );
 
         return card;
+    }
+
+    function canReviewLevel(event, level) {
+        if (event.status !== 'pending_' + level) return false;
+        if (level === 'N2') return deanFacultyEvents.has(event.id);
+        return level !== 'N4' || Boolean(user.entity_id && event.organizing_entity_id === user.entity_id);
     }
 
 
@@ -430,8 +437,12 @@
             );
         }
 
-        if (levels[user.role]) {
-            renderQueue(items, list.parentElement);
+        if (user.role === 'lab_director') {
+            text('organizerDashboardTitle', 'Espace directeur de laboratoire');
+            $('labValidationLink').hidden = false;
+            await renderQueue(items, null, $('labValidationQueue'));
+        } else if (levels[user.role]) {
+            await renderQueue(items, list.parentElement);
         }
     }
 
@@ -518,6 +529,258 @@
         return !error;
     }
 
+    function initEventSuggestions() {
+        const trigger = $('refreshEventSuggestions');
+        const list = $('eventSuggestionsList');
+        const message = $('eventSuggestionsStatus');
+        const start = $('startDate');
+        const end = $('endDate');
+        let requestNumber = 0;
+
+        async function refresh() {
+            const request = ++requestNumber;
+            const scope = $('eventScope').value;
+            const format = $('eventFormat').value;
+            const capacity = $('capacity').valueAsNumber;
+            list.replaceChildren();
+            list.hidden = true;
+            trigger.disabled = false;
+
+            if (!scope || !$('eventScope').checkValidity() ||
+                (format !== 'online' && (!Number.isInteger(capacity) || capacity < 1))) {
+                message.textContent = 'Choisissez une portée compatible et indiquez la capacité requise pour une salle.';
+                return;
+            }
+            const duration = start.value && end.value ? daysBetween(start.value, end.value) + 1 : 1;
+            if (duration < 1 || duration > 366) {
+                message.textContent = 'Indiquez une durée de 1 à 366 jours pour la recherche.';
+                return;
+            }
+            const parameters = new URLSearchParams({ scope, format, duration });
+            if (format !== 'online') parameters.set('capacity', capacity);
+            const deadline = $('authorRegistrationDeadline').value;
+            const dayAfterDeadline = deadline
+                ? new Date(Date.parse(deadline + 'T00:00:00Z') + 86400000).toISOString().slice(0, 10) : '';
+            const earliest = [start.value, $('callDeadline').value, $('reviewDeadline').value, dayAfterDeadline]
+                .sort().at(-1);
+            if (earliest) parameters.set('not_before', earliest);
+            if (eventId) parameters.set('event_id', eventId);
+
+            trigger.disabled = true;
+            message.textContent = 'Recherche de créneaux disponibles…';
+            try {
+                const result = await apiFetch('/api/events/suggestions?' + parameters);
+                if (request !== requestNumber) return;
+                if (!result.suggestions.length) {
+                    message.textContent = result.eligible_rooms === 0
+                        ? 'Aucune salle de votre entité n’a une capacité renseignée suffisante.'
+                        : 'Aucun créneau disponible du ' + date(result.from_date) + ' au ' + date(result.through_date) + '.';
+                    return;
+                }
+
+                message.textContent = 'Durée : ' + duration + ' jour(s). ' + (result.has_calendar_periods
+                    ? 'Les périodes du calendrier importé et les salles réservées sont écartées.'
+                    : 'Le calendrier universitaire est vide. Vérifiez ces dates avant de les utiliser.');
+                for (const slot of result.suggestions) {
+                    const row = element('li');
+                    const detail = element('div');
+                    const range = slot.starts_on === slot.ends_on ? date(slot.starts_on)
+                        : date(slot.starts_on) + ' → ' + date(slot.ends_on);
+                    detail.append(
+                        element('strong', '', range),
+                        element('p', '', slot.room ? slot.room + ' · ' + slot.capacity + ' places' : 'En ligne'),
+                        element('small', '', slot.faculty_events
+                            ? slot.faculty_events + ' manifestation(s) simultanée(s) dans la faculté'
+                            : 'Aucun chevauchement dans la faculté')
+                    );
+                    if (slot.campus_events) {
+                        detail.append(element('small', '', ' · ' + slot.campus_events + ' événement(s) publié(s) aux mêmes dates'));
+                    }
+                    const use = element('button', 'btn-secondary', 'Utiliser ce créneau');
+                    use.type = 'button';
+                    use.setAttribute('aria-label', 'Utiliser le créneau du ' + range + (slot.room ? ', ' + slot.room : ''));
+                    use.addEventListener('click', () => {
+                        start.value = slot.starts_on;
+                        end.value = slot.ends_on;
+                        if (slot.room) $('location').value = slot.room;
+                        validate(start);
+                        validate(end);
+                        if (slot.room) validate($('location'));
+                        start.dispatchEvent(new Event('suggested-date-applied'));
+                        message.textContent = 'Créneau appliqué au formulaire. Vous pouvez encore modifier les dates et le lieu.';
+                        list.hidden = true;
+                        start.focus();
+                    });
+                    row.append(detail, use);
+                    list.append(row);
+                }
+                list.hidden = false;
+            } catch (error) {
+                if (request === requestNumber) message.textContent = error.message;
+            } finally {
+                if (request === requestNumber) trigger.disabled = false;
+            }
+        }
+
+        trigger.addEventListener('click', refresh);
+        for (const id of ['eventType', 'eventScope', 'eventFormat', 'capacity', 'startDate', 'endDate',
+            'callDeadline', 'reviewDeadline', 'authorRegistrationDeadline']) {
+            $(id).addEventListener('change', refresh);
+        }
+        if ($('eventScope').value) refresh();
+    }
+
+    function initBudgetOptimizer(itemsContainer, readItems, updateBudget) {
+        const trigger = $('optimizeBudget');
+        const apply = $('applyOptimizedBudget');
+        const status = $('budgetOptimizerStatus');
+        const result = $('budgetOptimizerResult');
+        const colors = ['#12345a', '#2879a8', '#2f7652', '#905520', '#65468b', '#ad4052', '#536d79'];
+        let version = 0;
+        let proposal;
+
+        function drawBreakdown(items, optimized = false) {
+            const legend = $('budgetLegend');
+            const entries = items.filter(item => item.amount > 0);
+            const total = entries.reduce((sum, item) => sum + Math.round(item.amount * 100), 0);
+            legend.replaceChildren();
+            $('budgetBreakdown').hidden = !total;
+            if (!total) return;
+            $('budgetBreakdownTitle').textContent = optimized
+                ? 'Répartition du budget optimisé' : 'Répartition du budget prévisionnel';
+            let running = 0;
+            const stops = entries.map((item, index) => {
+                const from = 100 * running / total;
+                const cents = Math.round(item.amount * 100);
+                running += cents;
+                const color = colors[index % colors.length];
+                const line = element('li');
+                const swatch = element('span', 'budget-swatch');
+                swatch.style.backgroundColor = color;
+                swatch.setAttribute('aria-hidden', 'true');
+                line.append(swatch, element('span', '', (item.label || 'Poste sans libellé') + ' · ' +
+                    money(item.amount) + ' · ' + (100 * cents / total).toLocaleString('fr-DZ', {
+                        maximumFractionDigits: 1
+                    }) + ' %'));
+                legend.append(line);
+                return color + ' ' + from + '% ' + (100 * running / total) + '%';
+            });
+            $('budgetPie').style.background = 'conic-gradient(' + stops.join(', ') + ')';
+        }
+
+        function reset() {
+            version++;
+            proposal = null;
+            result.hidden = true;
+            apply.hidden = true;
+            trigger.disabled = false;
+            status.textContent = '';
+            drawBreakdown(readItems());
+        }
+
+        function render(data) {
+            const summary = $('budgetOptimizerSummary');
+            const changes = $('budgetOptimizerChanges');
+            summary.replaceChildren();
+            changes.replaceChildren();
+            for (const [label, value] of [
+                ['Budget initial', money(data.original)],
+                ['Budget optimisé', money(data.optimized)],
+                ['Économies', money(data.saving) + ' · ' + Number(data.saving_percent).toLocaleString('fr-DZ') + ' %']
+            ]) {
+                const metric = element('div');
+                metric.append(element('span', '', label), element('strong', '', value));
+                summary.append(metric);
+            }
+            for (const item of data.items.filter(row => row.recommendation !== 'keep')) {
+                const line = element('li');
+                const exclusion = item.recommendation === 'exclude';
+                line.append(
+                    element('strong', '', (exclusion ? 'Retirer : ' : 'Renégocier : ') + item.label),
+                    element('p', '', exclusion
+                        ? money(item.amount) + ' économisés · Poste déclaré facultatif.'
+                        : money(item.amount) + ' → ' + money(item.optimized_amount) +
+                            ' · Médiane de ' + item.samples + ' budgets prévisionnels. Confirmez une prestation équivalente.')
+                );
+                changes.append(line);
+            }
+            status.textContent = data.past_events
+                ? data.past_events + ' manifestation(s) passée(s) comparable(s). ' +
+                    (changes.children.length ? 'Vérifiez les postes avant d’appliquer les économies.' : 'Aucune économie proposée pour ces postes.')
+                : 'Aucun budget historique comparable. Seuls les postes déclarés facultatifs peuvent être retirés.';
+            apply.hidden = !Number(data.saving);
+            result.hidden = false;
+            drawBreakdown(data.items.map(item => ({ label: item.label, amount: Number(item.optimized_amount) })), true);
+        }
+
+        trigger.addEventListener('click', async () => {
+            reset();
+            const items = readItems();
+            const type = $('eventType').value;
+            const scope = $('eventScope').value;
+            const format = $('eventFormat').value;
+            const capacity = $('capacity').valueAsNumber;
+            const start = $('startDate').value;
+            const end = $('endDate').value;
+            if (!items.length || [...itemsContainer.querySelectorAll('input')].some(field => !field.checkValidity()) ||
+                items.some(item => !item.label)) {
+                status.textContent = 'Ajoutez des postes avec leur libellé et leur montant.';
+                return;
+            }
+            if (!type || !scope || !$('eventScope').checkValidity() || !start || !end || end < start ||
+                (format !== 'online' && (!Number.isInteger(capacity) || capacity < 1))) {
+                status.textContent = 'Renseignez le type, la portée, les dates et la capacité si vous utilisez une salle.';
+                return;
+            }
+
+            const request = version;
+            trigger.disabled = true;
+            status.textContent = 'Comparaison avec les budgets précédents…';
+            try {
+                const response = await apiFetch('/api/events/budget-optimization', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        type, scope, format, capacity: format === 'online' ? null : capacity,
+                        duration: daysBetween(start, end) + 1, items, event_id: eventId
+                    })
+                });
+                if (request !== version) return;
+                proposal = response;
+                render(response);
+            } catch (error) {
+                if (request === version) status.textContent = error.message;
+            } finally {
+                if (request === version) trigger.disabled = false;
+            }
+        });
+
+        apply.addEventListener('click', () => {
+            if (!proposal) return;
+            const rows = [...itemsContainer.children];
+            for (const item of proposal.items) {
+                const row = rows[item.item_number - 1];
+                if (item.recommendation === 'exclude') row.remove();
+                if (item.recommendation === 'compare') {
+                    row.querySelector('[name="budget-amount"]').value = item.optimized_amount;
+                }
+            }
+            if (!itemsContainer.children.length) $('budget').value = '0.00';
+            updateBudget();
+            proposal = null;
+            apply.hidden = true;
+            status.textContent = 'Économies appliquées au brouillon. Enregistrez le dossier pour conserver le budget.';
+            trigger.focus();
+        });
+
+        itemsContainer.addEventListener('input', reset);
+        itemsContainer.addEventListener('budget-rows-changed', reset);
+        for (const id of ['eventType', 'eventScope', 'eventFormat', 'capacity', 'startDate', 'endDate']) {
+            $(id).addEventListener('change', reset);
+        }
+        $('startDate').addEventListener('suggested-date-applied', reset);
+        drawBreakdown(readItems());
+    }
+
     async function initForm() {
 
         const form = $('eventForm');
@@ -552,6 +815,13 @@
 
         const budgetItems = $('budgetItems');
         const addBudgetButton = $('addBudgetItem');
+        function readBudgetItems() {
+            return [...budgetItems.children].map(row => ({
+                label: row.querySelector('[name="budget-label"]').value.trim(),
+                amount: Number(row.querySelector('[name="budget-amount"]').value),
+                policy: row.querySelector('[name="budget-policy"]').value
+            }));
+        }
         function updateBudget() {
             const amounts = [...budgetItems.querySelectorAll('[name="budget-amount"]')];
             $('budget').readOnly = amounts.length > 0;
@@ -565,8 +835,10 @@
             const row = element('div', 'budget-item-row');
             const label = element('label', '', 'Poste');
             const amountLabel = element('label', '', 'Montant (DA)');
+            const policyLabel = element('label', '', 'Traitement');
             const name = element('input');
             const amount = element('input');
+            const policy = element('select');
             const remove = element('button', 'btn-secondary budget-remove', 'Retirer le poste');
             name.name = 'budget-label';
             name.maxLength = 150;
@@ -580,13 +852,24 @@
             amount.required = true;
             amount.value = item.amount ?? '';
             amount.addEventListener('input', updateBudget);
+            policy.name = 'budget-policy';
+            policy.add(new Option('Essentiel', 'essential'));
+            policy.add(new Option('Négociable', 'comparable'));
+            policy.add(new Option('Facultatif', 'optional'));
+            policy.value = ['essential', 'comparable', 'optional'].includes(item.policy) ? item.policy : 'essential';
             remove.type = 'button';
-            remove.addEventListener('click', () => { row.remove(); updateBudget(); });
+            remove.addEventListener('click', () => {
+                row.remove();
+                updateBudget();
+                budgetItems.dispatchEvent(new Event('budget-rows-changed'));
+            });
             label.append(name);
             amountLabel.append(amount);
-            row.append(label, amountLabel, remove);
+            policyLabel.append(policy);
+            row.append(label, amountLabel, policyLabel, remove);
             budgetItems.append(row);
             updateBudget();
+            budgetItems.dispatchEvent(new Event('budget-rows-changed'));
         }
         addBudgetButton.addEventListener('click', () => addBudgetItem());
 
@@ -635,6 +918,8 @@
             updateMinimumDelay();
             validateScope();
         });
+        initEventSuggestions();
+        initBudgetOptimizer(budgetItems, readBudgetItems, updateBudget);
 
         for (const id of Object.keys(fields)) {
 
@@ -731,10 +1016,7 @@
             if (budgetEntries.some(row => [...row.querySelectorAll('input')].some(input => !input.reportValidity()))) {
                 return;
             }
-            payload.budget_items = budgetEntries.map(row => ({
-                label: row.querySelector('[name="budget-label"]').value.trim(),
-                amount: Number(row.querySelector('[name="budget-amount"]').value)
-            }));
+            payload.budget_items = readBudgetItems();
 
             for (const key of [
                 'budget_forecast',
@@ -820,7 +1102,7 @@
     // VALIDATOR DASHBOARD
     // =========================================
 
-    async function renderQueue(items = null, parent = null) {
+    async function renderQueue(items = null, parent = null, existingQueue = null) {
 
         const level = levels[user.role];
 
@@ -833,7 +1115,7 @@
 
         if (!container) return;
 
-        const queue = element(
+        const queue = existingQueue || element(
             'section',
             'dossier-card request-queue'
         );
@@ -842,12 +1124,15 @@
 
         queue.textContent = 'Chargement des dossiers…';
 
-        const footer = container.querySelector('.site-footer');
+        queue.hidden = false;
 
-        if (footer && footer.parentElement === container) {
-            container.insertBefore(queue, footer);
-        } else {
-            container.appendChild(queue);
+        if (!existingQueue) {
+            const footer = container.querySelector('.site-footer');
+            if (footer && footer.parentElement === container) {
+                container.insertBefore(queue, footer);
+            } else {
+                container.appendChild(queue);
+            }
         }
 
         try {
@@ -855,23 +1140,24 @@
             const events = items || await apiFetch('/api/events');
 
             const pending = events.filter(
-                event => event.status === 'pending_' + level
+                event => canReviewLevel(event, level)
             );
+            const queueTitle = existingQueue
+                ? 'Dossiers en attente'
+                : `Dossiers en attente — ${level}`;
 
             queue.replaceChildren();
 
-            queue.append(
-                element(
-                    'h2',
-                    '',
-                    `Dossiers en attente — ${level} (${pending.length})`
-                ),
-                makeLink(
+            const heading = element('h2', '', `${queueTitle} (${pending.length})`);
+            if (existingQueue) heading.id = existingQueue.getAttribute('aria-labelledby');
+            queue.append(heading);
+            if (!existingQueue) {
+                queue.append(makeLink(
                     'create-event.html',
                     null,
                     'Nouvelle manifestation'
-                )
-            );
+                ));
+            }
 
             if (!pending.length) {
 
@@ -890,7 +1176,8 @@
                     eventCard(
                         event,
                         'Examiner le dossier',
-                        'validation.html'
+                        'validation.html',
+                        existingQueue ? 'En attente de validation' : undefined
                     )
                 );
             }
@@ -1138,6 +1425,10 @@
             tracking.appendChild(link);
         }
 
+        if (user.role === 'dean' && deanFacultyEvents.has(event.id) && event.status !== 'draft') {
+            tracking.appendChild(makeLink('committee.html', event.id, 'Consulter le comité scientifique'));
+        }
+
         container.appendChild(tracking);
     }
 
@@ -1152,7 +1443,7 @@
 
         const event = dossier.event;
 
-        if (!level || event.status !== 'pending_' + level) {
+        if (!level || !canReviewLevel(event, level)) {
             return;
         }
 
@@ -1173,7 +1464,10 @@
         const panel = element('section', 'decision-card');
 
         panel.appendChild(
-            element('h2', '', 'Décision ' + level)
+            element('h2', '', {
+                N4: 'Avis du laboratoire',
+                N2: 'Décision de la faculté'
+            }[level] || 'Décision ' + level)
         );
 
         const opinionLabel = element(
@@ -1435,6 +1729,19 @@
         updateHeader();
         initNavigation();
 
+        let deanQueueItems = null;
+        if (user.role === 'dean' && (page === 'dean' || page === 'validation' || page === 'organizer')) {
+            const [report, items] = await Promise.all([
+                apiFetch('/api/events/dashboard'),
+                page === 'dean' && !eventId ? apiFetch('/api/events') : null
+            ]);
+            const faculties = new Set(report.faculties.map(faculty => faculty.id));
+            deanFacultyEvents = new Set(
+                report.events.filter(event => faculties.has(event.faculty_id)).map(event => event.id)
+            );
+            deanQueueItems = items;
+        }
+
         if (page === 'organizer') {
 
             await renderList();
@@ -1448,7 +1755,7 @@
             !eventId
         ) {
 
-            await renderQueue();
+            await renderQueue(deanQueueItems, null, $('deanValidationQueue'));
 
         } else {
 

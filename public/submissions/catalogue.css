@@ -58,6 +58,23 @@
     background: #205584;
 }
 
+.catalogue-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.catalogue .catalogue-dashboard {
+    background: #fff;
+    color: var(--catalogue-ink);
+    border: 1px solid var(--catalogue-border);
+}
+
+.catalogue .catalogue-dashboard:hover {
+    background: #f3f6f8;
+}
+
+
 .catalogue-content {
     padding-block: clamp(1.25rem, 3vw, 2.5rem) 3.5rem;
 }
@@ -65,6 +82,7 @@
 .catalogue-filters {
     display: grid;
     grid-template-columns: minmax(12rem, 1.7fr) repeat(4, minmax(0, 1fr));
+    align-items: end;
     gap: 0.9rem;
     padding: clamp(0.85rem, 2.5vw, 1.25rem);
     background: #fff;

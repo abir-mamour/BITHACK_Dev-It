@@ -1,644 +1,86 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Vérification des documents — UBMA</title>
-
-    <!-- Shared CSS -->
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Vérifier un document | UBMA</title>
     <link rel="stylesheet" href="/shared/style.css">
-
-    <!-- Participation CSS -->
-
-    <link rel="stylesheet"
-          href="/participation/participation.css">
-
-    <!-- Shared layout -->
-
     <link rel="stylesheet" href="/shared/layout.css">
-
-    <link rel="stylesheet"
-          href="/shared/interface-final.css">
-
-    <!-- Shared JavaScript -->
-
+    <link rel="stylesheet" href="/shared/interface-final.css">
+    <link rel="stylesheet" href="/participation/verify.css">
     <script src="/shared/auth.js" defer></script>
-
     <script src="/shared/navbar.js" defer></script>
-
     <script src="/shared/layout.js" defer></script>
-
-    <!-- Participation JavaScript -->
-
-    <script src="/participation/participation.js"
-            defer></script>
-
-
-    <style>
-
-        .verification-page {
-            background: #f4f6f8;
-        }
-
-        .verification-page [hidden] {
-            display: none !important;
-        }
-
-        .verification-card {
-            width: calc(100% - 32px);
-            max-width: 760px;
-            margin: 30px auto;
-            padding: 30px;
-            box-sizing: border-box;
-            background: white;
-            border: 1px solid #dce3e9;
-            border-radius: 12px;
-        }
-
-        .verification-card h2,
-        .verification-card h3 {
-            color: #12345a;
-        }
-
-        .verification-description {
-            color: #64748b;
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
-
-        .verification-form {
-            display: grid;
-            gap: 16px;
-        }
-
-        .verification-form label {
-            color: #263746;
-            font-weight: 600;
-        }
-
-        .verification-form input {
-            width: 100%;
-            padding: 14px;
-            border: 1px solid #dce3e9;
-            border-radius: 6px;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-
-        .verification-form input:focus {
-            outline: 2px solid #2879a8;
-            outline-offset: 2px;
-        }
-
-        .verification-notice {
-            background: #eaf2fa;
-            color: #12345a;
-            padding: 16px;
-            border-radius: 8px;
-            margin-top: 20px;
-            overflow-wrap: anywhere;
-        }
-
-        .verification-notice.error {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .verification-result {
-            margin-top: 28px;
-            padding-top: 28px;
-            border-top: 1px solid #dce3e9;
-        }
-
-        .verification-result-header {
-            text-align: center;
-            margin-bottom: 24px;
-        }
-
-        .verification-result-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 72px;
-            height: 72px;
-            margin: 0 auto 18px;
-            border-radius: 50%;
-            font-size: 36px;
-            font-weight: bold;
-        }
-
-        .verification-result-icon.valid {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .verification-result-icon.invalid {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .verification-result-header h2 {
-            margin: 0 0 12px;
-        }
-
-        .verification-result-header p {
-            color: #64748b;
-            line-height: 1.6;
-        }
-
-        .verification-details {
-            border: 1px solid #dce3e9;
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .verification-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 20px;
-            padding: 16px;
-            border-bottom: 1px solid #e5eaf0;
-        }
-
-        .verification-row:last-child {
-            border-bottom: none;
-        }
-
-        .verification-row span {
-            color: #64748b;
-        }
-
-        .verification-row strong {
-            color: #263746;
-            text-align: right;
-            overflow-wrap: anywhere;
-        }
-
-        .verification-row .status-success {
-            color: #166534;
-        }
-
-        .verification-code {
-            background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            border-radius: 8px;
-            padding: 18px;
-            margin-top: 20px;
-            text-align: center;
-        }
-
-        .verification-code span {
-            display: block;
-            color: #64748b;
-            font-size: 13px;
-            margin-bottom: 10px;
-        }
-
-        .verification-code strong {
-            color: #12345a;
-            overflow-wrap: anywhere;
-        }
-
-        .verification-help {
-            background: #f8fafc;
-            border-left: 4px solid #1e5a91;
-            padding: 16px 20px;
-            color: #475569;
-            line-height: 1.7;
-            margin-top: 24px;
-        }
-
-        .verification-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 24px;
-        }
-
-        @media (max-width: 600px) {
-
-            .verification-card {
-                padding: 20px;
-            }
-
-            .verification-row {
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .verification-row strong {
-                text-align: left;
-            }
-
-            .verification-actions > * {
-                flex: 1 1 100%;
-            }
-
-        }
-
-    </style>
-
+    <script src="/participation/participation.js" defer></script>
 </head>
-
-
 <body class="ubma-layout">
+    <header id="navbar" class="dashboard-header"></header>
 
+    <main class="verify-page" id="verificationPage">
+        <header class="verify-heading">
+            <a href="/submissions/index.html">← Retour aux manifestations</a>
+            <h1>Vérifier un document</h1>
+            <p>Contrôlez un badge, un reçu ou une attestation délivrés par la plateforme UBMA.</p>
+        </header>
 
-    <!-- Fixed Header -->
-
-    <header id="navbar"
-            class="dashboard-header"></header>
-
-
-    <main class="verification-page"
-          id="verificationPage">
-
-
-        <!-- Page Header -->
-
-        <section class="page-header">
-
-            <div class="container">
-
-                <div class="breadcrumb">
-
-                    <a href="/submissions/index.html">
-
-                        Manifestations
-
-                    </a>
-
-                    <span>›</span>
-
-                    <span>Vérification</span>
-
+        <section class="verify-card" aria-labelledby="verify-form-title">
+            <h2 id="verify-form-title">Code de vérification</h2>
+            <p id="verify-code-help">Utilisez le code imprimé sur le document ou ouvrez son QR code avec votre téléphone.</p>
+            <form id="verificationForm" class="verify-form">
+                <div>
+                    <label for="verificationCode">Code du document</label>
+                    <input id="verificationCode" name="verificationCode" type="text"
+                           aria-describedby="verify-code-help" placeholder="Coller ou saisir le code"
+                           maxlength="200" autocomplete="off" autocapitalize="off" spellcheck="false" required>
                 </div>
-
-
-                <span class="page-label">
-
-                    VÉRIFICATION DES DOCUMENTS
-
-                </span>
-
-
-                <h1>Vérifier un document</h1>
-
-                <p>
-
-                    Vérifiez les informations d'un document
-                    délivré par la plateforme de gestion
-                    des manifestations scientifiques.
-
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Verification Card -->
-
-        <section class="verification-card">
-
-
-            <!-- Verification Form -->
-
-            <h2>Authentification d'un document</h2>
-
-            <p class="verification-description">
-
-                Saisissez le code de vérification figurant
-                sur votre reçu, badge ou attestation.
-
-                Vous pouvez également scanner le QR code
-                de vérification du document avec votre
-                téléphone.
-
-            </p>
-
-
-            <form id="verificationForm"
-                  class="verification-form">
-
-
-                <div class="form-group">
-
-                    <label for="verificationCode">
-
-                        Code de vérification
-
-                    </label>
-
-
-                    <input type="text"
-                           id="verificationCode"
-                           name="verificationCode"
-                           placeholder="Saisissez le code du document"
-                           maxlength="200"
-                           autocomplete="off"
-                           spellcheck="false"
-                           required>
-
-                </div>
-
-
-                <button type="submit"
-                        id="verifyButton"
-                        class="btn btn-primary">
-
-                    Vérifier le document
-
-                </button>
-
+                <button id="verifyButton" class="verify-primary" type="submit">Vérifier le document</button>
             </form>
-
-
-            <!-- Loading and Error Messages -->
-
-            <div id="verificationNotice"
-                 class="verification-notice"
-                 role="status"
-                 aria-live="polite"
-                 hidden>
-
-            </div>
-
-
-            <!-- Valid Document Result -->
-
-            <div id="validVerificationResult"
-                 class="verification-result"
-                 hidden>
-
-
-                <div class="verification-result-header">
-
-                    <div class="verification-result-icon valid"
-                         aria-hidden="true">
-
-                        ✓
-
-                    </div>
-
-
-                    <h2>Document reconnu</h2>
-
-                    <p>
-
-                        Ce code correspond à un document
-                        enregistré et valide dans notre
-                        plateforme.
-
-                        Comparez les informations ci-dessous
-                        avec celles du document présenté.
-
-                    </p>
-
-                </div>
-
-
-                <!-- Document Information -->
-
-                <div class="verification-details">
-
-
-                    <div class="verification-row">
-
-                        <span>Type de document</span>
-
-                        <strong id="verifiedDocumentType">
-                            —
-                        </strong>
-
-                    </div>
-
-
-                    <div class="verification-row">
-
-                        <span>Titulaire du document</span>
-
-                        <strong id="verifiedFullName">
-                            —
-                        </strong>
-
-                    </div>
-
-
-                    <div class="verification-row">
-
-                        <span>Manifestation scientifique</span>
-
-                        <strong id="verifiedEventTitle">
-                            —
-                        </strong>
-
-                    </div>
-
-
-                    <div class="verification-row">
-
-                        <span>Dates de la manifestation</span>
-
-                        <strong id="verifiedEventDate">
-                            —
-                        </strong>
-
-                    </div>
-
-
-                    <div class="verification-row">
-
-                        <span>Date de délivrance</span>
-
-                        <strong id="verifiedIssuedAt">
-                            —
-                        </strong>
-
-                    </div>
-
-
-                    <div class="verification-row">
-
-                        <span>Statut du document</span>
-
-                        <strong class="status-success">
-
-                            Document valide
-
-                        </strong>
-
-                    </div>
-
-                </div>
-
-
-                <!-- Verification Code -->
-
-                <div class="verification-code">
-
-                    <span>Code de vérification</span>
-
-                    <strong id="verifiedCode">
-
-                        —
-
-                    </strong>
-
-                </div>
-
-
-                <!-- Simulated Payment Warning -->
-
-                <div id="verifiedSimulationNotice"
-                     class="verification-help"
-                     hidden>
-
-                    <strong>Attention :</strong>
-
-                    ce reçu correspond à une simulation
-                    de paiement CIB et ne constitue pas
-                    une preuve de transaction bancaire réelle.
-
-                </div>
-
-            </div>
-
-
-            <!-- Invalid Document Result -->
-
-            <div id="invalidVerificationResult"
-                 class="verification-result"
-                 hidden>
-
-
-                <div class="verification-result-header">
-
-                    <div class="verification-result-icon invalid"
-                         aria-hidden="true">
-
-                        ✕
-
-                    </div>
-
-
-                    <h2>Document non valide</h2>
-
-
-                    <p id="invalidVerificationMessage">
-
-                        Aucun document valide ne correspond
-                        au code fourni.
-
-                    </p>
-
-                </div>
-
-
-                <div class="verification-help">
-
-                    Vérifiez que le code a été correctement
-                    saisi.
-
-                    Si le problème persiste, contactez
-                    le comité d'organisation de la
-                    manifestation scientifique.
-
-                </div>
-
-            </div>
-
-
-            <!-- Verification Information -->
-
-            <div class="verification-help">
-
-                <h3>À propos de la vérification</h3>
-
-                <p>
-
-                    Chaque document délivré par la plateforme
-                    possède un code de vérification unique.
-
-                </p>
-
-                <p>
-
-                    La vérification permet de consulter
-                    les informations enregistrées dans
-                    notre base de données.
-
-                </p>
-
-                <p>
-
-                    Aucune adresse e-mail ni information
-                    bancaire personnelle n'est affichée
-                    sur cette page.
-
-                </p>
-
-            </div>
-
-
-            <!-- Navigation -->
-
-            <div class="verification-actions">
-
-
-                <button type="button"
-                        id="resetVerification"
-                        class="btn btn-secondary"
-                        hidden>
-
-                    Vérifier un autre document
-
-                </button>
-
-
-                <a href="/submissions/index.html"
-                   class="btn btn-secondary">
-
-                    Retour aux manifestations
-
-                </a>
-
-
-                <a href="/participation/participant.html"
-                   class="btn btn-primary">
-
-                    Mon espace participant
-
-                </a>
-
-            </div>
-
+            <p id="verificationNotice" class="verify-notice" role="status" aria-live="polite" hidden></p>
         </section>
 
+        <section id="validVerificationResult" class="verify-card verify-result verify-valid"
+                 aria-labelledby="verify-valid-title" tabindex="-1" hidden>
+            <div class="verify-result-header">
+                <span aria-hidden="true">✓</span>
+                <div>
+                    <h2 id="verify-valid-title">Document valide</h2>
+                    <p>Comparez ces informations avec le document présenté.</p>
+                </div>
+            </div>
+            <dl class="verify-details">
+                <div><dt>Type de document</dt><dd id="verifiedDocumentType">—</dd></div>
+                <div><dt>Titulaire</dt><dd id="verifiedFullName">—</dd></div>
+                <div><dt>Manifestation</dt><dd id="verifiedEventTitle">—</dd></div>
+                <div><dt>Dates de la manifestation</dt><dd id="verifiedEventDate">—</dd></div>
+                <div><dt>Date de délivrance</dt><dd id="verifiedIssuedAt">—</dd></div>
+                <div class="verify-code-value"><dt>Code de vérification</dt><dd id="verifiedCode">—</dd></div>
+            </dl>
+            <p id="verifiedSimulationNotice" class="verify-payment-note" hidden>
+                Ce reçu correspond à une simulation de paiement CIB et ne constitue pas une preuve de transaction bancaire.
+            </p>
+        </section>
+
+        <section id="invalidVerificationResult" class="verify-card verify-result verify-invalid"
+                 aria-labelledby="verify-invalid-title" tabindex="-1" hidden>
+            <div class="verify-result-header">
+                <span aria-hidden="true">×</span>
+                <div>
+                    <h2 id="verify-invalid-title">Document non vérifié</h2>
+                    <p id="invalidVerificationMessage">Aucun document valide ne correspond au code fourni.</p>
+                </div>
+            </div>
+            <p>Vérifiez le code saisi. Si le problème persiste, contactez le comité d’organisation.</p>
+        </section>
+
+        <nav class="verify-actions" aria-label="Navigation après vérification">
+            <button id="resetVerification" class="verify-secondary" type="button" hidden>Vérifier un autre document</button>
+            <a href="/participation/participant.html">Mon espace participant</a>
+        </nav>
     </main>
 
-
-    <!-- Shared Footer -->
-
-    <footer class="ubma-footer">
-
-        <p>
-            Université Badji Mokhtar – Annaba
-        </p>
-
-        <p>
-            Plateforme de gestion des manifestations scientifiques
-        </p>
-
+    <footer class="site-footer">
+        <p>Université Badji Mokhtar – Annaba</p>
+        <p>Plateforme de gestion des manifestations scientifiques</p>
     </footer>
-
 </body>
-
 </html>

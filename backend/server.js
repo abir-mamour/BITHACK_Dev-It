@@ -97,6 +97,12 @@ app.use(async (req, res, next) => {
 
         }
 
+        html = html.replace(/<\/head>/i,
+            '    <link rel="stylesheet" href="/shared/confera.css">\n</head>'
+        ).replace(/<\/body>/i,
+            '    <script src="/shared/confera.js" defer></script>\n</body>'
+        );
+
         res.setHeader('Cache-Control', 'no-cache');
 
         return res.type('html').send(html);
@@ -284,7 +290,7 @@ app.get('/api/auth/me', authenticate, async (req, res) => {
         const { data: profile, error } =
             await req.supabase
                 .from('profiles')
-                .select('full_name')
+                .select('full_name, entity_id')
                 .eq('id', req.user.id)
                 .maybeSingle();
 
@@ -303,6 +309,7 @@ app.get('/api/auth/me', authenticate, async (req, res) => {
             id: req.user.id,
             email: req.user.email,
             full_name: profile?.full_name || null,
+            entity_id: profile?.entity_id || null,
             role: req.role
 
         });

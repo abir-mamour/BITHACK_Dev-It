@@ -1,0 +1,178 @@
+.confera {
+    --confera-blue: #12345a;
+    --confera-border: #d2dfe8;
+    position: fixed;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    z-index: 10010;
+    display: grid;
+    justify-items: end;
+    gap: 0.65rem;
+    color: var(--confera-blue);
+    font: 0.89rem/1.45 Arial, Helvetica, sans-serif;
+}
+
+.confera button {
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    body:has(> .confera) .site-footer {
+        padding-block-end: 4.5rem !important;
+    }
+}
+
+.confera-launcher {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.8rem;
+    padding: 0.55rem 0.85rem;
+    background: var(--confera-blue);
+    border: 1px solid #294e71;
+    border-radius: 1.5rem;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(18, 52, 90, 0.25);
+}
+
+.confera-launcher span {
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--confera-blue);
+    font-weight: 700;
+}
+
+.confera-panel {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto auto;
+    width: min(24rem, calc(100vw - 2rem));
+    height: min(33rem, calc(100dvh - 5.25rem));
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--confera-border);
+    border-radius: 0.8rem;
+    box-shadow: 0 10px 35px rgba(18, 52, 90, 0.23);
+}
+
+.confera-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem;
+    background: var(--confera-blue);
+    color: #fff;
+}
+
+.confera-header h2 {
+    font-size: 1.1rem;
+}
+
+.confera-close {
+    width: 2rem;
+    height: 2rem;
+    background: #fff;
+    color: var(--confera-blue);
+    border: 0;
+    border-radius: 0.4rem;
+    font-size: 1.2rem;
+}
+
+.confera-log {
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: #f3f6f8;
+    padding: 0.75rem;
+}
+
+.confera-message {
+    max-width: 94%;
+    margin-bottom: 0.55rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 0.55rem;
+    background: #fff;
+    border: 1px solid var(--confera-border);
+    overflow-wrap: anywhere;
+}
+
+.confera-user {
+    margin-inline-start: auto;
+    background: #e5eff7;
+}
+
+.confera-sender,
+.confera-message a {
+    display: block;
+    font-weight: 700;
+}
+
+.confera-message a {
+    color: #245c87;
+    margin-top: 0.3rem;
+}
+
+.confera-topics {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 0.45rem 0.65rem;
+    gap: 0.3rem;
+    border-top: 1px solid var(--confera-border);
+}
+
+.confera-topics button {
+    padding: 0.3rem 0.55rem;
+    background: #fff;
+    color: var(--confera-blue);
+    border: 1px solid var(--confera-border);
+    border-radius: 1rem;
+    font-size: 0.77rem;
+}
+
+.confera-topics button:hover {
+    background: #e5eff7;
+}
+
+.confera-form {
+    padding: 0.55rem 0.65rem 0.7rem;
+}
+
+.confera-form label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+}
+
+.confera-input-row {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.confera-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem;
+    border: 1px solid #9db1c1;
+    border-radius: 0.4rem;
+    font-size: 1rem;
+}
+
+.confera-form button {
+    padding: 0.5rem 0.6rem;
+    background: var(--confera-blue);
+    border: 0;
+    border-radius: 0.4rem;
+    color: #fff;
+}
+
+.confera :is(button, a, input):focus-visible {
+    outline: 2px solid #2c7bb4;
+    outline-offset: 2px;
+}
+
+@media print {
+    .confera { display: none; }
+}

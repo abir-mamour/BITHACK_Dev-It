@@ -466,8 +466,6 @@
             modeLabel(event.format || inferredFormat)
         );
 
-        setText('summaryEvent', event.title);
-
         setText('registrationStatus', 'Inscription');
 
         show('registrationEventSummary');
@@ -579,11 +577,6 @@
             );
 
             setText(
-                'registrationPrice',
-                category ? money(category.price) : '—'
-            );
-
-            setText(
                 'totalPrice',
                 category ? money(category.price) : '—'
             );
@@ -608,7 +601,7 @@
 
             categorySelect.replaceChildren(
                 new Option(
-                    '-- Sélectionnez une catégorie --',
+                    'Sélectionnez une catégorie',
                     ''
                 )
             );
@@ -683,7 +676,7 @@
                 if (!category || !terms.checked) {
 
                     notice(
-                        'registrationNotice',
+                        'registrationSubmitNotice',
                         'Sélectionnez une catégorie et acceptez les conditions.',
                         'error'
                     );
@@ -695,7 +688,7 @@
                 disable('registrationSubmit');
 
                 notice(
-                    'registrationNotice',
+                    'registrationSubmitNotice',
                     'Enregistrement de votre inscription...'
                 );
 
@@ -720,7 +713,7 @@
                 } catch (error) {
 
                     notice(
-                        'registrationNotice',
+                        'registrationSubmitNotice',
                         error.message,
                         'error'
                     );
@@ -795,6 +788,8 @@
                 'paymentStatus',
                 paymentLabel(registration.payment_status)
             );
+            $('paymentStatus').dataset.status = registration.payment_status;
+            setText('paymentActionTitle', paid ? 'Inscription confirmée' : 'Finaliser votre inscription');
 
             setText(
                 'paymentAmount',
@@ -812,8 +807,8 @@
             );
 
             show('paymentForm', !paid);
-
             show('paymentCompletedActions', paid);
+            show('paymentBack', !paid);
 
             show('freePaymentNotice', free && !paid);
 
@@ -849,8 +844,8 @@
                 notice('paymentSuccess');
 
                 notice(
-                    'paymentNotice',
-                    'Traitement de votre inscription...'
+                    'paymentProgress',
+                    'Traitement de votre inscription…'
                 );
 
                 try {
@@ -887,12 +882,6 @@
                             'success'
                         );
 
-                        notice(
-                            'paymentNotice',
-                            'Inscription confirmée avec succès.',
-                            'success'
-                        );
-
                     } else {
 
                         notice(
@@ -901,8 +890,6 @@
                             'Paiement simulé refusé. Vous pouvez réessayer.',
                             'error'
                         );
-
-                        notice('paymentNotice');
 
                     }
 
@@ -914,10 +901,9 @@
                         'error'
                     );
 
-                    notice('paymentNotice');
-
                 } finally {
 
+                    notice('paymentProgress');
                     disable(
                         'payButton',
                         registration.payment_status === 'paid'
@@ -937,372 +923,12 @@
         if (registration.payment_status === 'paid') {
 
             notice(
-                'paymentNotice',
+                'paymentSuccess',
                 'Cette inscription est déjà confirmée.',
                 'success'
             );
 
         }
-
-    }
-
-
-    // =========================================
-    // QR CODE GENERATION
-    // =========================================
-
-    async function generateQrImage(value) {
-
-        if (typeof window.QRCode !== 'function') {
-
-            throw new Error(
-                'Bibliothèque QR indisponible.'
-            );
-
-        }
-
-        const container = document.createElement('div');
-
-        container.style.position = 'fixed';
-
-        container.style.left = '-10000px';
-
-        container.style.top = '0';
-
-        document.body.appendChild(container);
-
-        try {
-
-            new window.QRCode(container, {
-
-                text: String(value),
-
-                width: 256,
-
-                height: 256,
-
-                colorDark: '#000000',
-
-                colorLight: '#ffffff',
-
-                correctLevel: window.QRCode.CorrectLevel.M
-
-            });
-
-            const canvas = container.querySelector('canvas');
-
-            if (!canvas) {
-
-                throw new Error(
-                    'Impossible de générer le QR code.'
-                );
-
-            }
-
-            return canvas.toDataURL('image/png');
-
-        } finally {
-
-            container.remove();
-
-        }
-
-    }
-
-
-    // =========================================
-    // PDF GENERATION
-    // =========================================
-
-    async function generateDocumentPdf(data) {
-
-        if (!window.jspdf?.jsPDF) {
-
-            throw new Error(
-                'Bibliothèque PDF indisponible.'
-            );
-
-        }
-
-        const { jsPDF } = window.jspdf;
-
-        const pdf = new jsPDF({
-            orientation: 'portrait',
-            unit: 'mm',
-            format: 'a4'
-        });
-
-        const width = 210;
-
-        const margin = 20;
-
-        let y = 57;
-
-        const title = documentLabel(data.type);
-
-        pdf.setFillColor(18, 52, 90);
-
-        pdf.rect(0, 0, width, 42, 'F');
-
-        pdf.setTextColor(255, 255, 255);
-
-        pdf.setFont('helvetica', 'bold');
-
-        pdf.setFontSize(17);
-
-        pdf.text(
-            'Université Badji Mokhtar - Annaba',
-            width / 2,
-            15,
-            { align: 'center' }
-        );
-
-        pdf.setFont('helvetica', 'normal');
-
-        pdf.setFontSize(10);
-
-        pdf.text(
-            'Plateforme des manifestations scientifiques',
-            width / 2,
-            23,
-            { align: 'center' }
-        );
-
-        pdf.setFontSize(15);
-
-        pdf.setFont('helvetica', 'bold');
-
-        pdf.text(
-            title.toUpperCase(),
-            width / 2,
-            34,
-            { align: 'center' }
-        );
-
-        pdf.setTextColor(18, 52, 90);
-
-        pdf.setFontSize(15);
-
-        const eventLines = pdf.splitTextToSize(
-            data.event_title || 'Manifestation scientifique',
-            170
-        );
-
-        pdf.text(
-            eventLines,
-            width / 2,
-            y,
-            { align: 'center' }
-        );
-
-        y += eventLines.length * 7 + 8;
-
-        function field(label, value) {
-
-            const lines = pdf.splitTextToSize(
-                String(value ?? '—'),
-                170
-            );
-
-            const requiredHeight =
-                13 + lines.length * 5;
-
-            if (y + requiredHeight > 270) {
-
-                pdf.addPage();
-
-                y = 22;
-
-            }
-
-            pdf.setTextColor(100, 116, 139);
-
-            pdf.setFont('helvetica', 'normal');
-
-            pdf.setFontSize(9);
-
-            pdf.text(label, margin, y);
-
-            y += 6;
-
-            pdf.setTextColor(38, 55, 70);
-
-            pdf.setFont('helvetica', 'bold');
-
-            pdf.setFontSize(11);
-
-            pdf.text(lines, margin, y);
-
-            y += lines.length * 5 + 7;
-
-        }
-
-        field('Titulaire', data.full_name);
-
-        if (data.affiliation) {
-
-            field(
-                'Établissement / Organisme',
-                data.affiliation
-            );
-
-        }
-
-        field(
-            'Dates de la manifestation',
-            dateRange(data.start_date, data.end_date)
-        );
-
-        field('Lieu', data.location);
-
-        field(
-            'Catégorie',
-            categoryLabel(data.category)
-        );
-
-        field(
-            'Mode de participation',
-            modeLabel(data.participation_mode)
-        );
-
-        if (data.type === 'receipt') {
-
-            field('Montant', money(data.amount));
-
-            field(
-                'Référence de transaction',
-                data.transaction_ref
-            );
-
-            field(
-                'Nature du paiement',
-                'Simulation CIB - Aucun débit bancaire réel'
-            );
-
-        }
-
-        if (data.type === 'attestation') {
-
-            field(
-                'Participation',
-                'Présence enregistrée et confirmée par la plateforme'
-            );
-
-        }
-
-        field(
-            'Date de délivrance',
-            formatDateTime(data.issued_at)
-        );
-
-        field(
-            'Code de vérification',
-            data.verification_code
-        );
-
-        if (data.type === 'badge') {
-
-            field(
-                'Code personnel de contrôle de présence',
-                data.registration_code
-            );
-
-        }
-
-        if (y + 75 > 270) {
-
-            pdf.addPage();
-
-            y = 25;
-
-        }
-
-        const verifyQr = await generateQrImage(
-            verificationUrl(data.verification_code)
-        );
-
-        pdf.addImage(
-            verifyQr,
-            'PNG',
-            25,
-            y,
-            40,
-            40
-        );
-
-        pdf.setFont('helvetica', 'normal');
-
-        pdf.setFontSize(9);
-
-        pdf.setTextColor(38, 55, 70);
-
-        pdf.text(
-            'Vérification du document',
-            45,
-            y + 46,
-            { align: 'center' }
-        );
-
-        if (
-            data.type === 'badge' &&
-            data.registration_code
-        ) {
-
-            const attendanceQr = await generateQrImage(
-                data.registration_code
-            );
-
-            pdf.addImage(
-                attendanceQr,
-                'PNG',
-                145,
-                y,
-                40,
-                40
-            );
-
-            pdf.text(
-                'Contrôle de présence',
-                165,
-                y + 46,
-                { align: 'center' }
-            );
-
-        }
-
-        const pageCount = pdf.getNumberOfPages();
-
-        for (let page = 1; page <= pageCount; page++) {
-
-            pdf.setPage(page);
-
-            pdf.setDrawColor(220, 227, 233);
-
-            pdf.line(20, 279, 190, 279);
-
-            pdf.setFontSize(8);
-
-            pdf.setTextColor(100, 116, 139);
-
-            pdf.text(
-                'Université Badji Mokhtar - Annaba',
-                20,
-                285
-            );
-
-            pdf.text(
-                `${page}/${pageCount}`,
-                190,
-                285,
-                { align: 'right' }
-            );
-
-        }
-
-        const filename =
-            `${data.type}-${data.document_id || data.registration_id}.pdf`;
-
-        pdf.save(filename);
 
     }
 
@@ -1330,9 +956,9 @@
 
             element.append(
 
-                createElement('span', '', label),
+                createElement('dt', '', label),
 
-                createElement('strong', '', value || '—')
+                createElement('dd', '', value || '—')
 
             );
 
@@ -1347,12 +973,11 @@
                 'Préparation de votre document...'
             );
 
-            const data = await post(
-                `${API}/registrations/${registrationId}/documents`,
-                { type }
+            await downloadAuthenticatedFile(
+                `${API}/registrations/${encodeURIComponent(registrationId)}/documents/${encodeURIComponent(type)}/pdf`,
+                `${type}-${registrationId}.pdf`,
+                'POST'
             );
-
-            await generateDocumentPdf(data);
 
             notice(
                 'participantNotice',
@@ -1425,7 +1050,9 @@
 
                 emptyState(
                     container,
-                    'Aucune inscription correspondante.'
+                    registrations.length
+                        ? 'Aucune inscription correspondante.'
+                        : 'Ce compte n’a encore aucune inscription. Choisissez une manifestation pour vous inscrire.'
                 );
 
                 return;
@@ -1469,7 +1096,7 @@
                 );
 
                 const details = createElement(
-                    'div',
+                    'dl',
                     'participant-registration-details'
                 );
 
@@ -1513,34 +1140,32 @@
                     'div',
                     'participant-actions'
                 );
+                const canDownloadAttestation = item.attended && eventHasEnded(item);
 
                 if (item.payment_status === 'paid') {
 
                     actions.append(
 
                         createButton(
-                            'Reçu PDF',
+                            'Télécharger le badge QR',
                             () => downloadDocument(
                                 item.id,
-                                'receipt'
+                                'badge'
                             )
                         ),
 
                         createButton(
-                            'Badge QR',
+                            'Reçu PDF',
                             () => downloadDocument(
                                 item.id,
-                                'badge'
+                                'receipt'
                             ),
                             true
                         )
 
                     );
 
-                    if (
-                        item.attended &&
-                        eventHasEnded(item)
-                    ) {
+                    if (canDownloadAttestation) {
 
                         actions.append(
 
@@ -1551,18 +1176,6 @@
                                     'attestation'
                                 ),
                                 true
-                            )
-
-                        );
-
-                    } else {
-
-                        actions.append(
-
-                            createElement(
-                                'span',
-                                'participant-panel-description',
-                                'Attestation disponible après la manifestation et confirmation de présence.'
                             )
 
                         );
@@ -1593,6 +1206,13 @@
                 );
 
                 card.append(header, details, actions);
+                if (item.payment_status === 'paid' && !canDownloadAttestation) {
+                    card.append(createElement(
+                        'p',
+                        'participant-document-note',
+                        'Attestation disponible après la manifestation si votre présence a été confirmée.'
+                    ));
+                }
 
                 container.appendChild(card);
 
@@ -1842,22 +1462,29 @@
 
         }
 
-        $('registrationFilter').addEventListener(
+        const registrationFilter = $('registrationFilter');
+        registrationFilter.disabled = true;
+        registrationFilter.addEventListener(
             'change',
             renderRegistrations
         );
 
-        await Promise.all([
-
-            loadRegistrations(),
-
-            loadDocuments()
-
-        ]);
-
         notice('participantNotice');
-
         show('participantContent');
+
+        await Promise.all([
+            loadRegistrations().then(() => {
+                registrationFilter.disabled = false;
+            }).catch(error => {
+                console.error('Inscriptions du participant:', error);
+                emptyState($('registrationsList'), 'Impossible de charger les inscriptions. Actualisez la page pour réessayer.');
+                emptyState($('onlineEventsList'), 'Impossible de charger les inscriptions en ligne.');
+            }),
+            loadDocuments().catch(error => {
+                console.error('Documents du participant:', error);
+                emptyState($('documentsList'), 'Impossible de charger les documents. Actualisez la page pour réessayer.');
+            })
+        ]);
 
     }
 
@@ -2397,6 +2024,7 @@
             const eventId = $('attendanceEvent').value;
 
             show('attendanceEventContent', false);
+            document.querySelectorAll('[data-selected-event-link]').forEach(link => { link.hidden = true; });
 
             show('attendanceEventDetails', false);
 
@@ -2457,6 +2085,7 @@
             show('attendanceEventDetails');
 
             show('attendanceEventContent');
+            document.querySelectorAll('[data-selected-event-link]').forEach(link => { link.hidden = false; });
 
             updateScannerButtons();
 
@@ -2770,6 +2399,7 @@
                     );
 
                     show('validVerificationResult');
+                    $('validVerificationResult').focus();
 
                 } else {
 
@@ -2780,6 +2410,7 @@
                     );
 
                     show('invalidVerificationResult');
+                    $('invalidVerificationResult').focus();
 
                 }
 

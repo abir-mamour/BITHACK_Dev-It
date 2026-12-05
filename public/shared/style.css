@@ -41,17 +41,29 @@ button {
     cursor: pointer;
 }
 
+.utility-shell {
+    display: flex;
+    min-height: 100dvh;
+    flex-direction: column;
+}
+
+.utility-shell > .site-footer {
+    margin-block-start: auto;
+}
+
 .utility-page {
     width: min(100% - 2rem, 68rem);
     margin: clamp(1rem, 4vw, 3rem) auto;
     display: grid;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 3vw, 1.5rem);
     padding: clamp(1rem, 4vw, 2rem);
     background: var(--background);
     border: 1px solid var(--border);
     border-radius: 14px;
     line-height: 1.55;
     overflow-wrap: anywhere;
+    box-shadow: 0 8px 24px rgb(18 52 90 / 7%);
 }
 
 .utility-page h1 {
@@ -148,7 +160,50 @@ button {
     cursor: default;
 }
 
-.utility-page :is(a, button, input, select):focus-visible {
+.utility-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+}
+
+.utility-actions button {
+    margin: 0;
+}
+
+.utility-pagination {
+    justify-content: space-between;
+    padding-block-start: 0.75rem;
+    border-block-start: 1px solid var(--border);
+}
+
+.utility-page #notification-items {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.utility-page #notification-items:empty {
+    display: none;
+}
+
+.utility-page #notification-items li {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--surface);
+}
+
+.utility-page #notification-items li > strong {
+    display: block;
+    margin-block-end: 0.25rem;
+    color: var(--primary);
+}
+
+.utility-table-scroll {
+    overflow-x: auto;
+}
+
+.utility-page :is(a, button, input, select, .utility-table-scroll):focus-visible {
     outline: 2px solid var(--primary-light);
     outline-offset: 2px;
 }
@@ -322,13 +377,15 @@ button {
 
 .show-password {
     position: absolute;
-    right: 12px;
+    right: 4px;
     top: 50%;
     transform: translateY(-50%);
     border: none;
     background: transparent;
     color: var(--secondary);
-    font-size: 12px;
+    min-height: 2.5rem;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
 }
 
 
@@ -455,10 +512,24 @@ button {
 
     .login-left,
     .login-right {
-        padding: 35px 25px;
+        padding: clamp(1rem, 5vw, 2rem);
+    }
+
+    .login-left .brand-logo {
+        width: min(100%, 9rem);
+        margin-block-end: 0.6rem;
     }
 
     .login-left h1 {
-        font-size: 27px;
+        margin-block-end: 0.5rem;
+        font-size: clamp(1.35rem, 5vw, 1.7rem);
+    }
+
+    .left-description {
+        display: none;
+    }
+
+    #loginForm input {
+        font-size: 1rem;
     }
 }

@@ -5,10 +5,12 @@ const { authorize } = require('../auth');
 const router = express.Router();
 
 router.use(authenticate);
-router.use(authorize('organizer', 'lab_director'));
+const manageCommittee = authorize('organizer', 'lab_director');
 
 function handleError(res, error) {
     console.error('Committee:', error.message);
+
+    if (error.code === '42501') return res.status(403).json({ message: 'Accès non autorisé.' });
 
     if (error.code === 'P0001') {
         return res.status(
@@ -36,9 +38,9 @@ function handleError(res, error) {
 }
 
 // List committee members.
-router.get('/:eventId', async (req, res) => {
+router.get('/:eventId', authorize('organizer', 'lab_director', 'dean'), async (req, res) => {
     const { data, error } = await req.supabase.rpc(
-        'get_event_committee',
+        req.role === 'dean' ? 'get_dean_event_committee' : 'get_event_committee',
         {
             p_event_id: req.params.eventId
         }
@@ -50,7 +52,7 @@ router.get('/:eventId', async (req, res) => {
 });
 
 // Add a committee member.
-router.post('/:eventId', async (req, res) => {
+router.post('/:eventId', manageCommittee, async (req, res) => {
     const {
         member_name,
         member_email,
@@ -95,7 +97,7 @@ router.post('/:eventId', async (req, res) => {
 });
 
 // Remove a committee member.
-router.delete('/:eventId/:memberId', async (req, res) => {
+router.delete('/:eventId/:memberId', manageCommittee, async (req, res) => {
     const { error } = await req.supabase.rpc(
         'remove_committee_member',
         {

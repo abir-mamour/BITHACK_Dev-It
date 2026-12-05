@@ -143,71 +143,37 @@ body .dashboard-header {
     cursor: pointer;
 }
 
-.dashboard-header .ubma-header-button:hover,
-.dashboard-header .ubma-account-menu[open] > summary {
+.dashboard-header .ubma-header-button:hover {
     background: #eaf3f9;
 }
 
-.dashboard-header .ubma-header-button:focus-visible,
-.dashboard-header .ubma-account-menu a:focus-visible {
+.dashboard-header .ubma-header-button:focus-visible {
     outline: 2px solid #70aee1;
     outline-offset: 3px;
 }
 
-.ubma-account-menu summary {
-    list-style: none;
+.dashboard-header .ubma-notification-bell {
+    width: 2.5rem;
+    padding-inline: 0;
 }
 
-.ubma-account-menu summary::-webkit-details-marker {
+.ubma-notification-bell svg,
+.ubma-sign-out svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ubma-sign-out svg {
     display: none;
 }
 
-.ubma-account-menu summary::after {
-    content: '';
-    inline-size: 0.38rem;
-    block-size: 0.38rem;
-    border: solid currentColor;
-    border-width: 0 1px 1px 0;
-    transform: translateY(-0.1rem) rotate(45deg);
-}
-
-.ubma-account-menu[open] summary::after {
-    transform: translateY(0.1rem) rotate(225deg);
-}
-
-.ubma-account-menu ul {
-    position: absolute;
-    inset-block-start: calc(100% + 0.5rem);
-    inset-inline-end: 0;
-    z-index: 1;
-    inline-size: max-content;
-    min-inline-size: 11rem;
-    max-inline-size: calc(100vw - 1rem);
-    padding: 0.35rem;
-    border: 1px solid #d5e1ec;
-    border-radius: 0.55rem;
-    background: #fff;
-    box-shadow: 0 8px 20px rgba(18, 52, 90, 0.18);
-    list-style: none;
-}
-
-.dashboard-header .ubma-account-menu a {
-    display: block;
-    padding: 0.65rem 0.75rem;
-    border-radius: 0.35rem;
-    color: #12345a;
-    font-size: 0.875rem;
-    text-decoration: none;
-    overflow-wrap: anywhere;
-}
-
-.dashboard-header .ubma-account-menu a:hover,
-.dashboard-header .ubma-account-menu a:focus-visible {
-    background: #eaf3f9;
-}
-
 @media (max-width: 600px) {
-    .dashboard-header:has(.ubma-account-menu) .platform-name {
+    .dashboard-header:has(.ubma-notification-bell) .platform-name {
         display: none;
     }
 
@@ -218,6 +184,45 @@ body .dashboard-header {
     .dashboard-header .ubma-header-button {
         padding-inline: 0.45rem;
         font-size: 0.75rem;
+    }
+
+}
+
+@media (max-width: 420px) {
+    body #navbar.dashboard-header {
+        padding-inline: 10px !important;
+        gap: 6px;
+    }
+
+    body #navbar.dashboard-header .ubma-university-logo {
+        width: 44px !important;
+        height: 44px !important;
+    }
+
+    #navbar .ubma-header-actions {
+        gap: 4px;
+    }
+
+    #navbar .ubma-header-button {
+        padding-inline: 6px;
+    }
+
+    #navbar :is(.ubma-notification-bell, .ubma-sign-out) {
+        width: 2.25rem;
+        padding-inline: 0;
+    }
+
+    #navbar .ubma-sign-out svg {
+        display: block;
+    }
+
+    #navbar .ubma-sign-out-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 }
 
@@ -620,6 +625,7 @@ body > .site-footer {
     body .ubma-fixed-sidebar {
 
         transform: translateX(-100%);
+        visibility: hidden;
 
         transition: transform 0.25s ease;
     }
@@ -627,6 +633,7 @@ body > .site-footer {
     body.ubma-sidebar-open .ubma-fixed-sidebar {
 
         transform: translateX(0);
+        visibility: visible;
     }
 
     body .dashboard-body > .dashboard-main,
