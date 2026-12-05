@@ -1,0 +1,282 @@
+[data-page="dean"] .dean-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ui-space, 1rem);
+    max-inline-size: var(--ui-content, 82rem);
+    margin-inline: auto;
+    container-type: inline-size;
+}
+
+[data-page="dean"] .dean-heading {
+    padding: clamp(1rem, 3vw, 1.75rem);
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-card-radius);
+    background: linear-gradient(125deg, var(--ui-hero), var(--ui-hero-edge));
+    color: var(--ui-ink);
+}
+
+[data-page="dean"] .dean-heading h1 {
+    margin: 0;
+    color: var(--ui-ink);
+    font-size: clamp(1.85rem, 4vw, 2.7rem);
+    line-height: 1.1;
+}
+
+[data-page="dean"] .dean-heading p {
+    margin-block-start: 0.4rem;
+    color: var(--ui-muted);
+    font-weight: 600;
+}
+
+[data-page="dean"] .dean-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(0.65rem, 2vw, 1rem);
+}
+
+[data-page="dean"] .dean-stat,
+[data-page="dean"] #deanValidationQueue,
+[data-page="dean"] .dean-faculty-events {
+    min-inline-size: 0;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-card-radius);
+    background: var(--ui-surface);
+    color: var(--ui-ink);
+    box-shadow: var(--ui-shadow);
+}
+
+[data-page="dean"] .dean-stat-budget { grid-column: 1 / -1; }
+[data-page="dean"] .dean-stat-budget dd { font-size: clamp(1.1rem, 2.2vw, 1.55rem); }
+
+[data-page="dean"] .dean-stat {
+    position: relative;
+    display: grid;
+    align-content: center;
+    row-gap: 0.2rem;
+    padding: 3.5rem 0.8rem 0.85rem;
+}
+
+[data-page="dean"] .dean-stat dt {
+    color: var(--ui-muted);
+    font-size: 0.9rem;
+}
+
+[data-page="dean"] .dean-stat dd {
+    grid-row: 1;
+    font-size: clamp(1.55rem, 4vw, 2rem);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+}
+
+[data-page="dean"] .dean-stat-icon {
+    position: absolute;
+    inset-block-start: 0.8rem;
+    inset-inline-start: 0.8rem;
+    display: grid;
+    place-items: center;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: var(--ui-control-radius);
+}
+
+[data-page="dean"] .dean-stat-icon svg {
+    inline-size: 1.2rem;
+    block-size: 1.2rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+[data-page="dean"] :is(#deanValidationQueue, .dean-faculty-events) {
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    margin: 0;
+    scroll-margin-block-start: 0.5rem;
+}
+
+[data-page="dean"] :is(#deanValidationQueue, .dean-faculty-events) h2 {
+    margin-block-end: 0.85rem;
+    color: var(--ui-ink);
+    font-size: clamp(1.2rem, 2.3vw, 1.55rem);
+}
+
+.dean-message { color: var(--ui-muted); }
+.dean-message:empty { display: none; }
+
+[data-page="dean"] .dean-status-filters {
+    display: grid;
+    gap: 0.4rem;
+}
+
+[data-page="dean"] .dean-status-chart {
+    padding: clamp(0.75rem, 2vw, 1.25rem);
+    margin-block: 0.75rem 1rem;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-control-radius);
+    background: var(--ui-subtle);
+}
+
+[data-page="dean"] .dean-status-chart h3 {
+    margin-block-end: 0.6rem;
+    color: var(--ui-ink);
+    font-size: 1rem;
+}
+
+[data-page="dean"] .dean-status-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "label count" "track track";
+    align-items: center;
+    gap: 0.35rem 0.7rem;
+    min-block-size: 44px;
+    max-inline-size: 100%;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-control-radius);
+    font-weight: 600;
+    text-align: start;
+}
+
+[data-page="dean"] .dean-status-filter[aria-pressed="true"] {
+    box-shadow: inset 3px 0 var(--ui-focus);
+}
+
+[data-page="dean"] .dean-status-filter[data-status="all"] {
+    grid-template-areas: "label count";
+    justify-self: start;
+}
+
+.dean-chart-label { grid-area: label; }
+.dean-chart-count { grid-area: count; font-variant-numeric: tabular-nums; }
+
+.dean-chart-track {
+    grid-area: track;
+    display: block;
+    block-size: 0.5rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--control-text) 16%, var(--control-background));
+    overflow: hidden;
+}
+
+.dean-chart-bar {
+    display: block;
+    inline-size: var(--dean-status-share);
+    block-size: 100%;
+    border-radius: inherit;
+    background: var(--dean-bar-color, var(--pastel-blue-ink));
+}
+
+.dean-status-filter[data-status^="pending_"] { --dean-bar-color: var(--pastel-honey-ink); }
+.dean-status-filter:is([data-status="published"], [data-status="completed"]) { --dean-bar-color: var(--pastel-mint-ink); }
+.dean-status-filter[data-status="rejected"] { --dean-bar-color: var(--pastel-peach-ink); }
+
+@container (min-width: 35rem) {
+    [data-page="dean"] .dean-status-filter:not([data-status="all"]) {
+        grid-template-columns: 9rem minmax(0, 1fr) 2.5rem;
+        grid-template-areas: "label track count";
+    }
+
+    .dean-chart-count { text-align: end; }
+}
+
+[data-page="dean"] .dean-status-badge {
+    display: inline-block;
+    margin-block-start: 0.35rem;
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    background: var(--pastel-blue);
+    color: var(--pastel-blue-ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+[data-page="dean"] .dean-status-badge[data-status^="pending_"] {
+    background: var(--pastel-honey);
+    color: var(--pastel-honey-ink);
+}
+
+[data-page="dean"] .dean-status-badge:is([data-status="published"], [data-status="completed"]) {
+    background: var(--pastel-mint);
+    color: var(--pastel-mint-ink);
+}
+
+[data-page="dean"] .dean-status-badge[data-status="rejected"] {
+    background: var(--pastel-peach);
+    color: var(--pastel-peach-ink);
+}
+
+[data-page="dean"] .dean-event-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    overflow-wrap: anywhere;
+}
+
+[data-page="dean"] .dean-queue-list {
+    display: grid;
+    gap: 0.65rem;
+    list-style: none;
+}
+
+[data-page="dean"] .dean-queue-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem 1rem;
+    align-items: center;
+    min-inline-size: 0;
+    padding: 0.85rem;
+    border: 1px solid var(--ui-line);
+    border-radius: var(--ui-control-radius);
+    background: var(--ui-subtle);
+}
+
+[data-page="dean"] .dean-queue-item h3 {
+    color: var(--ui-ink);
+    font-size: 1rem;
+}
+
+[data-page="dean"] .dean-queue-item :is(p, dt) {
+    color: var(--ui-muted);
+    font-size: 0.85rem;
+}
+
+[data-page="dean"] .dean-queue-item dd {
+    color: var(--ui-ink);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.dean-budget-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+}
+
+[data-page="dean"] .dean-queue-item :is(.propose-btn, .secondary-button) {
+    justify-self: start;
+    min-block-size: 44px;
+    margin: 0;
+    padding: 0.45rem 0.85rem;
+    text-decoration: none;
+}
+
+@container (min-width: 35rem) {
+    [data-page="dean"] .dean-queue-item { grid-template-columns: minmax(0, 1fr) auto auto; }
+    [data-page="dean"] .dean-queue-item:not(:has(.dean-queue-budget)) { grid-template-columns: minmax(0, 1fr) auto; }
+    [data-page="dean"] .dean-queue-item.dean-faculty-item { grid-template-columns: minmax(0, 1fr) auto auto; }
+    [data-page="dean"] .dean-queue-item :is(.propose-btn, .dean-budget-actions) { justify-self: end; }
+    [data-page="dean"] .dean-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    [data-page="dean"] .dean-stat-budget { grid-column: span 2; }
+}
+
+@container (min-width: 54rem) {
+    [data-page="dean"] .dean-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    [data-page="dean"] .dean-stat-budget { grid-column: auto; }
+}
+
+@container (min-width: 59rem) {
+    [data-page="dean"] .dean-stat { padding: 1rem 0.8rem 1rem 3.65rem; }
+    [data-page="dean"] .dean-stat-icon { inset-block-start: 50%; transform: translateY(-50%); }
+}

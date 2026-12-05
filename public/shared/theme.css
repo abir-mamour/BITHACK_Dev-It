@@ -1,0 +1,288 @@
+.ubma-theme-toggle {
+    display: inline-grid;
+    grid-template: 1fr / 1fr;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    flex: 0 0 auto;
+    padding: 0;
+    border: 1px solid #8a5c15;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--pastel-honey, #f7e2ab) 74%, #b87e27);
+    font: 600 1.15rem/1 "Segoe UI Symbol", system-ui, sans-serif;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.ubma-theme-toggle > span {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+    transition: opacity 180ms ease-in-out;
+}
+
+.ubma-theme-sun {
+    color: var(--pastel-honey-ink, #674715);
+}
+
+.ubma-theme-moon {
+    background: #27445f;
+    color: var(--pastel-lilac, #ece4fa);
+    opacity: 0;
+}
+
+.ubma-theme-toggle[aria-pressed="true"] .ubma-theme-sun {
+    opacity: 0;
+}
+
+.ubma-theme-toggle[aria-pressed="true"] .ubma-theme-moon {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ubma-theme-toggle > span { transition: none; }
+}
+
+.ubma-theme-toggle:focus-visible { outline: 2px solid #70aee1; outline-offset: 3px; }
+
+.ubma-appearance-header {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0.75rem var(--ui-gutter, 1rem) 0;
+}
+
+@media (max-width: 420px) {
+    .ubma-theme-toggle {
+        inline-size: 2.125rem;
+        block-size: 2.125rem;
+        font-size: 1rem;
+    }
+}
+
+@media print {
+    .ubma-theme-toggle { display: none; }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --night-page: #151e31;
+    --night-card: #212d45;
+    --night-raised: #2a3953;
+    --night-field: #19263d;
+    --night-control: #305175;
+    --night-control-hover: #39678f;
+    --night-text: #edf3f8;
+    --night-muted: #aebfce;
+    --night-link: #a8d2f6;
+    --night-border: #435c70;
+    --night-positive: #a9e5ce;
+    --night-positive-surface: #173d34;
+    --night-warning: #f6d79a;
+    --night-warning-surface: #41331e;
+    --night-error: #ffc0ba;
+    --night-error-surface: #482b30;
+    --background: var(--night-card);
+    --surface: var(--night-page);
+    --text: var(--night-text);
+    --muted: var(--night-muted);
+    --primary: var(--night-link);
+    --primary-light: var(--night-link);
+    --secondary: var(--night-link);
+    --accent: var(--night-link);
+    --blue: var(--night-link);
+    --accent-bg: var(--night-raised);
+    --light-blue: var(--night-raised);
+    --border: var(--night-border);
+    --success: var(--night-positive);
+    --warning: var(--night-warning);
+    --danger: var(--night-error);
+    --ubma-text: var(--night-text);
+    --ubma-background: var(--night-page);
+    --ubma-border: var(--night-border);
+    background: var(--night-page);
+}
+
+[data-theme="dark"] :is(body, .catalogue, .submissions-page, .event-details-page, .my-submissions-page,
+    .participant-page, .attendance-page, .evaluation-page, .registration-shell, .payment-shell) {
+    background: var(--night-page);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.catalogue, .my-submissions-page, .participant-page, .attendance-page,
+    .verify-page, .registration-page, .payment-page) {
+    --catalogue-ink: var(--night-text);
+    --catalogue-muted: var(--night-muted);
+    --catalogue-border: var(--night-border);
+    --author-ink: var(--night-text);
+    --author-muted: var(--night-muted);
+    --author-border: var(--night-border);
+    --participant-ink: var(--night-text);
+    --participant-muted: var(--night-muted);
+    --participant-border: var(--night-border);
+    --participant-soft: var(--night-raised);
+    --ats-ink: var(--night-text);
+    --ats-muted: var(--night-muted);
+    --ats-border: var(--night-border);
+    --ats-surface: var(--night-page);
+    --verify-ink: var(--night-text);
+    --verify-muted: var(--night-muted);
+    --verify-border: var(--night-border);
+    --registration-ink: var(--night-text);
+    --registration-muted: var(--night-muted);
+    --registration-border: var(--night-border);
+    --registration-surface: var(--night-raised);
+    --payment-ink: var(--night-text);
+    --payment-muted: var(--night-muted);
+    --payment-border: var(--night-border);
+}
+
+[data-theme="dark"] body[data-page] {
+    --background: var(--night-page);
+    --surface: var(--night-card);
+}
+
+[data-theme="dark"] body :is(.dashboard-header, #navbar, .site-footer) {
+    background: var(--night-field) !important;
+}
+
+[data-theme="dark"] body .ubma-fixed-sidebar {
+    background: var(--night-card) !important;
+    scrollbar-color: var(--night-border) transparent;
+}
+
+[data-theme="dark"] .sidebar .menu-title { color: var(--night-muted); }
+[data-theme="dark"] .sidebar .menu-item:hover { background: var(--night-raised) !important; color: var(--night-text) !important; }
+[data-theme="dark"] .sidebar .menu-item.active { background: var(--night-control) !important; color: var(--night-text) !important; }
+
+[data-theme="dark"] :is(.catalogue-intro, .catalogue-message, .participant-hero, .registration-event,
+    .payment-summary, .attendance-hero, .verify-heading, .paper-page .form-hero, .event-suggestions,
+    .budget-optimizer, .anonymity-notice, .heading-number, .keyword, .document-preview,
+    .confidential-field, .total-score, .recommendation-option:has(input:checked), .management-event-summary,
+    .management-help, .login-left, .verify-details > div, .attendance-notice, .participant-notice,
+    .notifications-item-unread, .payment-message, .registration-notice, .verify-notice, .verify-payment-note) {
+    background: var(--night-raised);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.catalogue-filters, .catalogue-card, .participant-stat, .participant-panel,
+    .registration-card, .payment-card, .verify-card, .attendance-panel, .attendance-stat,
+    .attendance-scanner-preview, .management-panel, .request-queue, .request-queue .event-card,
+    #labValidationQueue, #deanValidationQueue, .event-suggestions li, .budget-optimizer-summary > div,
+    #budgetOptimizerChanges > li, .evaluation-stat, .paper-card, .review-card, .president-review-card,
+    .empty-state, #evaluationMessage, .paper-page .form-card, .paper-page .sidebar-card,
+    .paper-page .success-card, .paper-page-error, .my-submissions-page .details-section,
+    .my-submissions-page .submission-empty, .my-submissions-page .stat-card, .login-container) {
+    background: var(--night-card);
+    border-color: var(--night-border);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.catalogue-card-meta, .login-subtitle, .login-footer, .login-right .divider,
+    .external-text, .management-notice, .management-help, .management-field small, .management-table td,
+    .registration-status, .attendance-status, .catalogue-call, .catalogue-card-type, .status-badge,
+    .decision-badge, .event-status, .submission-deadline, .deadline-warning, .paper-page .deadline-card) {
+    color: var(--night-muted);
+}
+
+[data-theme="dark"] :is(.registration-status, .attendance-status, .catalogue-call, .catalogue-card-type,
+    .status-badge, .decision-badge, .timeline-dot, .management-table tbody tr:hover, .management-notice) {
+    background: var(--night-raised);
+    border-color: var(--night-border);
+}
+
+[data-theme="dark"] :is(main, .login-container, .confera) :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+    background: var(--night-field);
+    border-color: var(--night-border);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] #loginForm input {
+    background: var(--night-field);
+    border-color: var(--night-border);
+    color: var(--night-text);
+    transition-property: border-color, box-shadow;
+}
+
+[data-theme="dark"] .registration-public-rules {
+    background: var(--night-raised) !important;
+    border-color: var(--night-border) !important;
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(input, select, textarea)::placeholder { color: var(--night-muted); }
+[data-theme="dark"] :is(input, select, textarea):focus-visible { outline-color: var(--night-link); }
+
+[data-theme="dark"] :is(.ubma-header-button, .external-button,
+    .btn-secondary, .secondary-button, .demo-button, .details-button, .back-button,
+    .notifications-button, .event-action-secondary, .catalogue-dashboard, .registration-option,
+    .attendance-page .btn, .participant-page .btn, .registration-page .btn, .verify-page button,
+    .management-button.secondary, .confera-close, .confera-topics button) {
+    background: var(--night-raised);
+    border-color: var(--night-border);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.ubma-header-button, .external-button,
+    .btn-secondary, .secondary-button, .notifications-button, .confera-topics button):not(:disabled):hover {
+    background: var(--night-control-hover);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.btn-primary, .primary-button, .login-button, .utility-page button[type="submit"],
+    .payment-button, .verify-page .verify-primary, .catalogue-account, .catalogue-detail-link, .catalogue-register-link,
+    .event-action-primary, .notifications-button-primary, .participant-page .btn-primary, .registration-page .btn-primary,
+    .attendance-page .btn-primary, .management-button:not(.secondary), .confera-form button) {
+    background: var(--night-control);
+    border-color: var(--night-border);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.btn-primary, .primary-button, .login-button, .payment-button, .catalogue-account,
+    .catalogue-detail-link, .notifications-button-primary, .verify-primary):not(:disabled):hover {
+    background: var(--night-control-hover);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] .catalogue .catalogue-dashboard { background: var(--night-raised); }
+[data-theme="dark"] [data-page="create-event"] #eventForm :is(.btn-primary, .btn-secondary) {
+    background: var(--night-control);
+    border-color: var(--night-border);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] [data-page="create-event"] #eventForm :is(.btn-primary, .btn-secondary):hover:not(:disabled) {
+    background: var(--night-control-hover);
+}
+
+[data-theme="dark"] :is(.registration-option:has(input:checked), .confera-user) { background: var(--night-control); }
+[data-theme="dark"] :is(.registration-breadcrumb, .payment-breadcrumb, .registration-help, .verify-page, .participant-text-link,
+    .payment-back, .confera-message) a,
+[data-theme="dark"] a:is(.participant-text-link, .payment-back) { color: var(--night-link); }
+[data-theme="dark"] .ubma-theme-toggle { border-color: #8caece; }
+
+[data-theme="dark"] .confera {
+    --confera-blue: var(--night-field);
+    --confera-border: var(--night-border);
+    color: var(--night-text);
+}
+
+[data-theme="dark"] :is(.confera-panel, .confera-message:not(.confera-user)) { background: var(--night-card); }
+[data-theme="dark"] .confera-log { background: var(--night-page); }
+
+/* Pastel accents for icons. Each fill is paired with a darker stroke. */
+[data-icon-tone="blue"] { --icon-fill: var(--pastel-blue); --icon-ink: var(--pastel-blue-ink); }
+[data-icon-tone="lilac"] { --icon-fill: var(--pastel-lilac); --icon-ink: var(--pastel-lilac-ink); }
+[data-icon-tone="mint"] { --icon-fill: var(--pastel-mint); --icon-ink: var(--pastel-mint-ink); }
+[data-icon-tone="honey"] { --icon-fill: var(--pastel-honey); --icon-ink: var(--pastel-honey-ink); }
+[data-icon-tone="peach"] { --icon-fill: var(--pastel-peach); --icon-ink: var(--pastel-peach-ink); }
+
+.ubma-pastel-icon[data-icon-tone],
+[data-theme="dark"] .ubma-pastel-icon[data-icon-tone],
+body .ubma-menu-toggle.ubma-pastel-icon,
+body.ubma-sidebar-collapsed .ubma-menu-toggle.ubma-pastel-icon {
+    background-color: var(--icon-fill);
+    border-color: transparent;
+    color: var(--icon-ink);
+}
+
+.ubma-pastel-icon:is(button, a):hover { filter: brightness(0.94); }
+

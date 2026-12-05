@@ -61,7 +61,9 @@ WITH checks(step, file, present) AS (
         AND to_regclass('public.event_validation_reminders') IS NOT NULL),
     (40, 'migration_r6_dean_committee.sql', to_regprocedure('public.get_dean_event_committee(uuid)') IS NOT NULL),
     (41, 'migration_r6_event_suggestions.sql', to_regprocedure('public.suggest_event_slots(text,text,integer,integer,date,uuid)') IS NOT NULL),
-    (42, 'migration_r6_budget_optimizer.sql', to_regprocedure('public.optimize_event_budget(text,text,text,integer,integer,jsonb,uuid)') IS NOT NULL)
+    (42, 'migration_r6_budget_optimizer.sql', to_regprocedure('public.optimize_event_budget(text,text,text,integer,integer,jsonb,uuid)') IS NOT NULL),
+    (43, 'migration_r6_budget_review.sql', to_regprocedure('public.review_event_budget(uuid)') IS NOT NULL
+        AND to_regprocedure('public.list_own_final_event_budgets()') IS NOT NULL)
 )
 SELECT step, file, CASE
     WHEN present IS TRUE THEN 'PRESENT'

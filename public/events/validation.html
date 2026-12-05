@@ -164,7 +164,7 @@
 
                         <div class="summary-item">
 
-                            <div class="summary-label">
+                            <div class="summary-label" id="validationEventBudgetLabel">
                                 Budget prévisionnel
                             </div>
 
@@ -192,9 +192,11 @@
 
                     <div class="workflow-note">
 
-                        <div class="workflow-note-icon">
-                            ℹ️
-                        </div>
+                        <span class="workflow-note-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">
+                                <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+                            </svg>
+                        </span>
 
                         <div>
 
@@ -272,6 +274,27 @@
 
     </div>
 
+    <template id="budgetReviewTemplate">
+        <section id="budgetReview" class="budget-optimizer" aria-labelledby="budgetOptimizerTitle">
+            <div class="budget-optimizer-heading">
+                <h3 id="budgetOptimizerTitle">Optimisation du budget</h3>
+                <button type="button" id="optimizeBudget" class="secondary-button">Comparer aux budgets précédents</button>
+            </div>
+            <p id="budgetOptimizerStatus" role="status"></p>
+            <div id="budgetOptimizerResult" hidden>
+                <div class="budget-optimizer-summary" id="budgetOptimizerSummary"></div>
+                <ol id="budgetOptimizerChanges"></ol>
+                <button type="button" id="applyOptimizedBudget" class="primary-button" hidden>Retenir le budget optimisé</button>
+                <figure id="budgetBreakdown" class="budget-breakdown" hidden>
+                    <figcaption>Répartition du budget optimisé</figcaption>
+                    <div class="budget-breakdown-content">
+                        <div id="budgetPie" class="budget-pie" aria-hidden="true"></div>
+                        <ul id="budgetLegend" class="budget-legend"></ul>
+                    </div>
+                </figure>
+            </div>
+        </section>
+    </template>
 </body>
 
 </html>

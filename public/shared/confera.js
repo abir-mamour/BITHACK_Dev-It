@@ -81,7 +81,7 @@
     widget.innerHTML = `
         <section class="confera-panel" id="confera-panel" aria-labelledby="confera-title" hidden>
             <header class="confera-header">
-                <h2 id="confera-title">Confera</h2>
+                <h2 id="confera-title">Demander à Confera</h2>
                 <button type="button" class="confera-close" aria-label="Fermer Confera">×</button>
             </header>
             <div class="confera-log" role="log" aria-label="Conversation avec Confera"></div>
@@ -95,7 +95,7 @@
             </form>
         </section>
         <button type="button" class="confera-launcher" aria-expanded="false" aria-controls="confera-panel">
-            <span aria-hidden="true">?</span> Confera
+            <span class="confera-chat-icon" aria-hidden="true"></span> Demander à Confera
         </button>
     `;
     document.body.append(widget);

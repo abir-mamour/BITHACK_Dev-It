@@ -36,15 +36,37 @@
     box-shadow: 0 4px 16px rgba(18, 52, 90, 0.25);
 }
 
-.confera-launcher span {
-    display: grid;
-    place-items: center;
-    width: 1.4rem;
-    height: 1.4rem;
+.confera-chat-icon {
+    position: relative;
+    flex: 0 0 1.25rem;
+    height: 1rem;
+    border: 2px solid currentColor;
+    border-radius: 0.4rem;
+}
+
+.confera-chat-icon::before {
+    position: absolute;
+    inset-block-start: calc(50% - 1px);
+    inset-inline-start: calc(50% - 1px);
+    width: 2px;
+    height: 2px;
     border-radius: 50%;
-    background: #fff;
-    color: var(--confera-blue);
-    font-weight: 700;
+    background: currentColor;
+    box-shadow: -4px 0 currentColor, 4px 0 currentColor;
+    content: '';
+}
+
+.confera-chat-icon::after {
+    position: absolute;
+    inset-block-end: -4px;
+    inset-inline-start: 2px;
+    width: 5px;
+    height: 5px;
+    border-block-end: 2px solid currentColor;
+    border-inline-end: 2px solid currentColor;
+    background: var(--confera-blue);
+    transform: rotate(45deg);
+    content: '';
 }
 
 .confera-panel {

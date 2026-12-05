@@ -92,36 +92,25 @@ paths:
         '403': { description: Entité organisatrice ou dossier inaccessible }
   /events/budget-optimization:
     post:
-      summary: Comparer un budget prévisionnel aux manifestations passées
+      summary: Comparer le budget d’un dossier en attente de validation par la faculté ou le rectorat
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [type, scope, format, duration, items]
+              required: [event_id]
               properties:
-                type: { type: string }
-                scope: { type: string, enum: [local, national, international] }
-                format: { type: string, enum: [in_person, hybrid, online] }
-                capacity: { type: integer, minimum: 1, nullable: true }
-                duration: { type: integer, minimum: 1 }
-                event_id: { type: string, format: uuid, nullable: true }
-                items:
-                  type: array
-                  minItems: 1
-                  maxItems: 50
-                  items:
-                    type: object
-                    required: [label, amount]
-                    properties:
-                      label: { type: string, maxLength: 150 }
-                      amount: { type: number, minimum: 0, maximum: 999999999 }
-                      policy: { type: string, enum: [essential, comparable, optional], default: essential }
+                event_id: { type: string, format: uuid }
       responses:
         '200': { description: Postes comparés, budget optimisé et économies estimées }
-        '400': { description: Critères ou postes budgétaires invalides }
-        '403': { description: Entité organisatrice ou dossier inaccessible }
+        '400': { description: Dossier ou postes budgétaires invalides }
+        '403': { description: Validation de ce dossier non autorisée }
+  /events/final-budgets:
+    get:
+      summary: Lister les budgets finaux des manifestations de l’organisateur connecté
+      responses:
+        '200': { description: Identifiants des manifestations et montants validés }
   /events/rooms:
     get:
       summary: Consulter le référentiel des salles de l’entité

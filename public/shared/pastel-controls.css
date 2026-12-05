@@ -1,0 +1,124 @@
+:root {
+    --pastel-blue: #c4def7;
+    --pastel-blue-ink: #21496e;
+    --pastel-lilac: #e1d5f4;
+    --pastel-lilac-ink: #4e3b73;
+    --pastel-mint: #cdebe0;
+    --pastel-mint-ink: #225846;
+    --pastel-honey: #f7e2ab;
+    --pastel-honey-ink: #674715;
+    --pastel-peach: #f4d1c8;
+    --pastel-peach-ink: #733b32;
+}
+
+/* Sky blue for the primary action, lilac for supporting actions. */
+:root[data-theme] body :is(button, input[type="button"], input[type="submit"], input[type="reset"],
+    .btn, .btn-primary, .btn-secondary, .primary-button, .secondary-button,
+    .participation-primary-button, .participation-secondary-button, .payment-button,
+    .propose-btn, .budget-button, .management-button, .ubma-header-button, .external-button,
+    .event-action-primary, .event-action-secondary, .catalogue-account, .catalogue-detail-link,
+    .catalogue-register-link, .notifications-button, .details-button, [role="button"]):not(.ubma-pastel-icon) {
+    --control-background: var(--control-fill, var(--pastel-lilac));
+    --control-text: var(--control-ink, var(--pastel-lilac-ink));
+    --control-border: color-mix(in srgb, var(--control-background) 68%, var(--control-text));
+    background: var(--control-background);
+    color: var(--control-text);
+    border-color: var(--control-border);
+
+    &:hover:not(:disabled, [aria-disabled="true"]) {
+        background: color-mix(in srgb, var(--control-background) 89%, var(--control-text));
+        color: var(--control-text);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--secondary);
+        outline-offset: 3px;
+    }
+
+    & svg { flex-shrink: 0; }
+}
+
+:root[data-theme] body :is(button[aria-pressed="true"], [type="submit"], .btn-primary,
+    .primary-button, .participation-primary-button, .payment-button, .propose-btn, .budget-button,
+    .login-button, .management-button:not(.secondary), .event-action-primary, .catalogue-detail-link,
+    .notifications-button-primary, .verify-primary):not(.ubma-pastel-icon) {
+    --control-fill: var(--pastel-blue);
+    --control-ink: var(--pastel-blue-ink);
+}
+
+:root[data-theme] body :is(.catalogue-register-link, .approve-button, #applyOptimizedBudget, #startScanner) {
+    --control-fill: var(--pastel-mint);
+    --control-ink: var(--pastel-mint-ink);
+}
+
+:root[data-theme] body :is(.reject-button, .btn-danger, .budget-remove, .remove-author-btn,
+    #delete-session, .ubma-sign-out, #stopScanner) {
+    --control-fill: var(--pastel-peach);
+    --control-ink: var(--pastel-peach-ink);
+}
+
+:root[data-theme] body :is(#optimizeBudget, #refreshEventSuggestions, .demo-button, .confera-launcher) {
+    --control-fill: var(--pastel-honey);
+    --control-ink: var(--pastel-honey-ink);
+}
+
+/* These form controls had their own ID-scoped color rules. */
+:root[data-theme] body #eventForm :is(.btn-primary, .btn-secondary) {
+    background: var(--control-background);
+    color: var(--control-text);
+    border-color: var(--control-border);
+    &:hover:not(:disabled) {
+        background: color-mix(in srgb, var(--control-background) 89%, var(--control-text));
+    }
+}
+
+:root[data-theme] body :is(button, input[type="button"], input[type="submit"], input[type="reset"]):disabled {
+    opacity: 0.62;
+    cursor: default;
+}
+
+:root[data-theme] body :is(.back-button, .show-password) {
+    padding-inline: 0.55rem;
+    border-radius: 0.45rem;
+}
+
+:root[data-theme] body .sidebar .menu-item:hover {
+    background: var(--pastel-lilac) !important;
+    color: var(--pastel-lilac-ink) !important;
+}
+
+:root[data-theme] body .sidebar .menu-item.active {
+    background: var(--pastel-blue) !important;
+    color: var(--pastel-blue-ink) !important;
+}
+
+:root[data-theme] body .confera-chat-icon { color: var(--pastel-honey-ink); }
+.confera-chat-icon::after { background: var(--control-fill); }
+.confera-launcher:hover .confera-chat-icon::after { background: color-mix(in srgb, var(--control-fill) 89%, var(--control-ink)); }
+
+:root[data-theme] body :is(.verify-valid .verify-result-header > span, .success-icon) {
+    background: var(--pastel-mint);
+    color: var(--pastel-mint-ink);
+}
+
+:root[data-theme] body .verify-invalid .verify-result-header > span {
+    background: var(--pastel-peach);
+    color: var(--pastel-peach-ink);
+}
+
+:root[data-theme] body :is(.notice-icon, .document-icon, .workflow-note-icon) {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: 0.55rem;
+    background: var(--pastel-lilac);
+    color: var(--pastel-lilac-ink);
+    font-size: 1.05rem;
+}
+
+:root[data-theme] body .document-icon {
+    background: var(--pastel-blue);
+    color: var(--pastel-blue-ink);
+}

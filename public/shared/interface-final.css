@@ -19,7 +19,7 @@ body .dashboard-header .logo-area {
 
 body .dashboard-header .dashboard-logo {
     width: 100px !important;
-    height: 70px !important;
+    height: 54px !important;
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
@@ -32,11 +32,11 @@ body .dashboard-header .dashboard-logo img,
 body #navbar .ubma-university-logo {
     display: block !important;
     width: 100px !important;
-    height: 70px !important;
+    height: 54px !important;
     max-width: none !important;
     max-height: none !important;
     object-fit: cover !important;
-    transform: scale(1.35);
+    transform: scale(1.12);
     background: transparent !important;
     border: none !important;
     border-radius: 0 !important;
