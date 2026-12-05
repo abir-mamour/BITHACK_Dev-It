@@ -5,17 +5,27 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Notifications</title>
     <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/notifications.css">
+    <script defer src="/shared/layout.js"></script>
     <script defer src="/shared/auth.js"></script>
     <script defer src="/shared/notifications.js"></script>
 </head>
-<body>
-    <main class="utility-page">
-        <p><a href="/submissions/">Voir les manifestations</a></p>
-        <h1>Notifications</h1>
-        <p id="notification-status" role="status"></p>
-        <ul id="notification-items"></ul>
-        <button id="previous-notifications" type="button" disabled>Précédent</button>
-        <button id="next-notifications" type="button" disabled>Suivant</button>
+<body class="utility-shell">
+    <main class="notifications-page">
+        <header class="notifications-heading">
+            <nav class="notifications-actions" aria-label="Navigation">
+                <button id="notification-dashboard" class="notifications-button" type="button">← Retour au tableau de bord</button>
+                <a class="notifications-button" href="/submissions/">Voir les manifestations</a>
+            </nav>
+            <h1>Notifications</h1>
+        </header>
+        <p id="notification-status" class="notifications-status" role="status">Chargement des notifications…</p>
+        <ul id="notification-items" class="notifications-list"></ul>
+        <nav class="notifications-actions notifications-pagination" aria-label="Pagination des notifications">
+            <button id="previous-notifications" class="notifications-button" type="button" disabled>Précédent</button>
+            <button id="next-notifications" class="notifications-button" type="button" disabled>Suivant</button>
+        </nav>
     </main>
 </body>
 </html>

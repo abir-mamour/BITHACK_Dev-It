@@ -105,11 +105,7 @@
 
                 <div class="page-header">
 
-                    <button
-                        class="back-button"
-                        data-action="showDashboard"
-                        type="button"
-                    >
+                    <button class="back-button" data-action="showDashboard" type="button">
                         ← Retour au tableau de bord
                     </button>
 
@@ -392,6 +388,19 @@
 
                             </div>
 
+                            <section class="event-suggestions" aria-labelledby="eventSuggestionsTitle">
+                                <div class="event-suggestions-heading">
+                                    <h3 id="eventSuggestionsTitle">Dates et salles suggérées</h3>
+                                    <button id="refreshEventSuggestions" class="btn-secondary" type="button">
+                                        Rechercher des créneaux
+                                    </button>
+                                </div>
+                                <p id="eventSuggestionsStatus" role="status">
+                                    Choisissez une portée et indiquez le nombre de places souhaité pour une salle.
+                                </p>
+                                <ol id="eventSuggestionsList" hidden></ol>
+                            </section>
+
                         </section>
 
 
@@ -447,6 +456,31 @@
                                 >
 
                             </div>
+
+                            <section class="budget-optimizer" aria-labelledby="budgetOptimizerTitle">
+                                <div class="budget-optimizer-heading">
+                                    <h3 id="budgetOptimizerTitle">Optimisation du budget</h3>
+                                    <button type="button" id="optimizeBudget" class="btn-secondary">
+                                        Comparer aux budgets précédents
+                                    </button>
+                                </div>
+                                <p>Marquez un poste « Négociable » pour comparer son prix à prestation équivalente. Les postes « Facultatifs » peuvent être retirés.</p>
+                                <p id="budgetOptimizerStatus" role="status"></p>
+                                <div id="budgetOptimizerResult" hidden>
+                                    <div class="budget-optimizer-summary" id="budgetOptimizerSummary"></div>
+                                    <ol id="budgetOptimizerChanges"></ol>
+                                    <button type="button" id="applyOptimizedBudget" class="btn-primary" hidden>
+                                        Appliquer les économies
+                                    </button>
+                                </div>
+                                <figure id="budgetBreakdown" class="budget-breakdown" hidden>
+                                    <figcaption id="budgetBreakdownTitle">Répartition du budget</figcaption>
+                                    <div class="budget-breakdown-content">
+                                        <div id="budgetPie" class="budget-pie" aria-hidden="true"></div>
+                                        <ul id="budgetLegend" class="budget-legend"></ul>
+                                    </div>
+                                </figure>
+                            </section>
 
                         </section>
 

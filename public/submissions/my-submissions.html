@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="/submissions/submissions.css">
     <link rel="stylesheet" href="/shared/layout.css">
     <link rel="stylesheet" href="/shared/interface-final.css">
+    <link rel="stylesheet" href="/submissions/my-submissions.css">
 
     <script src="/shared/auth.js" defer></script>
     <script src="/shared/navbar.js" defer></script>
@@ -73,10 +74,6 @@
             <section class="author-header">
 
                 <div>
-
-                    <span class="page-label">
-                        ESPACE AUTEUR
-                    </span>
 
                     <h1>Mes soumissions</h1>
 
@@ -154,7 +151,7 @@
 
             <!-- SEARCH AND FILTERS -->
 
-            <section class="submission-filters">
+            <section class="submission-filters" aria-label="Filtrer les soumissions">
 
                 <div class="filter-group">
 
@@ -227,14 +224,13 @@
 
                     <h2>Mes communications</h2>
 
-                    <span id="submissionCount">
+                    <span id="submissionCount" role="status">
                         0 soumission
                     </span>
 
                 </div>
 
-                <div id="mySubmissionsList"
-                     aria-live="polite">
+                <div id="mySubmissionsList">
                 </div>
 
             </section>
@@ -245,6 +241,7 @@
             <section
                 id="submissionDetails"
                 class="submission-details"
+                aria-labelledby="submissionDetailTitle"
                 hidden
             >
 

@@ -5,10 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tableau de bord des manifestations</title>
     <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <script defer src="/shared/layout.js"></script>
     <script defer src="/shared/auth.js"></script>
     <script defer src="/events/reporting.js"></script>
 </head>
-<body>
+<body class="utility-shell">
     <main class="utility-page">
         <p><a href="/events/organizer.html" id="report-back">Retour à mon espace</a></p>
         <h1>Tableau de bord des manifestations</h1>
@@ -20,7 +22,7 @@
         </section>
         <section id="faculty-report" hidden>
             <h2>Indicateurs par faculté</h2>
-            <div style="overflow-x:auto">
+            <div class="utility-table-scroll" tabindex="0" role="region" aria-label="Indicateurs par faculté">
                 <table>
                     <thead><tr><th scope="col">Faculté</th><th scope="col">Manifestations</th><th scope="col">Nationales</th><th scope="col">Internationales</th><th scope="col">Inscrits</th><th scope="col">Budget</th></tr></thead>
                     <tbody id="faculty-rows"></tbody>

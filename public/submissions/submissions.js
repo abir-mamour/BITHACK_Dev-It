@@ -397,13 +397,17 @@ $('email').readOnly = true;
             s => s.status === 'rejected'
         ).length;
 
-        details.style.display = 'none';
+        let detailTrigger;
 
-        function showDetails(submission) {
+        function showDetails(submission, trigger) {
             const content = $('submissionDetailsContent');
             content.replaceChildren();
+            detailTrigger = trigger;
 
             const title = element('div', 'details-title');
+            const heading = element('h2', '', submission.title);
+            heading.id = 'submissionDetailTitle';
+            heading.tabIndex = -1;
 
             title.append(
                 element(
@@ -411,7 +415,7 @@ $('email').readOnly = true;
                     'submission-number',
                     `SUB-${submission.number} · ${submission.event_title}`
                 ),
-                element('h2', '', submission.title),
+                heading,
                 statusBadge(submission.status)
             );
 
@@ -479,9 +483,9 @@ $('email').readOnly = true;
                 content.append(link);
             }
 
-            section.style.display = 'none';
+            section.hidden = true;
             details.hidden = false;
-            details.style.display = 'block';
+            heading.focus();
         }
 
         function render() {
@@ -507,7 +511,9 @@ $('email').readOnly = true;
 
             if (!filtered.length) {
                 list.append(
-                    element('p', '', 'Aucune soumission trouvée.')
+                    element('p', 'submission-empty', submissions.length
+                        ? 'Aucune soumission ne correspond aux filtres.'
+                        : 'Vous n’avez encore soumis aucune communication.')
                 );
                 return;
             }
@@ -551,9 +557,10 @@ $('email').readOnly = true;
                 );
 
                 button.type = 'button';
+                button.setAttribute('aria-label', 'Voir les détails de ' + submission.title);
 
                 button.addEventListener('click', () => {
-                    showDetails(submission);
+                    showDetails(submission, button);
                 });
 
                 footer.append(button);
@@ -564,8 +571,8 @@ $('email').readOnly = true;
 
         $('backToSubmissions').addEventListener('click', () => {
             details.hidden = true;
-            details.style.display = 'none';
-            section.style.display = '';
+            section.hidden = false;
+            detailTrigger?.focus();
         });
 
         filter.addEventListener('change', render);
@@ -600,7 +607,7 @@ $('email').readOnly = true;
 
         } catch (error) {
             main.replaceChildren(
-                element('p', isForm ? 'paper-page-error' : '', error.message)
+                element('p', isForm ? 'paper-page-error' : 'submission-empty', error.message)
             );
 
             main.hidden = false;

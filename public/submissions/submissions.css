@@ -1381,10 +1381,15 @@
     overflow-wrap: anywhere;
 }
 
-.event-details-page > .back-link {
-    display: inline-flex;
+.event-details-navigation {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
+    gap: 0.6rem 1.25rem;
     margin-bottom: 1rem;
+}
+
+.event-details-navigation a {
     color: var(--primary-light);
     font-weight: 700;
     text-underline-offset: 0.2em;

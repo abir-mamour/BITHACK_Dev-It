@@ -1,0 +1,319 @@
+.attendance-page {
+    --ats-ink: #12345a;
+    --ats-muted: #4a6073;
+    --ats-border: #cedce7;
+    --ats-surface: #f1f5f8;
+    background: var(--ats-surface);
+    padding: clamp(1rem, 3vw, 2.4rem);
+}
+
+.attendance-hero,
+#attendanceNotice,
+#attendanceContent {
+    max-width: 75rem;
+    margin-inline: auto;
+}
+
+.attendance-hero {
+    background: #e6eff6;
+    border: 1px solid var(--ats-border);
+    border-radius: 0.8rem;
+    color: var(--ats-ink);
+    padding: clamp(1rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+.attendance-hero h1 {
+    font-size: clamp(1.7rem, 3.5vw, 2.75rem);
+    line-height: 1.12;
+}
+
+.attendance-hero p {
+    margin-top: 0.55rem;
+    color: var(--ats-muted);
+    line-height: 1.5;
+}
+
+.attendance-panel,
+.attendance-stat {
+    background: #fff;
+    border: 1px solid var(--ats-border);
+    border-radius: 0.75rem;
+}
+
+.attendance-panel {
+    min-width: 0;
+    padding: clamp(0.9rem, 2.6vw, 1.5rem);
+    margin-bottom: 1rem;
+    scroll-margin-top: calc(var(--header-height, 80px) + 0.75rem);
+}
+
+.attendance-panel h2,
+.attendance-panel h3 {
+    color: var(--ats-ink);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+}
+
+.attendance-description,
+.attendance-scanner-card p,
+.attendance-help {
+    color: var(--ats-muted);
+    line-height: 1.55;
+}
+
+.attendance-description {
+    margin-bottom: 0.9rem;
+}
+
+.attendance-panel label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--ats-ink);
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.attendance-panel :is(select, input) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid #9eb1c1;
+    border-radius: 0.45rem;
+    color: var(--ats-ink);
+    background: #fff;
+    font-size: 1rem;
+}
+
+#attendanceEventSelection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: 0.75rem 1rem;
+    align-items: start;
+}
+
+#attendanceEventSelection h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
+}
+
+.attendance-event-details {
+    padding: 0.9rem;
+    background: var(--ats-surface);
+    border-radius: 0.5rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.attendance-event-details p + p {
+    margin-top: 0.25rem;
+}
+
+.attendance-stats,
+.attendance-scanner-layout,
+.attendance-toolbar {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.attendance-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 1rem;
+}
+
+.attendance-stat {
+    display: grid;
+    gap: 0.35rem;
+    align-content: space-between;
+    min-width: 0;
+    padding: clamp(0.75rem, 2vw, 1.15rem);
+    color: var(--ats-muted);
+    font-size: 0.85rem;
+}
+
+.attendance-stat strong {
+    color: var(--ats-ink);
+    font-size: 1.7rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.attendance-session {
+    max-width: 25rem;
+    margin: 0.8rem 0;
+}
+
+.attendance-scanner-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.attendance-scanner-card {
+    min-width: 0;
+    padding: 1rem;
+    background: var(--ats-surface);
+    border-radius: 0.55rem;
+}
+
+.attendance-scanner-card form {
+    margin-top: 0.95rem;
+}
+
+.attendance-scanner-preview {
+    display: grid;
+    place-items: center;
+    min-height: 8rem;
+    margin-top: 0.9rem;
+    padding: 0.65rem;
+    border: 1px dashed #9bb2c3;
+    border-radius: 0.55rem;
+    background: #fff;
+    text-align: center;
+    overflow: hidden;
+}
+
+#qrReader {
+    width: 100%;
+    min-width: 0;
+}
+
+#qrReader:empty {
+    display: none;
+}
+
+#qrReader video {
+    max-width: 100%;
+    height: auto;
+}
+
+.attendance-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: 0.9rem;
+}
+
+.attendance-page .btn {
+    min-height: 2.75rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid var(--ats-ink);
+    border-radius: 0.45rem;
+    background: #fff;
+    color: var(--ats-ink);
+    font: inherit;
+    font-weight: 700;
+}
+
+.attendance-page .btn-primary {
+    background: var(--ats-ink);
+    color: #fff;
+}
+
+.attendance-page .btn:not(:disabled):hover {
+    box-shadow: 0 0 0 2px #86abc8;
+}
+
+.attendance-page .btn:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.attendance-page :is(button, input, select, [tabindex]):focus-visible {
+    outline: 2px solid #256ba5;
+    outline-offset: 2px;
+}
+
+.attendance-notice,
+.attendance-result {
+    margin-block: 0.75rem;
+    padding: 0.8rem 1rem;
+    border-radius: 0.55rem;
+    background: #eaf2fa;
+    color: var(--ats-ink);
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.attendance-notice.error {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.attendance-notice.success,
+.attendance-result {
+    background: #e6f5eb;
+    color: #166534;
+}
+
+.attendance-toolbar {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    align-items: end;
+    margin-bottom: 0.9rem;
+}
+
+.attendance-table-wrapper {
+    overflow: auto;
+    border: 1px solid var(--ats-border);
+    border-radius: 0.5rem;
+}
+
+.attendance-table {
+    width: 100%;
+    min-width: 42rem;
+    border-collapse: collapse;
+    color: var(--ats-ink);
+    font-size: 0.9rem;
+}
+
+.attendance-table :is(th, td) {
+    padding: 0.7rem 0.75rem;
+    border-bottom: 1px solid var(--ats-border);
+    text-align: start;
+}
+
+.attendance-table th,
+.attendance-table tbody tr:nth-child(even) {
+    background: var(--ats-surface);
+}
+
+.attendance-table tr:last-child td {
+    border-bottom: 0;
+}
+
+.attendance-status {
+    display: inline-block;
+    padding: 0.28rem 0.55rem;
+    border-radius: 1rem;
+    background: #edf2f6;
+    color: var(--ats-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.attendance-status.present {
+    background: #e6f5eb;
+    color: #166534;
+}
+
+.attendance-help {
+    display: grid;
+    gap: 0.5rem;
+}
+
+@media (max-width: 70rem) {
+    .attendance-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 47rem) {
+    #attendanceEventSelection,
+    .attendance-scanner-layout,
+    .attendance-toolbar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .attendance-toolbar > button {
+        justify-self: start;
+    }
+}

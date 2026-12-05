@@ -11,52 +11,64 @@
             actions.className = 'ubma-header-actions';
             (header.querySelector('.profile') || header).append(actions);
         }
-        if (actions.querySelector('.ubma-account-menu')) return;
+        if (actions.querySelector('.ubma-notification-bell')) return;
 
-        const menu = document.createElement('details');
-        const summary = document.createElement('summary');
-        const linksList = document.createElement('ul');
-        menu.className = 'ubma-account-menu';
-        summary.className = 'ubma-header-button';
-        summary.textContent = 'Outils';
-        const links = [
-            ['Notifications', '/shared/notifications.html'],
-            ['Attestations', '/shared/certificates.html']
-        ];
-        const role = typeof getCurrentUser === 'function' ? getCurrentUser()?.role : null;
-        if (header.id === 'navbar' && typeof dashboards !== 'undefined' && Object.hasOwn(dashboards, role)) {
-            links.unshift(['Mon espace', dashboards[role]]);
-        }
-        if (['organizer', 'dean', 'rector'].includes(document.body.dataset.page)) {
-            links.push(['Agenda et indicateurs', '/events/reporting.html']);
-        }
-        for (const [label, href] of links) {
-            const item = document.createElement('li');
-            const link = document.createElement('a');
-            link.href = href;
-            link.textContent = label;
-            item.append(link);
-            linksList.append(item);
-        }
-        menu.append(summary, linksList);
-        menu.addEventListener('keydown', event => {
-            if (event.key === 'Escape' && menu.open) {
-                menu.open = false;
-                summary.focus();
-            }
-        });
-        document.addEventListener('click', event => {
-            if (menu.open && !menu.contains(event.target)) menu.open = false;
-        });
-        actions.append(menu);
+        const bell = document.createElement('a');
+        bell.href = '/shared/notifications.html';
+        bell.className = 'ubma-header-button ubma-notification-bell';
+        bell.setAttribute('aria-label', 'Notifications');
+        bell.title = 'Notifications';
+
+        const svgNamespace = 'http://www.w3.org/2000/svg';
+        const icon = document.createElementNS(svgNamespace, 'svg');
+        icon.setAttribute('viewBox', '0 0 24 24');
+        icon.setAttribute('aria-hidden', 'true');
+        icon.setAttribute('focusable', 'false');
+        const outline = document.createElementNS(svgNamespace, 'path');
+        outline.setAttribute('d', 'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0');
+        icon.append(outline);
+        bell.append(icon);
+        actions.append(bell);
 
         if (typeof logout === 'function') {
             const signOut = document.createElement('button');
             signOut.type = 'button';
             signOut.className = 'ubma-header-button ubma-sign-out';
-            signOut.textContent = 'Déconnexion';
+            const label = document.createElement('span');
+            label.className = 'ubma-sign-out-label';
+            label.textContent = 'Déconnexion';
+            const signOutIcon = document.createElementNS(svgNamespace, 'svg');
+            signOutIcon.setAttribute('viewBox', '0 0 24 24');
+            signOutIcon.setAttribute('aria-hidden', 'true');
+            const signOutPath = document.createElementNS(svgNamespace, 'path');
+            signOutPath.setAttribute('d', 'M10 17l5-5-5-5m5 5H3m9-8h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7');
+            signOutIcon.append(signOutPath);
+            signOut.append(signOutIcon, label);
             signOut.addEventListener('click', logout);
             actions.append(signOut);
+        }
+    }
+
+    function installDashboardLinks(sidebar) {
+        if (!sessionStorage.getItem('access_token')) return;
+        const navigation = sidebar.querySelector('nav');
+        if (!navigation) return;
+
+        const links = [
+            ['Notifications', '/shared/notifications.html'],
+            ['Attestations', '/shared/certificates.html']
+        ];
+        if (['organizer', 'dean', 'rector'].includes(document.body.dataset.page)) {
+            links.push(['Agenda et indicateurs', '/events/reporting.html']);
+        }
+
+        for (const [label, href] of links) {
+            if (navigation.querySelector(`a[href="${href}"]`)) continue;
+            const link = document.createElement('a');
+            link.className = 'menu-item';
+            link.href = href;
+            link.textContent = label;
+            navigation.append(link);
         }
     }
 
@@ -222,6 +234,7 @@
         if (sidebar && header) {
 
             sidebar.classList.add('ubma-fixed-sidebar');
+            installDashboardLinks(sidebar);
 
             const shell = sidebar.parentElement;
 

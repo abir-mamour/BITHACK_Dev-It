@@ -1,646 +1,115 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-
 <head>
-
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Inscription — UBMA</title>
-
-    <!-- Shared CSS -->
-
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription à la manifestation — UBMA</title>
     <link rel="stylesheet" href="/shared/style.css">
-
-    <!-- Participation CSS -->
-
-    <link rel="stylesheet"
-          href="/participation/participation.css">
-
-    <!-- Shared layout -->
-
     <link rel="stylesheet" href="/shared/layout.css">
-
-    <link rel="stylesheet"
-          href="/shared/interface-final.css">
-
-    <!-- Shared JavaScript -->
-
+    <link rel="stylesheet" href="/participation/registration.css">
     <script src="/shared/auth.js" defer></script>
-
     <script src="/shared/navbar.js" defer></script>
-
     <script src="/shared/layout.js" defer></script>
-
-    <!-- Participation JavaScript -->
-
-    <script src="/participation/participation.js"
-            defer></script>
-
+    <script src="/participation/participation.js" defer></script>
 </head>
+<body class="ubma-layout registration-shell">
+    <header id="navbar" class="dashboard-header"></header>
 
+    <main class="registration-page" id="registrationPage">
+        <nav class="registration-breadcrumb" aria-label="Fil d’Ariane">
+            <a href="/submissions/index.html">Manifestations</a>
+            <span aria-hidden="true">›</span>
+            <a href="/submissions/index.html" id="eventBackLink">Événement</a>
+            <span aria-hidden="true">›</span>
+            <span aria-current="page">Inscription</span>
+        </nav>
 
-<body class="ubma-layout">
+        <h1>Inscription à la manifestation</h1>
 
-    <!-- Fixed header -->
+        <section class="registration-event" id="registrationEventSummary" aria-labelledby="eventTitle" hidden>
+            <div class="registration-event-title">
+                <h2 id="eventTitle"></h2>
+                <span id="registrationStatus" class="registration-status"></span>
+            </div>
+            <dl class="registration-event-details">
+                <div><dt>Dates</dt><dd id="eventDate">—</dd></div>
+                <div><dt>Lieu</dt><dd id="eventLocation">—</dd></div>
+                <div><dt>Format</dt><dd id="eventFormat">—</dd></div>
+            </dl>
+        </section>
 
-    <header id="navbar"
-            class="dashboard-header"></header>
+        <p id="registrationNotice" class="registration-notice" role="status">Chargement des informations…</p>
 
+        <div class="registration-layout" id="registrationContent" hidden>
+            <form id="registrationForm" class="registration-card">
+                <fieldset>
+                    <legend>Votre compte</legend>
+                    <div class="registration-fields">
+                        <div>
+                            <label for="fullName">Nom et prénom</label>
+                            <input type="text" id="fullName" name="fullName" readonly>
+                        </div>
+                        <div>
+                            <label for="email">Adresse e-mail</label>
+                            <input type="email" id="email" name="email" readonly>
+                        </div>
+                    </div>
+                </fieldset>
 
-    <main class="registration-page"
-          id="registrationPage">
+                <fieldset>
+                    <legend>Mode de participation</legend>
+                    <div class="registration-options">
+                        <label class="registration-option" id="inPersonOption">
+                            <input type="radio" name="participationType" value="in_person" required disabled>
+                            <span><strong>Présentiel</strong><small>Participation sur place</small></span>
+                        </label>
+                        <label class="registration-option" id="onlineOption">
+                            <input type="radio" name="participationType" value="online" required disabled>
+                            <span><strong>En ligne</strong><small>Participation à distance</small></span>
+                        </label>
+                    </div>
+                </fieldset>
 
-
-        <!-- Page Header -->
-
-        <section class="page-header">
-
-            <div class="container">
-
-                <div class="breadcrumb">
-
-                    <a href="/submissions/index.html">
-                        Manifestations
-                    </a>
-
-                    <span>›</span>
-
-                    <a href="/submissions/index.html"
-                       id="eventBackLink">
-                        Événement
-                    </a>
-
-                    <span>›</span>
-
-                    <span>Inscription</span>
-
+                <div class="registration-category">
+                    <label for="category">Catégorie d’inscription</label>
+                    <select id="category" name="category" required disabled>
+                        <option value="">Sélectionnez une catégorie</option>
+                    </select>
                 </div>
 
-
-                <h1>Inscription à la manifestation</h1>
-
-                <p>
-                    Inscrivez-vous à une manifestation
-                    scientifique et réservez votre participation.
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <!-- Loading and messages -->
-
-        <section class="container">
-
-            <div id="registrationNotice"
-                 role="status"
-                 aria-live="polite">
-
-                Chargement des informations...
-
-            </div>
-
-        </section>
-
-
-        <!-- Event Summary -->
-
-        <section class="event-summary"
-                 id="registrationEventSummary"
-                 hidden>
-
-            <div class="container">
-
-                <div class="event-summary-card">
-
-                    <div class="event-summary-info">
-
-                        <span class="event-label">
-                            Manifestation scientifique
-                        </span>
-
-                        <h2 id="eventTitle">
-                            Chargement...
-                        </h2>
-
-                        <p>
-
-                            <strong>📅 Date :</strong>
-
-                            <span id="eventDate">—</span>
-
-                        </p>
-
-                        <p>
-
-                            <strong>📍 Lieu :</strong>
-
-                            <span id="eventLocation">—</span>
-
-                        </p>
-
-                        <p>
-
-                            <strong>Format :</strong>
-
-                            <span id="eventFormat">—</span>
-
-                        </p>
-
-                    </div>
-
-
-                    <div class="event-summary-status">
-
-                        <span class="status-badge"
-                              id="registrationStatus">
-
-                            Vérification...
-
-                        </span>
-
-                    </div>
-
+                <div class="registration-consent">
+                    <label for="terms">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <span>J’accepte le traitement de mes informations personnelles pour la gestion de mon inscription à cette manifestation.</span>
+                    </label>
                 </div>
 
-            </div>
-
-        </section>
-
-
-        <!-- Registration Content -->
-
-        <section class="registration-section"
-                 id="registrationContent"
-                 hidden>
-
-            <div class="container">
-
-                <div class="registration-layout">
-
-
-                    <!-- Main Form -->
-
-                    <div class="registration-card">
-
-                        <div class="card-header">
-
-                            <span class="step-number">1</span>
-
-                            <div>
-
-                                <h2>
-                                    Informations personnelles
-                                </h2>
-
-                                <p>
-                                    Les informations de votre
-                                    compte seront utilisées
-                                    pour votre inscription.
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <form id="registrationForm">
-
-
-                            <!-- Full name -->
-
-                            <div class="form-group">
-
-                                <label for="fullName">
-                                    Nom et prénom
-                                </label>
-
-                                <input type="text"
-                                       id="fullName"
-                                       name="fullName"
-                                       readonly>
-
-                            </div>
-
-
-                            <!-- Email -->
-
-                            <div class="form-group">
-
-                                <label for="email">
-                                    Adresse e-mail
-                                </label>
-
-                                <input type="email"
-                                       id="email"
-                                       name="email"
-                                       readonly>
-
-                                <small>
-                                    Vos documents seront
-                                    disponibles dans votre
-                                    espace participant.
-                                </small>
-
-                            </div>
-
-
-                            <!-- Participation mode -->
-
-                            <div class="card-header category-header">
-
-                                <span class="step-number">2</span>
-
-                                <div>
-
-                                    <h2>
-                                        Mode de participation
-                                    </h2>
-
-                                    <p>
-                                        Choisissez un mode
-                                        disponible pour cette
-                                        manifestation.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="participation-options">
-
-                                <label class="radio-card"
-                                       id="inPersonOption">
-
-                                    <input
-                                        type="radio"
-                                        name="participationType"
-                                        value="in_person"
-                                        required
-                                        disabled>
-
-                                    <span class="radio-content">
-
-                                        <strong>
-                                            Présentiel
-                                        </strong>
-
-                                        <small>
-                                            Participation sur place
-                                        </small>
-
-                                    </span>
-
-                                </label>
-
-
-                                <label class="radio-card"
-                                       id="onlineOption">
-
-                                    <input
-                                        type="radio"
-                                        name="participationType"
-                                        value="online"
-                                        required
-                                        disabled>
-
-                                    <span class="radio-content">
-
-                                        <strong>
-                                            En ligne
-                                        </strong>
-
-                                        <small>
-                                            Participation à distance
-                                        </small>
-
-                                    </span>
-
-                                </label>
-
-                            </div>
-
-
-                            <!-- Registration Category -->
-
-                            <div class="card-header category-header">
-
-                                <span class="step-number">3</span>
-
-                                <div>
-
-                                    <h2>Type de participant</h2>
-
-                                    <p>
-                                        Sélectionnez votre
-                                        catégorie d'inscription.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="form-group">
-
-                                <label for="category">
-
-                                    Catégorie
-
-                                    <span>*</span>
-
-                                </label>
-
-
-                                <select id="category"
-                                        name="category"
-                                        required
-                                        disabled>
-
-                                    <option value="">
-                                        -- Sélectionnez une catégorie --
-                                    </option>
-
-                                </select>
-
-
-                                <small id="categoryHelp">
-
-                                    Les tarifs sont définis
-                                    par l'organisateur.
-
-                                </small>
-
-                            </div>
-
-
-                            <!-- Certificate information -->
-
-                            <div class="card-header category-header">
-
-                                <span class="step-number">4</span>
-
-                                <div>
-
-                                    <h2>
-                                        Documents de participation
-                                    </h2>
-
-                                    <p>
-                                        Vos documents seront
-                                        disponibles dans votre
-                                        espace personnel.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="checkbox-group">
-
-                                <div class="checkbox-card">
-
-                                    <span>
-
-                                        <strong>
-                                            Reçu et badge participant
-                                        </strong>
-
-                                        <small>
-                                            Disponibles après
-                                            confirmation de
-                                            l'inscription.
-                                        </small>
-
-                                    </span>
-
-                                </div>
-
-
-                                <div class="checkbox-card">
-
-                                    <span>
-
-                                        <strong>
-                                            Attestation de participation
-                                        </strong>
-
-                                        <small>
-                                            Disponible après la
-                                            manifestation si votre
-                                            présence est confirmée.
-                                        </small>
-
-                                    </span>
-
-                                </div>
-
-                            </div>
-
-
-                            <!-- Consent -->
-
-                            <div class="form-consent">
-
-                                <label>
-
-                                    <input type="checkbox"
-                                           id="terms"
-                                           name="terms"
-                                           required>
-
-                                    <span>
-
-                                        J'accepte le traitement
-                                        de mes informations
-                                        personnelles dans le cadre
-                                        de cette manifestation
-                                        scientifique et de la
-                                        gestion de mon inscription.
-
-                                    </span>
-
-                                </label>
-
-                            </div>
-
-
-                            <!-- Form Actions -->
-
-                            <div class="form-actions">
-
-                                <a href="/submissions/index.html"
-                                   id="cancelRegistration"
-                                   class="btn btn-secondary">
-
-                                    Annuler
-
-                                </a>
-
-
-                                <button type="submit"
-                                        id="registrationSubmit"
-                                        class="btn btn-primary"
-                                        disabled>
-
-                                    Continuer vers le paiement →
-
-                                </button>
-
-                            </div>
-
-                        </form>
-
-                    </div>
-
-
-                    <!-- Registration Summary -->
-
-                    <aside class="registration-summary">
-
-                        <div class="summary-card">
-
-                            <div class="summary-header">
-
-                                <h2>Résumé</h2>
-
-                            </div>
-
-
-                            <div class="summary-event">
-
-                                <span>Manifestation</span>
-
-                                <strong id="summaryEvent">
-                                    —
-                                </strong>
-
-                            </div>
-
-
-                            <div class="summary-details">
-
-                                <div class="summary-line">
-
-                                    <span>Catégorie</span>
-
-                                    <strong id="summaryCategory">
-                                        Non sélectionnée
-                                    </strong>
-
-                                </div>
-
-
-                                <div class="summary-line">
-
-                                    <span>Participation</span>
-
-                                    <strong id="summaryParticipation">
-                                        Non sélectionnée
-                                    </strong>
-
-                                </div>
-
-
-                                <div class="summary-line">
-
-                                    <span>Inscription</span>
-
-                                    <strong id="registrationPrice">
-                                        —
-                                    </strong>
-
-                                </div>
-
-                            </div>
-
-
-                            <div class="summary-total">
-
-                                <span>Total</span>
-
-                                <strong id="totalPrice">
-                                    —
-                                </strong>
-
-                            </div>
-
-
-                            <div class="payment-info">
-
-                                <span>🔒</span>
-
-                                <p>
-
-                                    Le paiement est effectué
-                                    via une simulation CIB.
-
-                                    Aucun débit bancaire réel
-                                    ne sera effectué.
-
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- Help -->
-
-                        <div class="help-card">
-
-                            <h3>Besoin d'aide ?</h3>
-
-                            <p>
-
-                                Pour toute question concernant
-                                votre inscription, contactez
-                                le comité d'organisation
-                                de la manifestation.
-
-                            </p>
-
-
-                            <a href="/submissions/index.html"
-                               id="helpEventLink">
-
-                                Consulter la manifestation
-
-                            </a>
-
-                        </div>
-
-                    </aside>
-
+                <section class="registration-summary" aria-labelledby="registrationSummaryTitle">
+                    <h2 id="registrationSummaryTitle">Récapitulatif</h2>
+                    <dl>
+                        <div><dt>Catégorie</dt><dd id="summaryCategory">Non sélectionnée</dd></div>
+                        <div><dt>Participation</dt><dd id="summaryParticipation">—</dd></div>
+                        <div class="registration-total"><dt>Total</dt><dd id="totalPrice" aria-live="polite">—</dd></div>
+                    </dl>
+                    <p>Paiement CIB simulé, sans débit bancaire.</p>
+                </section>
+
+                <p id="registrationSubmitNotice" class="registration-notice" role="status" hidden></p>
+                <div class="registration-actions">
+                    <a href="/submissions/index.html" id="cancelRegistration" class="btn btn-secondary">Annuler</a>
+                    <button type="submit" id="registrationSubmit" class="btn btn-primary" disabled>Continuer vers le paiement →</button>
                 </div>
+            </form>
 
-            </div>
-
-        </section>
-
+            <aside class="registration-help registration-card" aria-labelledby="registrationDocumentsTitle">
+                <h2 id="registrationDocumentsTitle">Vos documents</h2>
+                <dl>
+                    <div><dt>Reçu et badge QR</dt><dd>Disponibles après confirmation de l’inscription.</dd></div>
+                    <div><dt>Attestation de participation</dt><dd>Disponible après la manifestation si votre présence a été confirmée.</dd></div>
+                </dl>
+                <a href="/submissions/index.html" id="helpEventLink">Consulter la manifestation</a>
+            </aside>
+        </div>
     </main>
-
-
-    <!-- Shared Footer -->
-
-    <footer class="ubma-footer">
-
-        <p>
-            Université Badji Mokhtar – Annaba
-        </p>
-
-        <p>
-            Plateforme de gestion des manifestations scientifiques
-        </p>
-
-    </footer>
-
 </body>
-
 </html>

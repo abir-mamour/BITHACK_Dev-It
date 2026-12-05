@@ -27,6 +27,7 @@
     let selectedEventId = null;
     let busy = false;
     let requestVersion = 0;
+    let readOnly = false;
 
     function notify(message, isError = false) {
         const element = $('pageMessage');
@@ -78,13 +79,16 @@
         return element;
     }
 
-    async function loadEvents() {
-        const events = await apiFetch('/api/events');
-
-        if (!Array.isArray(events)) {
-            throw new Error(
-                'Format des manifestations invalide.'
-            );
+    async function loadEvents(user) {
+        let events;
+        if (readOnly) {
+            const report = await apiFetch('/api/events/dashboard');
+            const faculties = new Set(report.faculties.map(faculty => faculty.id));
+            events = report.events.filter(event => faculties.has(event.faculty_id) && event.status !== 'draft');
+        } else {
+            const available = await apiFetch('/api/events');
+            if (!Array.isArray(available)) throw new Error('Format des manifestations invalide.');
+            events = available.filter(event => event.organizer_id === user.id);
         }
 
         const select = $('eventSelect');
@@ -118,7 +122,8 @@
             select.disabled = true;
 
             notify(
-                'Vous devez créer une manifestation avant de constituer son comité.'
+                readOnly ? 'Aucune manifestation de votre faculté à consulter.'
+                    : 'Vous devez créer une manifestation avant de constituer son comité.'
             );
 
             return;
@@ -256,9 +261,7 @@
                 )
             );
 
-            info.appendChild(
-                createElement('p', email)
-            );
+            if (email) info.appendChild(createElement('p', email));
 
             info.appendChild(
                 createElement(
@@ -284,22 +287,14 @@
                 )
             );
 
-            const removeButton = createElement(
-                'button',
-                'Retirer',
-                'reject-button'
-            );
-
-            removeButton.type = 'button';
-
-            removeButton.disabled = busy || !member.id;
-
-            removeButton.addEventListener(
-                'click',
-                () => removeMember(member.id, name)
-            );
-
-            card.append(info, removeButton);
+            card.append(info);
+            if (!readOnly) {
+                const removeButton = createElement('button', 'Retirer', 'reject-button');
+                removeButton.type = 'button';
+                removeButton.disabled = busy || !member.id;
+                removeButton.addEventListener('click', () => removeMember(member.id, name));
+                card.append(removeButton);
+            }
 
             container.appendChild(card);
 
@@ -427,10 +422,21 @@
 
             const user = await requireAuth([
                 'organizer',
-                'lab_director'
+                'lab_director',
+                'dean'
             ]);
 
             if (!user) return;
+            readOnly = user.role === 'dean';
+            if (readOnly) {
+                document.querySelectorAll('a[href="/events/organizer.html"]').forEach(link => {
+                    link.href = '/events/dean.html';
+                });
+                $('committeeOwnerEvents').hidden = true;
+                $('committeeEditor').hidden = true;
+                $('committeeIntro').textContent = 'Consultez les comités scientifiques et leurs invitations pour les manifestations de votre faculté.';
+                document.querySelector('.profile-role').textContent = 'Doyen';
+            }
 
             $('profileName').textContent =
                 user.full_name
@@ -442,12 +448,9 @@
                 event => selectEvent(event.target.value)
             );
 
-            $('committeeForm').addEventListener(
-                'submit',
-                addMember
-            );
+            if (!readOnly) $('committeeForm').addEventListener('submit', addMember);
 
-            await loadEvents();
+            await loadEvents(user);
 
         } catch (error) {
 
