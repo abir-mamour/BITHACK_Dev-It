@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Soumettre une communication | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/submissions/submissions.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+    <link rel="stylesheet" href="/submissions/submit-paper.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/submissions/submissions.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body class="ubma-layout paper-page">
+
+    <!-- FIXED HEADER -->
+
+    <header id="navbar"
+            class="dashboard-header ubma-fixed-header">
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="submission-page" hidden>
+
+        <section class="form-hero">
+
+            <div class="container">
+
+                <div class="breadcrumb">
+
+                    <a href="/submissions/index.html">
+                        Événements
+                    </a>
+
+                    <span>›</span>
+
+                    <span>Soumission</span>
+
+                </div>
+
+                <h1>Soumettre une communication</h1>
+
+                <p id="submissionEventTitle"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUBMISSION FORM -->
+
+        <section class="submission-form-section">
+
+            <div class="container">
+
+                <div class="form-layout">
+
+                    <div class="form-card">
+
+                        <div class="form-header">
+
+                            <h2>Nouvelle soumission</h2>
+
+                            <p>
+                                Renseignez les informations
+                                de votre communication.
+                            </p>
+
+                            <span class="required-note">
+                                * Champs obligatoires
+                            </span>
+
+                        </div>
+
+
+                        <form id="submissionForm"
+                              enctype="multipart/form-data">
+
+                            <p id="submissionMessage"
+                               role="status"
+                               aria-live="polite">
+                            </p>
+
+
+                            <!-- SCIENTIFIC INFORMATION -->
+
+                            <section class="form-section">
+
+                                <div class="form-section-title">
+
+                                    <div>
+
+                                        <h3>Communication scientifique</h3>
+
+                                        <p>
+                                            Informations sur votre travail.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="title">
+                                        Titre *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="title"
+                                        name="title"
+                                        maxlength="300"
+                                        required
+                                    >
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="themeId">
+                                        Thématique
+                                    </label>
+
+                                    <select id="themeId"
+                                            name="theme_id">
+
+                                        <option value="">
+                                            Sélectionner une thématique
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="abstract">
+                                        Résumé *
+                                    </label>
+
+                                    <textarea
+                                        id="abstract"
+                                        name="abstract"
+                                        rows="8"
+                                        maxlength="10000"
+                                        required
+                                    ></textarea>
+
+                                    <div class="field-footer">
+
+                                        <small>
+                                            Résumé scientifique
+                                        </small>
+
+                                        <small id="abstractCounter">
+                                            0 / 300 mots
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="form-group">
+
+                                    <label for="submissionLanguage">Langue *</label>
+                                    <select id="submissionLanguage" name="language" required>
+                                        <option value="">S?lectionner une langue</option>
+                                        <option value="ar">Arabe</option>
+                                        <option value="fr">Fran?ais</option>
+                                        <option value="en">Anglais</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="presentationFormat">Format souhait? *</label>
+                                    <select id="presentationFormat" name="presentation_format" required>
+                                        <option value="">S?lectionner un format</option>
+                                        <option value="oral">Oral</option>
+                                        <option value="poster">Poster</option>
+                                    </select>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="keywords">
+                                        Mots-clés *
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="keywords"
+                                        name="keywords"
+                                        placeholder="Mot-clé 1, Mot-clé 2..."
+                                        required
+                                    >
+
+                                    <small>
+                                        Entre 1 et 10 mots-clés
+                                        séparés par des virgules.
+                                    </small>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- AUTHORS -->
+
+                            <section class="form-section">
+
+                                <div class="form-section-title">
+
+                                    <div>
+
+                                        <h3>Auteurs</h3>
+
+                                        <p>
+                                            Informations et affiliations.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="author-card">
+
+                                    <div class="author-card-header">
+
+                                        <div>
+
+                                            <span class="author-label">
+                                                Auteur principal
+                                            </span>
+
+                                            <h4>Vos informations</h4>
+
+                                        </div>
+
+                                        <span class="author-required">
+                                            Principal
+                                        </span>
+
+                                    </div>
+
+
+                                    <div class="form-row">
+
+                                        <div class="form-group">
+
+                                            <label for="firstName">
+                                                Prénom *
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="firstName"
+                                                maxlength="100"
+                                                required
+                                            >
+
+                                        </div>
+
+
+                                        <div class="form-group">
+
+                                            <label for="lastName">
+                                                Nom *
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="lastName"
+                                                maxlength="100"
+                                                required
+                                            >
+
+                                        </div>
+
+                                    </div>
+
+
+                                    <div class="form-row">
+
+                                        <div class="form-group">
+
+                                            <label for="email">
+                                                E-mail *
+                                            </label>
+
+                                            <input
+                                                type="email"
+                                                id="email"
+                                                readonly
+                                                required
+                                            >
+
+                                        </div>
+
+
+                                        <div class="form-group">
+
+                                            <label for="affiliation">
+                                                Affiliation *
+                                            </label>
+
+                                            <input
+                                                type="text"
+                                                id="affiliation"
+                                                maxlength="250"
+                                                required
+                                            >
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div id="additionalAuthors"
+                                     class="additional-authors">
+                                </div>
+
+
+                                <button
+                                    type="button"
+                                    id="addAuthorBtn"
+                                    class="btn btn-secondary add-author-btn"
+                                >
+                                    + Ajouter un auteur
+                                </button>
+
+                            </section>
+
+
+                            <!-- PDF DOCUMENT -->
+
+                            <section class="form-section">
+
+                                <div class="form-section-title">
+
+                                    <div>
+
+                                        <h3>Document scientifique</h3>
+
+                                        <p>
+                                            Fichier PDF de 10 Mo maximum.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <p>
+                                    Retirez les noms, affiliations et
+                                    métadonnées identifiant les auteurs
+                                    du document destiné à l'évaluation.
+                                </p>
+
+
+                                <div class="file-upload">
+
+                                    <label for="paperFile">Déposez ou sélectionnez votre PDF</label>
+
+                                    <input
+                                        type="file"
+                                        id="paperFile"
+                                        name="file"
+                                        accept=".pdf,application/pdf"
+                                        required
+                                    >
+
+                                    <p id="selectedFile"
+                                       class="selected-file">
+
+                                        Aucun fichier sélectionné
+
+                                    </p>
+
+                                    <small>
+                                        PDF — 10 Mo maximum
+                                    </small>
+
+                                </div>
+
+                            </section>
+
+
+                            <!-- DECLARATIONS -->
+
+                            <section class="form-section">
+
+                                <div class="form-section-title">
+
+                                    <div>
+
+                                        <h3>Déclarations</h3>
+
+                                        <p>
+                                            Confirmation avant soumission.
+                                        </p>
+
+                                    </div>
+
+                                </div>
+
+
+                                <div class="checkbox-group">
+
+                                    <input
+                                        type="checkbox"
+                                        id="originality"
+                                        required
+                                    >
+
+                                    <label for="originality">
+
+                                        Je confirme que ce travail
+                                        est original.
+
+                                    </label>
+
+                                </div>
+
+
+                                <div class="checkbox-group">
+
+                                    <input
+                                        type="checkbox"
+                                        id="accuracy"
+                                        required
+                                    >
+
+                                    <label for="accuracy">
+
+                                        Je confirme l'exactitude
+                                        des informations fournies.
+
+                                    </label>
+
+                                </div>
+                                <div class="checkbox-group">
+                                    <input type="checkbox" id="anonymousPaper" required>
+                                    <label for="anonymousPaper">J’ai retiré les noms et affiliations du contenu du PDF.</label>
+                                </div>
+
+                            </section>
+
+
+                            <!-- FORM ACTIONS -->
+
+                            <div class="form-actions">
+
+                                <a href="/submissions/index.html"
+                                   class="btn btn-secondary">
+
+                                    Annuler
+
+                                </a>
+
+                                <button
+                                    type="submit"
+                                    id="submitPaperBtn"
+                                    class="btn btn-primary"
+                                    disabled
+                                >
+                                    Soumettre la communication →
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <!-- EVENT INFORMATION SIDEBAR -->
+
+                    <aside class="form-sidebar">
+
+                        <div class="sidebar-card">
+
+                            <div class="sidebar-card-header">
+
+                                <span>📅</span>
+
+                                <h3>Votre événement</h3>
+
+                                <p id="sidebarEventTitle"></p>
+
+                            </div>
+
+
+                            <div class="sidebar-info">
+
+                                <div>
+
+                                    <span>Date</span>
+
+                                    <strong id="sidebarEventDates">
+                                    </strong>
+
+                                </div>
+
+                                <div>
+
+                                    <span>Lieu</span>
+
+                                    <strong id="sidebarEventLocation">
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="sidebar-card deadline-card">
+
+                            <span>⏰</span>
+
+                            <h3>Date limite</h3>
+
+                            <strong id="sidebarDeadline"></strong>
+
+                            <p>
+                                Avant minuit, heure d'Algérie.
+                            </p>
+
+                        </div>
+
+
+                        <div class="sidebar-card help-card">
+
+                            <h3>Besoin d'aide ?</h3>
+
+                            <p>
+                                Consultez les instructions de soumission.
+                            </p>
+
+                            <a id="eventHelpLink"
+                               href="/submissions/index.html">
+
+                                Appel à communications
+
+                            </a>
+
+                        </div>
+
+                    </aside>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- SUCCESS SCREEN -->
+
+        <section id="submissionSuccess"
+                 class="submission-success"
+                 hidden>
+
+            <div class="success-card">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <h2>Soumission enregistrée</h2>
+
+                <p>
+                    Votre communication a bien été reçue.
+                </p>
+
+
+                <div class="submission-number">
+
+                    <span>Numéro de soumission</span>
+
+                    <strong id="submissionNumber"></strong>
+
+                </div>
+
+
+                <p class="success-note">
+
+                    Conservez ce numéro pour suivre
+                    votre communication.
+
+                </p>
+
+
+                <div class="success-actions">
+
+                    <a href="/submissions/my-submissions.html"
+                       class="btn btn-primary">
+
+                        Mes soumissions
+
+                    </a>
+
+                    <a href="/submissions/index.html"
+                       class="btn btn-secondary">
+
+                        Retour aux événements
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+    <footer class="site-footer"
+            style="width:100%; box-sizing:border-box; border-radius:0;">
+
+        <p>
+            © 2026 Université Badji Mokhtar - Annaba
+        </p>
+
+        <p>
+            Plateforme de gestion des manifestations scientifiques
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,154 +1,281 @@
 <!DOCTYPE html>
 <html lang="fr">
- <head>
-  <meta charset="utf-8"/>
-  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-  <title>
-   Suivi de validation | Manifestations scientifiques
-  </title>
-  <link href="events.css" rel="stylesheet"/>
-  <script defer="" src="events.js">
-  </script>
- </head>
- <body data-page="validation">
-  <div class="demo-notice">
-   Mode démonstration locale — aucune décision réelle ni publication sur Supabase.
-  </div>
-  <div class="workflow-page" id="validationPage">
-   <header class="dashboard-header">
-    <div class="logo-area">
-     <div class="dashboard-logo">
-      MS
-     </div>
-     <div class="platform-name">
-      Manifestations scientifiques
-     </div>
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Suivi de validation | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/events/events.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/events/events.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body data-page="validation" class="ubma-layout">
+
+    <!-- FIXED HEADER -->
+
+    <header class="dashboard-header ubma-fixed-header">
+
+        <div class="logo-area">
+
+            <img
+                src="/shared/images/university-logo.png"
+                alt="Université Badji Mokhtar - Annaba"
+                class="ubma-university-logo"
+            >
+
+            <div class="platform-name">
+                Manifestations scientifiques
+            </div>
+
+        </div>
+
+        <div class="profile">
+
+            <div>
+                <div class="profile-name"></div>
+                <div class="profile-role"></div>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+        <!-- FIXED SIDEBAR -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="menu-title">
+                Navigation
+            </div>
+
+            <nav class="menu" aria-label="Navigation">
+
+                <a class="menu-item"
+                   href="/events/organizer.html"
+                   data-action="showDashboard">
+                    Tableau de bord
+                </a>
+
+                <a class="menu-item"
+                   href="/events/organizer.html"
+                   data-action="showDashboard">
+                    Mes événements
+                </a>
+
+                <a class="menu-item"
+                   href="/events/create-event.html">
+                    Nouvel événement
+                </a>
+
+                <a class="menu-item active"
+                   href="#validationContent"
+                   aria-current="page">
+                    Suivi de validation
+                </a>
+
+                <a class="menu-item"
+                   href="/events/committee.html">
+                    Comité scientifique
+                </a>
+
+                <a class="menu-item"
+                   href="/submissions/index.html">
+                    Manifestations publiques
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="dashboard-main ubma-dashboard-content">
+
+            <div class="workflow-body"
+                 id="validationContent"
+                 style="width:100%; max-width:none; padding:0; margin:0;">
+
+                <div class="workflow-header">
+
+                    <button
+                        class="back-button"
+                        data-action="showDashboard"
+                        type="button"
+                    >
+                        ← Retour au tableau de bord
+                    </button>
+
+                    <h1>Suivi de validation</h1>
+
+                    <p>
+                        Consultez votre dossier, son état
+                        d'avancement et les décisions des
+                        responsables concernés.
+                    </p>
+
+                </div>
+
+
+                <!-- EVENT SUMMARY -->
+
+                <section class="validation-card">
+
+                    <div class="workflow-event-summary">
+
+                        <div class="summary-item">
+
+                            <div class="summary-label">
+                                Événement
+                            </div>
+
+                            <div class="summary-value"
+                                 id="validationEventTitle">
+                                —
+                            </div>
+
+                        </div>
+
+
+                        <div class="summary-item">
+
+                            <div class="summary-label">
+                                Date
+                            </div>
+
+                            <div class="summary-value"
+                                 id="validationEventDate">
+                                —
+                            </div>
+
+                        </div>
+
+
+                        <div class="summary-item">
+
+                            <div class="summary-label">
+                                Budget prévisionnel
+                            </div>
+
+                            <div class="summary-value"
+                                 id="validationEventBudget">
+                                —
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CURRENT STATUS -->
+
+                    <div class="status-large"
+                         id="organizerWorkflowStatus">
+
+                        Chargement du dossier...
+
+                    </div>
+
+
+                    <!-- VALIDATION INFORMATION -->
+
+                    <div class="workflow-note">
+
+                        <div class="workflow-note-icon">
+                            ℹ️
+                        </div>
+
+                        <div>
+
+                            Le circuit de validation dépend
+                            de l'entité organisatrice et de
+                            la portée de la manifestation.
+
+                            La publication est autorisée
+                            après la validation du dernier
+                            niveau requis et l'attribution
+                            du code budgétaire.
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- EDIT ACTION -->
+
+                    <div class="workflow-actions">
+
+                        <button
+                            class="secondary-button"
+                            data-action="showEventPage"
+                            type="button"
+                            hidden
+                        >
+                            Modifier le dossier
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SYSTEM MESSAGES -->
+
+                <p id="pageMessage"
+                   role="status"
+                   aria-live="polite">
+                </p>
+
+
+                <!--
+                    events.js automatically generates:
+
+                    - Event dossier
+                    - Validation circuit
+                    - Validation history
+                    - Refusal reasons
+                    - Allocated budget
+                    - Budget code
+                    - Authorized validation actions
+                    - Public event link
+                -->
+
+            </div>
+
+
+            <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+            <footer class="site-footer">
+
+                <p>
+                    © 2026 Université Badji Mokhtar - Annaba
+                </p>
+
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
+
+            </footer>
+
+        </main>
+
     </div>
-    <div class="profile">
-     <div class="profile-icon">
-      👤
-     </div>
-     <div>
-      <div class="profile-name">
-       Dr. Organisateur
-      </div>
-      <div class="profile-role">
-       Organisateur
-      </div>
-     </div>
-    </div>
-   </header>
-   <main class="workflow-body">
-    <div class="workflow-header">
-     <button class="back-button" data-action="showDashboard" type="button">
-      ← Retour au tableau de bord
-     </button>
-     <h1>
-      Suivi de validation
-     </h1>
-     <p>
-      Suivez l'avancement de votre proposition auprès de la faculté (N2)
-                et du rectorat (N3).
-     </p>
-    </div>
-    <div class="validation-card">
-     <div class="workflow-event-summary">
-      <div class="summary-item">
-       <div class="summary-label">
-        Événement
-       </div>
-       <div class="summary-value" id="validationEventTitle">
-        —
-       </div>
-      </div>
-      <div class="summary-item">
-       <div class="summary-label">
-        Date
-       </div>
-       <div class="summary-value" id="validationEventDate">
-        —
-       </div>
-      </div>
-      <div class="summary-item">
-       <div class="summary-label">
-        Budget prévisionnel
-       </div>
-       <div class="summary-value" id="validationEventBudget">
-        —
-       </div>
-      </div>
-     </div>
-     <div class="stepper">
-      <div class="step completed">
-       <div class="step-circle">
-        ✓
-       </div>
-       <div>
-        <div class="step-label">
-         Proposition soumise
-        </div>
-        <div class="step-status">
-         Dossier enregistré
-        </div>
-       </div>
-      </div>
-      <div class="step current" id="n2Step">
-       <div class="step-circle">
-        2
-       </div>
-       <div>
-        <div class="step-label">
-         Validation Faculté
-        </div>
-        <div class="step-status" id="n2StepStatus">
-         En attente de l'avis N2
-        </div>
-       </div>
-      </div>
-      <div class="step" id="n3Step">
-       <div class="step-circle">
-        3
-       </div>
-       <div>
-        <div class="step-label">
-         Validation Rectorat
-        </div>
-        <div class="step-status" id="n3StepStatus">
-         En attente
-        </div>
-       </div>
-      </div>
-     </div>
-     <div class="workflow-note">
-      <div class="workflow-note-icon">
-       ℹ️
-      </div>
-      <div>
-       Votre dossier doit être validé par le niveau N2, puis par le
-                    niveau N3. Une publication publique ne sera possible qu'après
-                    la validation du rectorat.
-      </div>
-     </div>
-     <div class="status-large" id="organizerWorkflowStatus">
-      En attente de validation N2
-     </div>
-     <div class="workflow-actions">
-      <button class="secondary-button" data-action="showEventPage" type="button">
-       ← Modifier le dossier
-      </button>
-      <div class="workflow-actions-right">
-       <button class="demo-button" data-action="showN2Page" type="button">
-        Voir l'espace N2 (démo)
-       </button>
-       <button class="demo-button" data-action="showN3Page" type="button">
-        Voir l'espace N3 (démo)
-       </button>
-      </div>
-     </div>
-    </div>
-    <p class="workflow-note" id="pageMessage" role="status">
-    </p>
-   </main>
-  </div>
- </body>
+
+</body>
+
 </html>

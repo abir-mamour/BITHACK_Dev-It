@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Paiement — UBMA</title>
+
+    <!-- Shared CSS -->
+
+    <link rel="stylesheet" href="/shared/style.css">
+
+    <!-- Participation CSS -->
+
+    <link rel="stylesheet"
+          href="/participation/participation.css">
+
+    <!-- Shared layout -->
+
+    <link rel="stylesheet" href="/shared/layout.css">
+
+    <link rel="stylesheet"
+          href="/shared/interface-final.css">
+
+    <!-- Shared JavaScript -->
+
+    <script src="/shared/auth.js" defer></script>
+
+    <script src="/shared/navbar.js" defer></script>
+
+    <script src="/shared/layout.js" defer></script>
+
+    <!-- Participation JavaScript -->
+
+    <script src="/participation/participation.js"
+            defer></script>
+
+</head>
+
+
+<body class="ubma-layout">
+
+
+    <!-- Fixed Header -->
+
+    <header id="navbar"
+            class="dashboard-header"></header>
+
+
+    <main class="payment-page"
+          id="paymentPage">
+
+
+        <!-- Page Header -->
+
+        <section class="page-header">
+
+            <div>
+
+                <div class="breadcrumb">
+
+                    <a href="/submissions/index.html">
+                        Manifestations
+                    </a>
+
+                    <span>›</span>
+
+                    <a href="/participation/participant.html">
+                        Mes inscriptions
+                    </a>
+
+                    <span>›</span>
+
+                    <span>Paiement</span>
+
+                </div>
+
+
+                <span class="page-label">
+                    INSCRIPTION
+                </span>
+
+                <h1>Paiement</h1>
+
+                <p>
+                    Finalisez votre inscription à la
+                    manifestation scientifique.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- Loading and messages -->
+
+        <section class="container">
+
+            <div id="paymentNotice"
+                 role="status"
+                 aria-live="polite">
+
+                Chargement de votre inscription...
+
+            </div>
+
+        </section>
+
+
+        <!-- Payment Container -->
+
+        <section class="payment-container"
+                 id="paymentContent"
+                 hidden>
+
+
+            <!-- Registration Summary -->
+
+            <div class="payment-summary">
+
+                <h2>Résumé de l'inscription</h2>
+
+
+                <div class="summary-item">
+
+                    <span>Manifestation</span>
+
+                    <strong id="paymentEvent">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Participant</span>
+
+                    <strong id="paymentParticipant">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Catégorie</span>
+
+                    <strong id="paymentCategory">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Mode de participation</span>
+
+                    <strong id="paymentParticipation">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item">
+
+                    <span>Statut de l'inscription</span>
+
+                    <strong id="paymentStatus">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-item"
+                     id="paymentReferenceRow"
+                     hidden>
+
+                    <span>Référence de transaction</span>
+
+                    <strong id="paymentReference">
+                        —
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>Montant de l'inscription</span>
+
+                    <strong id="paymentAmount">
+                        —
+                    </strong>
+
+                </div>
+
+            </div>
+
+
+            <!-- Payment Card -->
+
+            <div class="payment-card">
+
+
+                <div class="payment-card-header">
+
+                    <h2>Simulation de paiement CIB</h2>
+
+                    <p>
+
+                        Paiement simulé — aucun débit
+                        réel ne sera effectué.
+
+                    </p>
+
+                </div>
+
+
+                <!-- Payment Form -->
+
+                <form id="paymentForm">
+
+
+                    <!-- Payment Method -->
+
+                    <div class="payment-method">
+
+                        <h3>Mode de paiement</h3>
+
+                        <label class="payment-option">
+
+                            <input type="radio"
+                                   name="paymentMethod"
+                                   value="cib_simulated"
+                                   checked>
+
+                            <span>
+                                Carte interbancaire CIB
+                                — Simulation
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- Simulation Result -->
+
+                    <div class="form-group"
+                         id="simulationResultGroup">
+
+                        <label for="simulationResult">
+
+                            Résultat de la simulation
+
+                        </label>
+
+                        <select id="simulationResult"
+                                name="simulationResult"
+                                required>
+
+                            <option value="success">
+                                Paiement accepté
+                            </option>
+
+                            <option value="failure">
+                                Paiement refusé
+                            </option>
+
+                        </select>
+
+                        <small>
+
+                            Cette option permet de
+                            démontrer les deux scénarios
+                            de paiement.
+
+                        </small>
+
+                    </div>
+
+
+                    <!-- Payment Information -->
+
+                    <div class="payment-info">
+
+                        <span>🔒</span>
+
+                        <p>
+
+                            Cette simulation est destinée
+                            à la démonstration du processus
+                            d'inscription.
+
+                            Aucune donnée bancaire réelle
+                            n'est demandée et aucune
+                            transaction bancaire réelle
+                            ne sera effectuée.
+
+                        </p>
+
+                    </div>
+
+
+                    <!-- Free Registration Information -->
+
+                    <div id="freePaymentNotice"
+                         class="payment-message success"
+                         hidden>
+
+                        Cette inscription est gratuite.
+
+                        Aucun paiement n'est nécessaire.
+
+                        Vous pouvez confirmer directement
+                        votre inscription.
+
+                    </div>
+
+
+                    <!-- Error Message -->
+
+                    <div id="paymentError"
+                         class="payment-message error"
+                         role="alert"
+                         hidden>
+
+                    </div>
+
+
+                    <!-- Success Message -->
+
+                    <div id="paymentSuccess"
+                         class="payment-message success"
+                         role="status"
+                         aria-live="polite"
+                         hidden>
+
+                    </div>
+
+
+                    <!-- Pay Button -->
+
+                    <button type="submit"
+                            id="payButton"
+                            class="btn-primary"
+                            disabled>
+
+                        Confirmer le paiement
+
+                    </button>
+
+                </form>
+
+
+                <!-- Confirmed Registration Actions -->
+
+                <div id="paymentCompletedActions"
+                     class="form-actions"
+                     hidden>
+
+                    <a href="/participation/participant.html"
+                       class="btn btn-primary">
+
+                        Accéder à mon espace participant →
+
+                    </a>
+
+                </div>
+
+
+                <!-- Navigation -->
+
+                <div class="form-actions">
+
+                    <a href="/participation/participant.html"
+                       class="btn btn-secondary">
+
+                        Retour à mes inscriptions
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Shared Footer -->
+
+    <footer class="ubma-footer">
+
+        <p>
+            Université Badji Mokhtar – Annaba
+        </p>
+
+        <p>
+            Plateforme de gestion des manifestations scientifiques
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

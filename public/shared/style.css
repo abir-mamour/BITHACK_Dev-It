@@ -41,6 +41,158 @@ button {
     cursor: pointer;
 }
 
+.utility-page {
+    width: min(100% - 2rem, 68rem);
+    margin: clamp(1rem, 4vw, 3rem) auto;
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1rem, 4vw, 2rem);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+
+.utility-page h1 {
+    color: var(--primary);
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+    line-height: 1.2;
+}
+
+.utility-page h2 {
+    color: var(--primary);
+    margin-block-end: 0.6rem;
+    font-size: 1.2rem;
+}
+
+.utility-page a {
+    color: var(--primary-light);
+    text-underline-offset: 0.2em;
+}
+
+.utility-page form,
+.utility-page section {
+    min-width: 0;
+    padding: clamp(0.75rem, 3vw, 1.25rem);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.utility-page section form {
+    padding: 0;
+    border: 0;
+}
+
+.utility-page form > * + *,
+.utility-page fieldset > * + * {
+    margin-block-start: 0.65rem;
+}
+
+.utility-page label {
+    display: block;
+    font-weight: 600;
+}
+
+.utility-page input:not([type="checkbox"]),
+.utility-page select {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    min-width: 0;
+    min-height: 2.5rem;
+    margin-block-start: 0.25rem;
+    padding: 0.45rem 0.65rem;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid #a9bac9;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+.utility-page fieldset {
+    min-width: 0;
+    padding: 0.8rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+}
+
+.utility-page legend {
+    padding-inline: 0.35rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.utility-page button {
+    margin: 0.2rem 0.25rem 0.2rem 0;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.75rem;
+    color: var(--primary);
+    background: var(--background);
+    border: 1px solid #a9bac9;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    white-space: normal;
+}
+
+.utility-page button[type="submit"] {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.utility-page button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+.utility-page :is(a, button, input, select):focus-visible {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 2px;
+}
+
+.utility-page ul {
+    list-style: none;
+}
+
+.utility-page li {
+    padding-block: 0.65rem;
+    border-block-end: 1px solid var(--border);
+}
+
+.utility-page [role="status"]:empty,
+.utility-page > ul:empty {
+    display: none;
+}
+
+.utility-page table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--background);
+}
+
+.utility-page :is(th, td) {
+    padding: 0.55rem 0.75rem;
+    border-block-end: 1px solid var(--border);
+    text-align: start;
+    white-space: nowrap;
+}
+
+.utility-page #report-filters {
+    display: flex;
+    align-items: end;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.utility-page #report-filters > * {
+    margin: 0;
+    flex: 1 1 9rem;
+    min-width: 0;
+}
+
 
 /* =========================
    LOGIN PAGE
@@ -80,17 +232,11 @@ button {
 }
 
 .brand-logo {
-    width: 55px;
-    height: 55px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: white;
-    color: var(--primary);
-    border-radius: 10px;
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 30px;
+    display: block;
+    width: min(100%, 14rem);
+    height: auto;
+    flex-shrink: 0;
+    margin-bottom: 1rem;
 }
 
 .login-left h1 {
@@ -273,6 +419,10 @@ button {
 
 .external-button:hover {
     background: var(--accent-bg);
+}
+
+.external-button + .external-button {
+    margin-block-start: 0.65rem;
 }
 
 .login-footer {

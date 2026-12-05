@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Contrôle de présence — UBMA</title>
+
+    <!-- Shared CSS -->
+
+    <link rel="stylesheet" href="/shared/style.css">
+
+    <!-- Participation CSS -->
+
+    <link rel="stylesheet"
+          href="/participation/participation.css">
+
+    <!-- Shared layout -->
+
+    <link rel="stylesheet" href="/shared/layout.css">
+
+    <link rel="stylesheet"
+          href="/shared/interface-final.css">
+
+    <!-- Shared JavaScript -->
+
+    <script src="/shared/auth.js" defer></script>
+
+    <script src="/shared/navbar.js" defer></script>
+
+    <script src="/shared/layout.js" defer></script>
+
+    <!-- QR scanner -->
+
+    <script
+        src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"
+        defer>
+    </script>
+
+    <!-- Participation JavaScript -->
+
+    <script src="/participation/participation.js"
+            defer></script>
+
+
+    <style>
+
+        .attendance-page {
+            background: #f4f6f8;
+            padding: 30px;
+            box-sizing: border-box;
+        }
+
+        .attendance-hero {
+            background: #12345a;
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .attendance-hero h1 {
+            color: white;
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .attendance-hero p {
+            color: #e1eaf3;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .attendance-hero .page-label {
+            color: #cbdced;
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        .attendance-panel {
+            background: white;
+            border: 1px solid #dce3e9;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 24px;
+            scroll-margin-top: 110px;
+        }
+
+        .attendance-panel h2 {
+            color: #12345a;
+            margin: 0 0 12px;
+        }
+
+        .attendance-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .attendance-panel select,
+        .attendance-panel input[type="text"],
+        .attendance-panel input[type="search"] {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #dce3e9;
+            border-radius: 6px;
+            background: white;
+            color: #263746;
+            font-size: 14px;
+        }
+
+        .attendance-panel label {
+            display: block;
+            font-weight: 600;
+            color: #263746;
+            margin-bottom: 8px;
+        }
+
+        .attendance-event-details {
+            background: #f8fafc;
+            border: 1px solid #dce3e9;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 18px;
+        }
+
+        .attendance-event-details h3 {
+            color: #12345a;
+            margin: 0 0 12px;
+        }
+
+        .attendance-event-details p {
+            color: #475569;
+            margin: 8px 0;
+        }
+
+        .attendance-stats {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(160px, 1fr));
+            gap: 18px;
+            margin-bottom: 24px;
+        }
+
+        .attendance-stat {
+            background: white;
+            border: 1px solid #dce3e9;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .attendance-stat span {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .attendance-stat strong {
+            display: block;
+            font-size: 30px;
+            color: #12345a;
+            margin-top: 10px;
+        }
+
+        .attendance-notice {
+            background: #eaf2fa;
+            color: #12345a;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow-wrap: anywhere;
+        }
+
+        .attendance-notice.error {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .attendance-notice.success {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .attendance-scanner-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .attendance-scanner-card {
+            background: #f8fafc;
+            border: 1px solid #dce3e9;
+            border-radius: 10px;
+            padding: 20px;
+            min-width: 0;
+        }
+
+        .attendance-scanner-card h3 {
+            color: #12345a;
+            margin: 0 0 12px;
+        }
+
+        .attendance-scanner-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .attendance-scanner-preview {
+            background: white;
+            border: 2px dashed #cbd5e1;
+            border-radius: 8px;
+            min-height: 220px;
+            padding: 12px;
+            box-sizing: border-box;
+            margin: 18px 0;
+            overflow: hidden;
+        }
+
+        #qrReader {
+            width: 100%;
+            max-width: 100%;
+        }
+
+        #qrReader video {
+            max-width: 100%;
+        }
+
+        .attendance-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 18px;
+        }
+
+        .attendance-result {
+            border: 1px solid #bbf7d0;
+            background: #f0fdf4;
+            border-radius: 8px;
+            padding: 18px;
+            margin-top: 20px;
+            color: #166534;
+        }
+
+        .attendance-result h3 {
+            color: #166534;
+            margin: 0 0 10px;
+        }
+
+        .attendance-toolbar {
+            display: grid;
+            grid-template-columns: 2fr 1fr auto;
+            gap: 12px;
+            align-items: end;
+            margin-bottom: 20px;
+        }
+
+        .attendance-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 720px;
+        }
+
+        .attendance-table th {
+            text-align: left;
+            background: #12345a;
+            color: white;
+            padding: 14px;
+            font-size: 13px;
+        }
+
+        .attendance-table td {
+            padding: 14px;
+            border-bottom: 1px solid #e5eaf0;
+            color: #263746;
+            font-size: 14px;
+        }
+
+        .attendance-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .attendance-status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .attendance-status.present {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .attendance-status.absent {
+            background: #f1f5f9;
+            color: #64748b;
+        }
+
+        .attendance-help {
+            background: #f8fafc;
+            border-left: 4px solid #1e5a91;
+            padding: 16px 20px;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .attendance-page [hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 900px) {
+
+            .attendance-page {
+                padding: 16px;
+            }
+
+            .attendance-scanner-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .attendance-toolbar {
+                grid-template-columns: 1fr;
+            }
+
+            .attendance-hero {
+                padding: 24px;
+            }
+
+            .attendance-hero h1 {
+                font-size: 24px;
+            }
+
+            .attendance-panel {
+                padding: 18px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body class="ubma-layout">
+
+
+    <!-- Fixed Header -->
+
+    <header id="navbar"
+            class="dashboard-header"></header>
+
+
+    <!-- Dashboard Layout -->
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+
+        <!-- Fixed Sidebar -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="sidebar-header">
+
+                <h3>Contrôle de présence</h3>
+
+            </div>
+
+
+            <nav class="sidebar-nav">
+
+                <a href="/participation/check-in.html"
+                   class="sidebar-link active">
+
+                    Tableau de bord
+
+                </a>
+
+
+                <a href="#attendanceEventSelection"
+                   class="sidebar-link">
+
+                    Manifestations
+
+                </a>
+
+
+                <a href="#attendanceScanner"
+                   class="sidebar-link">
+
+                    Scanner un badge
+
+                </a>
+
+
+                <a href="#attendanceParticipants"
+                   class="sidebar-link">
+
+                    Liste des participants
+
+                </a>
+
+
+                <a href="#attendanceHelp"
+                   class="sidebar-link">
+
+                    Aide et informations
+
+                </a>
+
+
+                <a href="/participation/verify.html"
+                   class="sidebar-link">
+
+                    Vérifier un document
+
+                </a>
+
+
+                <a href="/submissions/index.html"
+                   class="sidebar-link">
+
+                    Manifestations publiques
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+
+        <main class="attendance-page ubma-dashboard-content"
+              id="checkInPage">
+
+
+            <!-- Dashboard Header -->
+
+            <section class="attendance-hero">
+
+                <span class="page-label">
+
+                    GESTION DES PRÉSENCES
+
+                </span>
+
+                <h1>Contrôle de présence</h1>
+
+                <p>
+
+                    Bienvenue,
+
+                    <strong id="attendanceUserName">
+                        Agent
+                    </strong>.
+
+                    Gérez les présences des participants
+                    aux manifestations scientifiques
+                    qui vous sont attribuées.
+
+                </p>
+
+            </section>
+
+
+            <!-- Loading and messages -->
+
+            <div id="attendanceNotice"
+                 class="attendance-notice"
+                 role="status"
+                 aria-live="polite">
+
+                Chargement des manifestations autorisées...
+
+            </div>
+
+
+            <!-- Authorized Content -->
+
+            <div id="attendanceContent" hidden>
+
+
+                <!-- Event Selection -->
+
+                <section class="attendance-panel"
+                         id="attendanceEventSelection">
+
+                    <h2>Sélectionner une manifestation</h2>
+
+                    <p class="attendance-description">
+
+                        Seules les manifestations pour lesquelles
+                        vous disposez d'une autorisation sont
+                        accessibles.
+
+                    </p>
+
+
+                    <div class="form-group">
+
+                        <label for="attendanceEvent">
+
+                            Manifestation scientifique
+
+                        </label>
+
+                        <select id="attendanceEvent">
+
+                            <option value="">
+
+                                -- Sélectionnez une manifestation --
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div id="attendanceEventDetails"
+                         class="attendance-event-details"
+                         hidden>
+
+                        <h3 id="attendanceEventTitle">
+
+                            —
+
+                        </h3>
+
+                        <p>
+
+                            <strong>Date :</strong>
+
+                            <span id="attendanceEventDate">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Lieu :</strong>
+
+                            <span id="attendanceEventLocation">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Format :</strong>
+
+                            <span id="attendanceEventFormat">
+                                —
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Statut :</strong>
+
+                            <span id="attendanceEventStatus">
+                                —
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- Selected Event Content -->
+
+                <div id="attendanceEventContent" hidden>
+
+
+                    <!-- Statistics -->
+
+                    <section class="attendance-stats">
+
+                        <div class="attendance-stat">
+
+                            <span>Inscriptions confirmées</span>
+
+                            <strong id="attendanceTotal">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="attendance-stat">
+
+                            <span>Présences enregistrées</span>
+
+                            <strong id="attendancePresent">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="attendance-stat">
+
+                            <span>Présences non enregistrées</span>
+
+                            <strong id="attendanceAbsent">
+                                —
+                            </strong>
+
+                        </div>
+
+
+                        <div class="attendance-stat">
+
+                            <span>Connexions en ligne</span>
+
+                            <strong id="attendanceOnline">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- QR Scanner -->
+
+                    <section class="attendance-panel"
+                             id="attendanceScanner">
+
+                        <h2>Enregistrer une présence</h2>
+                        <p><label>Session
+                            <select id="checkInSession"><option value="">Accueil de la manifestation</option></select>
+                        </label></p>
+
+                        <p class="attendance-description">
+
+                            Scannez le QR code du badge
+                            ou saisissez manuellement le
+                            code personnel du participant.
+
+                        </p>
+
+
+                        <div class="attendance-scanner-layout">
+
+
+                            <!-- Camera Scanner -->
+
+                            <div class="attendance-scanner-card">
+
+                                <h3>Scanner un QR code</h3>
+
+                                <p>
+
+                                    Utilisez la caméra de votre
+                                    appareil pour lire le badge
+                                    du participant.
+
+                                </p>
+
+
+                                <div class="attendance-scanner-preview">
+
+                                    <div id="qrReader"></div>
+
+                                    <p id="scannerPlaceholder">
+
+                                        Caméra inactive.
+
+                                        Cliquez sur le bouton
+                                        pour démarrer le scanner.
+
+                                    </p>
+
+                                </div>
+
+
+                                <div class="attendance-actions">
+
+                                    <button type="button"
+                                            id="startScanner"
+                                            class="btn btn-primary"
+                                            disabled>
+
+                                        Activer la caméra
+
+                                    </button>
+
+
+                                    <button type="button"
+                                            id="stopScanner"
+                                            class="btn btn-secondary"
+                                            hidden>
+
+                                        Arrêter la caméra
+
+                                    </button>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- Manual Check-in -->
+
+                            <div class="attendance-scanner-card">
+
+                                <h3>Saisie manuelle</h3>
+
+                                <p>
+
+                                    Si la caméra est indisponible,
+                                    utilisez le code personnel
+                                    figurant sur le badge.
+
+                                </p>
+
+
+                                <form id="checkInForm">
+
+                                    <div class="form-group">
+
+                                        <label for="registrationCode">
+
+                                            Code du participant
+
+                                        </label>
+
+
+                                        <input type="text"
+                                               id="registrationCode"
+                                               name="registrationCode"
+                                               placeholder="Code UUID du badge"
+                                               maxlength="36"
+                                               autocomplete="off"
+                                               spellcheck="false"
+                                               required>
+
+                                    </div>
+
+
+                                    <div class="attendance-actions">
+
+                                        <button type="submit"
+                                                id="checkInButton"
+                                                class="btn btn-primary"
+                                                disabled>
+
+                                            Confirmer la présence
+
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Check-in Feedback -->
+
+                        <div id="checkInMessage"
+                             class="attendance-notice"
+                             role="status"
+                             aria-live="polite"
+                             hidden>
+
+                        </div>
+
+
+                        <div id="checkInResult"
+                             class="attendance-result"
+                             hidden>
+
+                            <h3 id="checkInResultTitle">
+
+                                Présence enregistrée
+
+                            </h3>
+
+                            <p>
+
+                                <strong>Participant :</strong>
+
+                                <span id="checkInParticipant">
+                                    —
+                                </span>
+
+                            </p>
+
+                            <p>
+
+                                <strong>Date et heure :</strong>
+
+                                <span id="checkInTime">
+                                    —
+                                </span>
+
+                            </p>
+
+                            <p id="checkInResultMessage"></p>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- Participant List -->
+
+                    <section class="attendance-panel"
+                             id="attendanceParticipants">
+
+                        <h2>Liste des participants</h2>
+
+                        <p class="attendance-description">
+
+                            Consultez les inscriptions confirmées
+                            et suivez les présences sur place
+                            et les connexions à distance.
+
+                        </p>
+
+
+                        <!-- Filters -->
+
+                        <div class="attendance-toolbar">
+
+                            <div>
+
+                                <label for="participantSearch">
+
+                                    Rechercher
+
+                                </label>
+
+                                <input type="search"
+                                       id="participantSearch"
+                                       placeholder="Nom ou établissement">
+
+                            </div>
+
+
+                            <div>
+
+                                <label for="attendanceFilter">
+
+                                    Filtrer les présences
+
+                                </label>
+
+                                <select id="attendanceFilter">
+
+                                    <option value="all">
+                                        Tous les participants
+                                    </option>
+
+                                    <option value="present">
+                                        Présence enregistrée
+                                    </option>
+
+                                    <option value="absent">
+                                        Présence non enregistrée
+                                    </option>
+
+                                    <option value="in_person">
+                                        Présentiel
+                                    </option>
+
+                                    <option value="online">
+                                        En ligne
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+
+                            <button type="button"
+                                    id="refreshParticipants"
+                                    class="btn btn-secondary">
+
+                                Actualiser
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- Participants Table -->
+
+                        <div class="attendance-table-wrapper">
+
+                            <table class="attendance-table">
+
+                                <thead>
+
+                                    <tr>
+
+                                        <th>Participant</th>
+
+                                        <th>Établissement</th>
+
+                                        <th>Catégorie</th>
+
+                                        <th>Participation</th>
+
+                                        <th>Présence</th>
+
+                                        <th>Date et heure</th>
+
+                                    </tr>
+
+                                </thead>
+
+
+                                <tbody id="participantsTableBody">
+
+                                    <tr>
+
+                                        <td colspan="6">
+
+                                            Aucun participant chargé.
+
+                                        </td>
+
+                                    </tr>
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- Help -->
+
+                <section class="attendance-panel"
+                         id="attendanceHelp">
+
+                    <h2>Informations importantes</h2>
+
+                    <div class="attendance-help">
+
+                        <p>
+
+                            <strong>Autorisations :</strong>
+
+                            seuls les organisateurs et les
+                            agents ATS autorisés peuvent
+                            enregistrer les présences.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Contrôle sur place :</strong>
+
+                            le badge doit correspondre à une
+                            inscription confirmée pour la
+                            manifestation sélectionnée.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Période de contrôle :</strong>
+
+                            les présences peuvent uniquement
+                            être enregistrées pendant les
+                            dates officielles de la manifestation.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Participation à distance :</strong>
+
+                            les connexions sont enregistrées
+                            depuis l'espace personnel
+                            des participants.
+
+                        </p>
+
+
+                        <p>
+
+                            <strong>Double contrôle :</strong>
+
+                            un participant déjà enregistré
+                            ne sera pas comptabilisé une
+                            seconde fois.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- Shared Footer -->
+
+            <footer class="ubma-footer">
+
+                <p>
+                    Université Badji Mokhtar – Annaba
+                </p>
+
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

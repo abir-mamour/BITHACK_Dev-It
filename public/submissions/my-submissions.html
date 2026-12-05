@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Mes soumissions | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/submissions/submissions.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/submissions/submissions.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body class="ubma-layout">
+
+    <!-- FIXED HEADER -->
+
+    <header id="navbar"
+            class="dashboard-header ubma-fixed-header">
+    </header>
+
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+        <!-- FIXED SIDEBAR -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="menu-title">
+                Espace auteur
+            </div>
+
+            <nav class="menu" aria-label="Navigation">
+
+                <a href="/submissions/index.html"
+                   class="menu-item">
+
+                    Manifestations scientifiques
+
+                </a>
+
+                <a href="/submissions/my-submissions.html"
+                   class="menu-item active"
+                   aria-current="page">
+
+                    Mes soumissions
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="my-submissions-page ubma-dashboard-content"
+              hidden>
+
+            <!-- AUTHOR HEADER -->
+
+            <section class="author-header">
+
+                <div>
+
+                    <span class="page-label">
+                        ESPACE AUTEUR
+                    </span>
+
+                    <h1>Mes soumissions</h1>
+
+                    <p>
+                        Suivez l'avancement de vos
+                        communications scientifiques.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <!-- STATISTICS -->
+
+            <section class="submission-statistics">
+
+                <div class="stat-card">
+
+                    <span class="stat-number"
+                          id="totalSubmissions">
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        Total des soumissions
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-number"
+                          id="totalUnderReview">
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        En évaluation
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-number"
+                          id="totalAccepted">
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        Acceptées
+                    </span>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <span class="stat-number"
+                          id="totalRejected">
+                        0
+                    </span>
+
+                    <span class="stat-label">
+                        Refusées
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- SEARCH AND FILTERS -->
+
+            <section class="submission-filters">
+
+                <div class="filter-group">
+
+                    <label for="statusFilter">
+                        Statut
+                    </label>
+
+                    <select id="statusFilter">
+
+                        <option value="all">
+                            Tous les statuts
+                        </option>
+
+                        <option value="submitted">
+                            Soumise
+                        </option>
+
+                        <option value="under_review">
+                            En évaluation
+                        </option>
+
+                        <option value="accepted">
+                            Acceptée
+                        </option>
+
+                        <option value="revision_required">
+                            Révision mineure
+                        </option>
+
+                        <option value="rejected">
+                            Refusée
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+
+                    <label for="searchSubmission">
+                        Rechercher
+                    </label>
+
+                    <input
+                        type="search"
+                        id="searchSubmission"
+                        placeholder="Numéro ou titre..."
+                    >
+
+                </div>
+
+            </section>
+
+
+            <!-- SYSTEM MESSAGES -->
+
+            <p id="dashboardMessage"
+               role="status"
+               aria-live="polite">
+            </p>
+
+
+            <!-- SUBMISSIONS LIST -->
+
+            <section class="submissions-list"
+                     id="submissionsSection">
+
+                <div class="section-title">
+
+                    <h2>Mes communications</h2>
+
+                    <span id="submissionCount">
+                        0 soumission
+                    </span>
+
+                </div>
+
+                <div id="mySubmissionsList"
+                     aria-live="polite">
+                </div>
+
+            </section>
+
+
+            <!-- SUBMISSION DETAILS -->
+
+            <section
+                id="submissionDetails"
+                class="submission-details"
+                hidden
+            >
+
+                <div class="details-header">
+
+                    <button
+                        type="button"
+                        id="backToSubmissions"
+                        class="back-link"
+                    >
+
+                        ← Retour à mes soumissions
+
+                    </button>
+
+                </div>
+
+                <div id="submissionDetailsContent"></div>
+
+            </section>
+
+
+            <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+            <footer class="site-footer">
+
+                <p>
+                    © 2026 Université Badji Mokhtar - Annaba
+                </p>
+
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

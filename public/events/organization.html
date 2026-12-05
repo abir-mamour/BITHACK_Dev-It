@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comité d’organisation</title>
+    <link rel="stylesheet" href="/shared/style.css">
+    <script defer src="/shared/auth.js"></script>
+    <script defer src="/events/organization.js"></script>
+</head>
+<body>
+    <main class="utility-page">
+        <h1 id="organization-title">Comité d’organisation</h1>
+        <p id="organization-status" role="status"></p>
+        <ul id="organization-members"></ul>
+        <p id="organization-links"></p>
+        <form id="organization-form" hidden>
+            <p><label>Adresse e-mail du compte <input name="email" type="email" maxlength="254" required></label></p>
+            <p><label>Rôle
+                <select name="role">
+                    <option value="president">Présidence</option>
+                    <option value="treasurer">Trésorerie</option>
+                    <option value="logistics">Logistique</option>
+                    <option value="communication">Communication</option>
+                    <option value="volunteer">Bénévole</option>
+                </select>
+            </label></p>
+            <button type="submit">Ajouter le rôle</button>
+        </form>
+    </main>
+</body>
+</html>

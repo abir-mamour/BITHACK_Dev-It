@@ -1,0 +1,640 @@
+.evaluation-page {
+    --primary: #12345a;
+    --blue: #1e5a91;
+    --muted: #64748b;
+    --border: #dce3e9;
+    background: #f4f6f8;
+    color: #263746;
+    min-height: 100vh;
+    padding-bottom: 50px;
+}
+
+.evaluation-page[hidden] {
+    display: none !important;
+}
+
+.evaluation-page * {
+    box-sizing: border-box;
+}
+
+.evaluation-page .container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+}
+
+/* Hero */
+
+.evaluation-hero {
+    background: linear-gradient(135deg, #12345a, #1e5a91);
+    color: white;
+    padding: 42px 0;
+}
+
+.evaluation-hero h1 {
+    color: white;
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 16px 0 12px;
+}
+
+.evaluation-hero p {
+    color: #eaf3f9;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.page-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    font-size: 14px;
+}
+
+.breadcrumb a {
+    color: white;
+    text-decoration: none;
+}
+
+/* Dashboard */
+
+.evaluation-dashboard,
+.president-dashboard,
+.review-section {
+    padding: 32px 0;
+}
+
+.evaluation-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.evaluation-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    border-top: 4px solid var(--blue);
+}
+
+.evaluation-stat-number {
+    color: var(--primary);
+    font-size: 32px;
+}
+
+.evaluation-stat-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.evaluation-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 28px 0 20px;
+}
+
+.evaluation-page h2 {
+    color: var(--primary);
+    font-size: 21px;
+}
+
+.evaluation-page h3 {
+    color: var(--primary);
+    font-size: 17px;
+}
+
+.evaluation-toolbar label {
+    font-size: 14px;
+    margin-right: 8px;
+}
+
+/* Cards */
+
+.paper-list,
+.submissions-list,
+.president-submissions {
+    display: grid;
+    gap: 16px;
+}
+
+.paper-card,
+.review-card,
+.president-review-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(18, 52, 90, 0.04);
+}
+
+.review-card,
+.president-review-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+.review-card-main,
+.president-card-main {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.review-card-main h3,
+.president-card-main h3 {
+    margin: 10px 0;
+}
+
+.review-card-status,
+.president-card-decision {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    max-width: 100%;
+}
+
+.submission-id {
+    color: var(--blue);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.submission-meta {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.status-badge,
+.decision-badge {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 7px 12px;
+    background: #eaf3f9;
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-pending {
+    background: #fff4db;
+    color: #92400e;
+}
+
+.status-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-declined,
+.status-rejected {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.empty-state {
+    padding: 36px 20px;
+    text-align: center;
+    background: white;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+}
+
+#committeeInvitations {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+#committeeInvitations:empty {
+    display: none;
+}
+
+/* Review page */
+
+.review-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.review-main,
+.review-sidebar,
+#evaluationForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.submission-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.submission-card-header h2 {
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.anonymity-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px;
+    margin-top: 22px;
+    background: #eaf3f9;
+    border-left: 4px solid var(--blue);
+    border-radius: 8px;
+}
+
+.anonymity-notice h3,
+.anonymity-notice p {
+    margin: 0 0 6px;
+}
+
+.card-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.card-heading h2 {
+    margin: 0 0 6px;
+}
+
+.card-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.heading-number {
+    background: #eaf3f9;
+    color: var(--blue);
+    border-radius: 8px;
+    padding: 10px;
+    font-weight: 700;
+}
+
+.abstract-content {
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.keyword {
+    background: #eaf3f9;
+    color: var(--blue);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+.document-preview {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 16px;
+    background: #f4f6f8;
+    border-radius: 8px;
+}
+
+.document-icon {
+    font-size: 30px;
+}
+
+.document-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 5px;
+}
+
+.document-info span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Form */
+
+.evaluation-criterion {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.criterion-info {
+    flex: 1;
+}
+
+.criterion-info h3 {
+    margin: 0 0 8px;
+}
+
+.criterion-info p,
+.criterion-info small {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+.evaluation-page select,
+.evaluation-page textarea,
+.evaluation-page input[type="number"] {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 11px 12px;
+    font: inherit;
+    color: #263746;
+    background: white;
+}
+
+.evaluation-page input:focus,
+.evaluation-page select:focus,
+.evaluation-page textarea:focus {
+    outline: 2px solid #2879a8;
+    outline-offset: 2px;
+}
+
+.score-select {
+    width: 90px;
+}
+
+.total-score {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #eaf3f9;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 24px;
+    color: var(--primary);
+}
+
+.total-score small {
+    display: block;
+    margin-top: 6px;
+    color: var(--muted);
+}
+
+.total-score strong {
+    font-size: 24px;
+    white-space: nowrap;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.evaluation-page textarea {
+    width: 100%;
+    resize: vertical;
+}
+
+.field-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.confidential-field {
+    background: #f4f6f8;
+    padding: 16px;
+    border-radius: 8px;
+    margin-bottom: 0;
+}
+
+.recommendation-options {
+    display: grid;
+    gap: 12px;
+}
+
+.recommendation-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.recommendation-option:has(input:checked) {
+    border-color: var(--blue);
+    background: #eaf3f9;
+}
+
+.recommendation-option input {
+    accent-color: var(--blue);
+}
+
+.recommendation-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.recommendation-content small {
+    color: var(--muted);
+}
+
+/* Buttons */
+
+.evaluation-page .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 18px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.evaluation-page .btn-primary {
+    background: var(--blue);
+    color: white;
+}
+
+.evaluation-page .btn-primary:hover {
+    background: var(--primary);
+}
+
+.evaluation-page .btn-secondary {
+    background: white;
+    color: var(--primary);
+    border-color: var(--border);
+}
+
+.evaluation-page .btn-secondary:hover {
+    background: #eaf3f9;
+}
+
+.evaluation-page .btn:disabled,
+.evaluation-page [aria-disabled="true"] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+.review-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+/* Sidebar and president */
+
+.sidebar-card h3 {
+    margin: 0 0 12px;
+}
+
+.sidebar-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.deadline-card strong {
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.president-card-decision {
+    width: 250px;
+    flex-shrink: 0;
+}
+
+.president-card-decision .btn {
+    width: 100%;
+}
+
+.president-card-main details {
+    margin-top: 18px;
+}
+
+.president-card-main summary {
+    cursor: pointer;
+    color: var(--blue);
+    font-weight: 600;
+}
+
+.president-card-main details .paper-card {
+    margin-top: 12px;
+    background: #f4f6f8;
+    overflow-wrap: anywhere;
+}
+
+#evaluationMessage {
+    width: min(1200px, 92%);
+    margin: 16px auto;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+    .review-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .review-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .evaluation-hero {
+        padding: 28px 0;
+    }
+
+    .evaluation-stats,
+    .review-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .review-card,
+    .president-review-card,
+    .submission-card-header {
+        flex-direction: column;
+    }
+
+    .review-card-status,
+    .president-card-decision {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .paper-card,
+    .review-card,
+    .president-review-card {
+        padding: 16px;
+    }
+
+    .evaluation-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .review-actions .btn {
+        width: 100%;
+    }
+
+    .total-score strong {
+        font-size: 19px;
+    }
+}

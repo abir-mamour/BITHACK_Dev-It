@@ -1,0 +1,1133 @@
+/* =====================================================
+   PARTICIPATION MODULE
+   Based on Events module design
+===================================================== */
+
+:root {
+    --primary: #12345A;
+    --primary-light: #1E5A91;
+    --secondary: #2879A8;
+    --accent-bg: #EAF3F9;
+
+    --background: #FFFFFF;
+    --surface: #F4F6F8;
+
+    --text: #263746;
+    --border: #DCE3E9;
+}
+
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+.participation-page {
+    min-height: 100vh;
+    background-color: var(--surface);
+}
+
+.participation-container {
+    max-width: 1100px;
+
+    margin: 0 auto;
+
+    padding: 40px 45px 60px;
+}
+
+.participation-header {
+    margin-bottom: 28px;
+}
+
+.participation-header h1 {
+    font-size: 28px;
+
+    color: var(--primary);
+
+    margin-bottom: 8px;
+}
+
+.participation-header p {
+    font-size: 14px;
+
+    color: #71808d;
+
+    line-height: 1.6;
+}
+
+
+/* =====================================================
+   PARTICIPATION CARD
+===================================================== */
+
+.participation-card {
+    background-color: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 30px;
+
+    box-shadow: 0 5px 20px rgba(18, 52, 90, 0.04);
+
+    margin-bottom: 22px;
+}
+
+
+/* =====================================================
+   EVENT SUMMARY
+===================================================== */
+
+.participation-event {
+    display: grid;
+
+    grid-template-columns: 1.5fr 1fr 1fr;
+
+    gap: 15px;
+
+    margin-bottom: 28px;
+}
+
+.participation-summary-item {
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 16px;
+}
+
+.participation-summary-label {
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    letter-spacing: .5px;
+
+    color: #8493a0;
+
+    margin-bottom: 6px;
+}
+
+.participation-summary-value {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+    line-height: 1.5;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.participation-section {
+    margin-bottom: 30px;
+}
+
+.participation-section-title {
+    font-size: 17px;
+
+    color: var(--primary);
+
+    font-weight: 600;
+
+    padding-bottom: 12px;
+
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.participation-form-grid {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+}
+
+.participation-field {
+    display: flex;
+
+    flex-direction: column;
+}
+
+.participation-field.full {
+    grid-column: 1 / -1;
+}
+
+.participation-field label {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--text);
+
+    margin-bottom: 7px;
+}
+
+.participation-field input,
+.participation-field select,
+.participation-field textarea {
+    width: 100%;
+
+    padding: 12px 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    background-color: white;
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    outline: none;
+}
+
+.participation-field input:focus,
+.participation-field select:focus,
+.participation-field textarea:focus {
+    border-color: var(--secondary);
+
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+.participation-field textarea {
+    min-height: 110px;
+
+    resize: vertical;
+}
+
+
+/* =====================================================
+   REGISTRATION CATEGORIES
+===================================================== */
+
+.registration-options {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 12px;
+}
+
+.registration-option {
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 17px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.registration-option:hover {
+    border-color: var(--secondary);
+
+    background-color: var(--accent-bg);
+}
+
+.registration-option.active {
+    border-color: var(--secondary);
+
+    background-color: var(--accent-bg);
+}
+
+.registration-option-title {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+    margin-bottom: 5px;
+}
+
+.registration-option-description {
+    font-size: 11px;
+
+    color: #71808d;
+
+    line-height: 1.5;
+}
+
+.registration-option-price {
+    margin-top: 10px;
+
+    font-size: 15px;
+
+    font-weight: bold;
+
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   PRICE SUMMARY
+===================================================== */
+
+.price-summary {
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 18px;
+
+    margin-top: 20px;
+}
+
+.price-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 8px 0;
+
+    font-size: 13px;
+}
+
+.price-row.total {
+    border-top: 1px solid var(--border);
+
+    margin-top: 8px;
+
+    padding-top: 14px;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   PAYMENT
+===================================================== */
+
+.payment-layout {
+    display: grid;
+
+    grid-template-columns: 1fr .7fr;
+
+    gap: 24px;
+}
+
+.payment-form,
+.payment-summary {
+    background-color: var(--background);
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 28px;
+}
+
+.payment-form h2,
+.payment-summary h2 {
+    font-size: 19px;
+
+    color: var(--primary);
+
+    margin-bottom: 20px;
+}
+
+.payment-methods {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 20px;
+}
+
+.payment-method {
+    padding: 13px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--text);
+
+    cursor: pointer;
+}
+
+.payment-method.active {
+    border-color: var(--secondary);
+
+    background-color: var(--accent-bg);
+
+    color: var(--primary);
+}
+
+.payment-notice {
+    background-color: var(--accent-bg);
+
+    border-radius: 8px;
+
+    padding: 14px;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+
+    color: var(--primary);
+
+    margin-bottom: 20px;
+}
+
+
+/* =====================================================
+   PAYMENT RESULT
+===================================================== */
+
+.payment-message {
+    display: none;
+
+    padding: 15px;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+
+    margin-top: 18px;
+}
+
+.payment-message.error {
+    background-color: #FFF0EE;
+
+    color: #A93226;
+}
+
+.payment-message.success {
+    background-color: #EAF7F0;
+
+    color: #2F7652;
+}
+
+
+/* =====================================================
+   RECEIPT
+===================================================== */
+
+.receipt-container {
+    max-width: 800px;
+
+    margin: 0 auto;
+}
+
+.receipt-card {
+    background-color: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 40px;
+
+    box-shadow: 0 5px 20px rgba(18, 52, 90, 0.04);
+}
+
+.receipt-success {
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.receipt-success-icon {
+    width: 58px;
+    height: 58px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background-color: #EAF7F0;
+
+    color: #3A8D62;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 25px;
+}
+
+.receipt-success h1 {
+    font-size: 25px;
+
+    color: var(--primary);
+
+    margin-bottom: 7px;
+}
+
+.receipt-success p {
+    font-size: 13px;
+
+    color: #71808d;
+}
+
+.receipt-details {
+    border-top: 1px solid var(--border);
+
+    border-bottom: 1px solid var(--border);
+
+    padding: 18px 0;
+
+    margin-bottom: 25px;
+}
+
+.receipt-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    padding: 11px 0;
+}
+
+.receipt-label {
+    font-size: 13px;
+
+    color: #71808d;
+}
+
+.receipt-value {
+    font-size: 13px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+    text-align: right;
+}
+
+.receipt-actions {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =====================================================
+   BADGE
+===================================================== */
+
+.badge-wrapper {
+    max-width: 650px;
+
+    margin: 0 auto;
+}
+
+.badge-card {
+    background-color: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 14px;
+
+    overflow: hidden;
+
+    box-shadow: 0 5px 20px rgba(18, 52, 90, 0.06);
+}
+
+.badge-header {
+    background-color: var(--primary);
+
+    color: white;
+
+    padding: 25px;
+
+    text-align: center;
+}
+
+.badge-header h1 {
+    font-size: 21px;
+
+    margin-bottom: 5px;
+}
+
+.badge-header p {
+    font-size: 12px;
+
+    opacity: .85;
+}
+
+.badge-body {
+    padding: 30px;
+
+    text-align: center;
+}
+
+.badge-name {
+    font-size: 25px;
+
+    font-weight: bold;
+
+    color: var(--primary);
+
+    margin-bottom: 5px;
+}
+
+.badge-role {
+    display: inline-block;
+
+    padding: 6px 11px;
+
+    border-radius: 20px;
+
+    background-color: var(--accent-bg);
+
+    color: var(--primary);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+    margin-bottom: 25px;
+}
+
+.qr-container {
+    width: 180px;
+    height: 180px;
+
+    margin: 0 auto 20px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 8px;
+
+    background-color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: #8493a0;
+
+    font-size: 12px;
+}
+
+.badge-info {
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 12px;
+
+    text-align: left;
+}
+
+.badge-info-item {
+    padding: 12px;
+
+    background-color: var(--surface);
+
+    border-radius: 7px;
+}
+
+.badge-info-label {
+    font-size: 10px;
+
+    text-transform: uppercase;
+
+    color: #8493a0;
+
+    margin-bottom: 4px;
+}
+
+.badge-info-value {
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   VERIFICATION
+===================================================== */
+
+.verification-container {
+    max-width: 700px;
+
+    margin: 0 auto;
+}
+
+.verification-card {
+    background-color: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 32px;
+
+    text-align: center;
+
+    box-shadow: 0 5px 20px rgba(18, 52, 90, 0.04);
+}
+
+.verification-icon {
+    width: 62px;
+    height: 62px;
+
+    margin: 0 auto 15px;
+
+    border-radius: 50%;
+
+    background-color: #EAF7F0;
+
+    color: #3A8D62;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 27px;
+}
+
+.verification-card h1 {
+    font-size: 25px;
+
+    color: var(--primary);
+
+    margin-bottom: 8px;
+}
+
+.verification-card > p {
+    font-size: 13px;
+
+    color: #71808d;
+
+    margin-bottom: 25px;
+}
+
+.verification-result {
+    background-color: var(--surface);
+
+    border: 1px solid var(--border);
+
+    border-radius: 9px;
+
+    padding: 20px;
+
+    text-align: left;
+
+    margin-bottom: 25px;
+}
+
+.verification-row {
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 10px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.verification-row:last-child {
+    border-bottom: none;
+}
+
+.verification-label {
+    font-size: 12px;
+
+    color: #71808d;
+}
+
+.verification-value {
+    font-size: 12px;
+
+    font-weight: 600;
+
+    color: var(--primary);
+
+    text-align: right;
+}
+
+.verify-form {
+    display: flex;
+
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.verify-form input {
+    flex: 1;
+
+    padding: 12px;
+
+    border: 1px solid var(--border);
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    outline: none;
+}
+
+.verify-form input:focus {
+    border-color: var(--secondary);
+
+    box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+
+/* =====================================================
+   ATTESTATION
+===================================================== */
+
+.attestation-container {
+    max-width: 850px;
+
+    margin: 0 auto;
+}
+
+.attestation-card {
+    background-color: white;
+
+    border: 1px solid var(--border);
+
+    border-radius: 12px;
+
+    padding: 50px;
+
+    box-shadow: 0 5px 20px rgba(18, 52, 90, 0.05);
+
+    text-align: center;
+}
+
+.attestation-label {
+    font-size: 11px;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+    color: var(--secondary);
+
+    margin-bottom: 15px;
+}
+
+.attestation-card h1 {
+    font-size: 29px;
+
+    color: var(--primary);
+
+    margin-bottom: 25px;
+}
+
+.attestation-text {
+    font-size: 14px;
+
+    line-height: 1.8;
+
+    color: var(--text);
+
+    max-width: 650px;
+
+    margin: 0 auto 25px;
+}
+
+.attestation-name {
+    font-size: 23px;
+
+    font-weight: bold;
+
+    color: var(--primary);
+
+    margin: 15px 0;
+}
+
+.attestation-event {
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: var(--secondary);
+
+    margin-bottom: 15px;
+}
+
+.attestation-dates {
+    font-size: 13px;
+
+    color: #71808d;
+
+    margin-bottom: 25px;
+}
+
+.attestation-qr {
+    width: 130px;
+    height: 130px;
+
+    margin: 20px auto;
+
+    border: 1px solid var(--border);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+
+    color: #8493a0;
+}
+
+.attestation-code {
+    font-size: 12px;
+
+    color: #71808d;
+
+    margin-top: 15px;
+}
+
+.attestation-code strong {
+    color: var(--primary);
+}
+
+
+/* =====================================================
+   COMMON BUTTONS
+===================================================== */
+
+.participation-primary-button,
+.participation-secondary-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    transition: 0.2s;
+}
+
+.participation-primary-button {
+    background-color: var(--primary);
+
+    color: white;
+
+    border: 1px solid var(--primary);
+}
+
+.participation-primary-button:hover {
+    background-color: var(--primary-light);
+}
+
+.participation-secondary-button {
+    background-color: white;
+
+    color: var(--text);
+
+    border: 1px solid var(--border);
+}
+
+.participation-secondary-button:hover {
+    background-color: var(--surface);
+}
+
+.participation-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 25px;
+
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+
+    .participation-event {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-options {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .participation-container {
+        padding: 25px 18px 40px;
+    }
+
+    .participation-card {
+        padding: 20px;
+    }
+
+    .participation-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .participation-field.full {
+        grid-column: auto;
+    }
+
+    .payment-form,
+    .payment-summary {
+        padding: 20px;
+    }
+
+    .payment-methods {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-card {
+        padding: 25px 20px;
+    }
+
+    .receipt-row {
+        flex-direction: column;
+
+        gap: 4px;
+    }
+
+    .receipt-value {
+        text-align: left;
+    }
+
+    .badge-body {
+        padding: 25px 20px;
+    }
+
+    .badge-name {
+        font-size: 21px;
+    }
+
+    .badge-info {
+        grid-template-columns: 1fr;
+    }
+
+    .verification-card {
+        padding: 25px 20px;
+    }
+
+    .verification-row {
+        flex-direction: column;
+
+        gap: 4px;
+    }
+
+    .verification-value {
+        text-align: left;
+    }
+
+    .verify-form {
+        flex-direction: column;
+    }
+
+    .verify-form button {
+        width: 100%;
+    }
+
+    .attestation-card {
+        padding: 35px 20px;
+    }
+
+    .attestation-card h1 {
+        font-size: 23px;
+    }
+
+    .participation-actions {
+        flex-direction: column;
+    }
+
+    .participation-primary-button,
+    .participation-secondary-button {
+        width: 100%;
+    }
+}
+
+
+@media (max-width: 420px) {
+
+    .participation-header h1 {
+        font-size: 23px;
+    }
+
+    .participation-card {
+        padding: 17px;
+    }
+
+    .qr-container {
+        width: 150px;
+        height: 150px;
+    }
+
+    .attestation-name {
+        font-size: 20px;
+    }
+}

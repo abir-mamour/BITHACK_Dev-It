@@ -1,63 +1,1488 @@
 'use strict';
-// Local UI prototype only. Replace storage with authenticated API calls before deployment.
-const KEY = 'ms.events.demo.v1';
-const $ = id => document.getElementById(id);
-const page = document.body.dataset.page;
-const fields = ['eventType','eventTitle','organizer','entity','startDate','endDate','location','objectives','budget'];
-const labels = {draft:'Brouillon',n2_pending:'En attente de validation N2',n3_pending:'En attente de validation N3',n2_rejected:'Refus N2',n3_rejected:'Refus N3',n3_approved:'Validé par N3'};
-function read() { try { const data = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(data) ? data : []; } catch { return []; } }
-function save(items) { localStorage.setItem(KEY, JSON.stringify(items)); }
-function selected() { return read().find(e => e.id === new URLSearchParams(location.search).get('id')); }
-function go(file, id) { location.href = file + (id ? '?id=' + encodeURIComponent(id) : ''); }
-function text(id, value) { if ($(id)) $(id).textContent = value ?? '—'; }
-function message(value) { const el = $('pageMessage') || $('draftStatus'); if (el) el.textContent = value; }
-function date(v) { return v ? v.split('-').reverse().join('/') : '—'; }
-function money(v) { return v !== '' && v != null && Number.isFinite(Number(v)) ? new Intl.NumberFormat('fr-DZ').format(Number(v)) + ' DA' : '—'; }
-function dates(e) { return e.startDate === e.endDate ? date(e.startDate) : `${date(e.startDate)} → ${date(e.endDate)}`; }
-function update(e, changes) { const items = read(); const i = items.findIndex(x => x.id === e.id); if (i < 0) throw Error('Dossier introuvable.'); items[i] = {...items[i], ...changes, updatedAt:new Date().toISOString()}; save(items); }
-function addHistory(e, status, comment='') { return [...(e.history || []), {status, comment, at:new Date().toISOString()}]; }
-function link(file, id, label) { const a=document.createElement('a'); a.href=file+'?id='+encodeURIComponent(id); a.textContent=label; a.className='propose-btn'; return a; }
-function renderList() {
- const items=read(); text('totalCount',items.length); text('approvedCount',items.filter(e=>e.status==='n3_approved').length); text('pendingCount',items.filter(e=>['n2_pending','n3_pending'].includes(e.status)).length);
- const list=$('eventList'); if(!items.length) list.textContent='Aucun événement. Créez votre première proposition.';
- for(const e of items) { const card=document.createElement('article'); card.className='event-card'; const info=document.createElement('div'); const h=document.createElement('h3'); h.className='event-title'; h.textContent=e.eventTitle||'Brouillon sans titre'; const p=document.createElement('p'); p.className='status'; p.textContent=labels[e.status]||'Inconnu'; const detail=document.createElement('p'); detail.className='event-info'; detail.textContent=dates(e)+' · '+(e.location||'Lieu non renseigné'); info.append(h,p,detail); card.append(info,link(e.status==='draft'?'create-event.html':'validation.html',e.id,'Ouvrir')); list.append(card); }
-}
-function validate(field) {
- let error=''; if(!field.value.trim()) error='Ce champ est obligatoire.'; else if(!field.checkValidity()) error='Valeur invalide.';
- if(field.id==='endDate' && $('startDate').value && field.value < $('startDate').value) error='La date de fin doit être égale ou postérieure à la date de début.';
- if(field.id==='budget' && (!Number.isFinite(Number(field.value)) || Number(field.value)<0)) error='Le budget doit être positif ou nul.';
- field.classList.toggle('invalid',!!error); field.classList.toggle('valid',!error); field.setAttribute('aria-invalid',String(!!error)); const msg=$(field.id+'Message'); if(msg){msg.textContent=error||'✓ Valide';msg.className='validation-message '+(error?'error':'success');} return !error;
-}
-function initForm() {
- const e=selected(); const form=$('eventForm'); const editable=['draft','n2_rejected','n3_rejected'];
- if(new URLSearchParams(location.search).has('id') && (!e || !editable.includes(e.status))) { form.querySelectorAll('input,select,textarea,button').forEach(x=>x.disabled=true); message('Ce dossier ne peut pas être modifié.'); return; }
- if(e) fields.forEach(id=>{$(id).value=e[id]??'';});
- fields.forEach(id=>$(id).addEventListener('input',()=>{validate($(id));if(id==='startDate'&&$('endDate').value)validate($('endDate'));}));
- function persist(status) { const current=e?read().find(x=>x.id===e.id):null; if(e&&(!current||!editable.includes(current.status))) throw Error('Ce dossier ne peut plus être modifié.'); const data=Object.fromEntries(fields.map(id=>[id,$(id).value.trim()])); const id=e?.id||crypto.randomUUID(); const changes={...data,status,history:addHistory(current||{},status)}; if(current) update(current,changes); else save([...read(),{id,...changes,updatedAt:new Date().toISOString()}]); go(status==='draft'?'create-event.html':'validation.html',id); }
- document.querySelector('[data-action="saveDraft"]').addEventListener('click',()=>{try{persist('draft');}catch(err){message(err.message);}});
- form.addEventListener('submit',ev=>{ev.preventDefault();const valid=fields.map(id=>validate($(id))).every(Boolean);if(!valid){form.querySelector('.invalid')?.focus();return;}try{persist('n2_pending');}catch(err){message(err.message);}});
-}
-function renderDossier(e) {
- const values={n2Type:e.eventType,n2Title:e.eventTitle,n2Organizer:e.organizer,n2Entity:e.entity,n2Dates:dates(e),n2Location:e.location,n2Budget:money(e.budget),n2Objectives:e.objectives,n3Title:e.eventTitle,n3Organizer:e.organizer,n3Date:dates(e),n3Budget:money(e.budget),n3N2Opinion:e.n2Comment!==undefined?'Favorable':'—',n3N2Comment:e.n2Comment||'Aucun commentaire',validationEventTitle:e.eventTitle,validationEventDate:dates(e),validationEventBudget:money(e.budget)}; Object.entries(values).forEach(([k,v])=>text(k,v));
-}
-function initWorkflow() {
- const e=selected(); const buttons=document.querySelectorAll('[data-action]');
- if(!e){message('Aucun dossier sélectionné. Retournez au tableau de bord.');buttons.forEach(b=>{if(!['showDashboard','showValidationPage'].includes(b.dataset.action))b.disabled=true;});return;}
- renderDossier(e); text('n2Status',labels[e.status]); text('n3N2Status',['n3_pending','n3_approved','n3_rejected'].includes(e.status)?'Avis N2 : favorable':'Avis N2 non favorable');
- if(page==='validation') {
-  text('organizerWorkflowStatus',labels[e.status]); const passed=['n3_pending','n3_approved','n3_rejected'].includes(e.status); $('n2Step').className='step '+(passed?'completed':e.status==='n2_pending'?'current':''); $('n3Step').className='step '+(e.status==='n3_approved'?'completed':e.status==='n3_pending'?'current':''); text('n2StepStatus',passed?'Avis favorable':e.status==='n2_rejected'?'Refusé':e.status==='draft'?'Non soumis':'En attente'); text('n3StepStatus',e.status==='n3_approved'?'Validé (publication non connectée)':e.status==='n3_rejected'?'Refusé':e.status==='n3_pending'?'En attente':'Non commencé');
-  const history=document.createElement('ul'); for(const h of e.history||[]){const li=document.createElement('li');li.textContent=new Date(h.at).toLocaleString('fr-DZ')+' — '+labels[h.status]+(h.comment?' : '+h.comment:'');history.append(li);} $('pageMessage').replaceChildren(history);
-  if(e.status==='n3_approved'){const p=document.createElement('p');p.textContent='Budget alloué : '+money(e.allocatedBudget)+' — Code : '+e.budgetCode;$('pageMessage').append(p);}
-  buttons.forEach(b=>{const a=b.dataset.action;if(a==='showEventPage')b.disabled=!['draft','n2_rejected','n3_rejected'].includes(e.status);if(a==='showN2Page')b.disabled=e.status!=='n2_pending';if(a==='showN3Page')b.disabled=e.status!=='n3_pending';});return;
- }
- const expected=page==='dean'?'n2_pending':'n3_pending';
- if(e.status!==expected){message('Ce dossier ne peut pas être traité à cette étape.');buttons.forEach(b=>{if(/^(approve|reject)/.test(b.dataset.action))b.disabled=true;});}
- buttons.forEach(b=>{if(!/^(approve|reject)/.test(b.dataset.action))return;b.addEventListener('click',()=>{try{
-  const current=selected();if(!current||current.status!==expected)throw Error('Le statut du dossier a changé.'); const approve=b.dataset.action.startsWith('approve'); const comment=$(page==='dean'?'n2Reason':'n3Comment').value.trim();if(!approve&&!comment)throw Error('Veuillez indiquer le motif du refus.');
-  let status,changes;if(page==='dean'){status=approve?'n3_pending':'n2_rejected';changes={n2Comment:comment};}else{status=approve?'n3_approved':'n3_rejected';changes={n3Comment:comment};if(approve){const budget=$('allocatedBudget').value;const code=$('budgetCode').value.trim();if(budget===''||!Number.isFinite(Number(budget))||Number(budget)<0||!$('allocatedBudget').checkValidity()||!code)throw Error('Veuillez saisir un budget valide et un code budgétaire.');Object.assign(changes,{allocatedBudget:budget,budgetCode:code});}}
-  update(current,{...changes,status,history:addHistory(current,status,comment)});go('validation.html',current.id);
- }catch(err){message(err.message);}});});
-}
-const routes={showDashboard:'organizer.html',showEventPage:'create-event.html',showValidationPage:'validation.html',showN2Page:'dean.html',showN3Page:'rector.html'};
-document.querySelectorAll('[data-action]').forEach(el=>{const action=el.dataset.action;if(routes[action])el.addEventListener('click',()=>go(routes[action],action==='showDashboard'?null:selected()?.id));});
-if(page==='organizer')renderList();else if(page==='create-event')initForm();else initWorkflow();
+
+(async function () {
+
+    const $ = id => document.getElementById(id);
+
+    const page = document.body.dataset.page;
+
+    let eventId = new URLSearchParams(
+        location.search
+    ).get('id');
+
+    let user;
+    let busy = false;
+
+    const types = {
+        international_conference: 'Conférence internationale',
+        national_conference: 'Conférence nationale',
+        international_colloquium: 'Colloque international',
+        national_colloquium: 'Colloque national',
+        thematic_school: 'École thématique',
+        study_day: "Journée d'étude",
+        seminar: 'Séminaire',
+        workshop: 'Atelier',
+        doctoral_day: 'Journée doctorale',
+        round_table: 'Table ronde'
+    };
+
+    const labels = {
+        draft: 'Brouillon',
+        pending_N1: 'En attente de validation N1',
+        pending_N4: 'En attente de validation N4',
+        pending_N2: 'En attente de validation N2',
+        pending_N3: 'En attente de validation N3',
+        rejected: 'Dossier refusé',
+        published: 'Publié',
+        completed: 'Terminé'
+    };
+
+    const roles = {
+        organizer: 'Organisateur',
+        department: 'Chef de département',
+        lab_director: 'Directeur de laboratoire',
+        dean: 'Doyen',
+        rectorat: 'Rectorat'
+    };
+
+    const levels = {
+        department: 'N1',
+        lab_director: 'N4',
+        dean: 'N2',
+        rectorat: 'N3'
+    };
+
+    const scopes = {
+        local: 'Locale',
+        national: 'Nationale',
+        international: 'Internationale'
+    };
+
+    const formats = {
+        in_person: 'Présentiel',
+        hybrid: 'Hybride',
+        online: 'En ligne'
+    };
+
+    const minimumDays = {
+        local: 30,
+        national: 60,
+        international: 90
+    };
+
+    const typeScopes = {
+        international_conference: ['international'],
+        national_conference: ['national'],
+        international_colloquium: ['international'],
+        national_colloquium: ['national'],
+        thematic_school: ['national', 'international'],
+        study_day: ['local'],
+        seminar: ['local'],
+        workshop: ['local'],
+        doctoral_day: ['local'],
+        round_table: ['local']
+    };
+
+    const fields = {
+        eventType: 'type',
+        eventScope: 'scope',
+        eventFormat: 'format',
+        eventTitle: 'title',
+        startDate: 'start_date',
+        endDate: 'end_date',
+        location: 'location',
+        objectives: 'objectives',
+        budget: 'budget_forecast',
+        capacity: 'capacity',
+        callOpensOn: 'call_opens_on',
+        callDeadline: 'call_deadline',
+        reviewDeadline: 'review_deadline',
+        authorRegistrationDeadline:
+            'author_registration_deadline',
+        program: 'program'
+    };
+
+
+    // =========================================
+    // COMMON HELPERS
+    // =========================================
+
+    function element(tag, className, value) {
+        const el = document.createElement(tag);
+
+        if (className) {
+            el.className = className;
+        }
+
+        if (value !== undefined && value !== null) {
+            el.textContent = value;
+        }
+
+        return el;
+    }
+
+    function text(id, value) {
+        if ($(id)) {
+            $(id).textContent = value ?? '—';
+        }
+    }
+
+    function message(value) {
+        let el = $('pageMessage') || $('draftStatus');
+
+        if (!el) {
+            el = element('p');
+            el.id = 'pageMessage';
+            el.setAttribute('role', 'status');
+
+            document.querySelector('main')?.prepend(el);
+        }
+
+        el.textContent = value;
+    }
+
+    function money(value) {
+        if (value == null || value === '') {
+            return '—';
+        }
+
+        return Number(value).toLocaleString('fr-DZ') + ' DA';
+    }
+
+    function date(value) {
+        return value
+            ? value.split('-').reverse().join('/')
+            : '—';
+    }
+
+    function dates(event) {
+        return date(event.start_date) +
+            ' → ' +
+            date(event.end_date);
+    }
+
+    function today() {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+            timeZone: 'Africa/Algiers',
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+        }).formatToParts(new Date());
+
+        const values = Object.fromEntries(
+            parts.map(p => [p.type, p.value])
+        );
+
+        return `${values.year}-${values.month}-${values.day}`;
+    }
+
+    function daysBetween(start, end) {
+        return Math.round(
+            (
+                Date.parse(end + 'T00:00:00Z') -
+                Date.parse(start + 'T00:00:00Z')
+            ) / 86400000
+        );
+    }
+
+    function dashboard() {
+        if (user.role === 'dean') {
+            return 'dean.html';
+        }
+
+        if (user.role === 'rectorat') {
+            return 'rector.html';
+        }
+
+        return 'organizer.html';
+    }
+
+    function go(file, id = null) {
+        location.href = file +
+            (id ? '?id=' + encodeURIComponent(id) : '');
+    }
+
+    function makeLink(file, id, label) {
+        const a = element('a', 'propose-btn', label);
+
+        a.href = file +
+            (id ? '?id=' + encodeURIComponent(id) : '');
+
+        return a;
+    }
+
+    async function loadAuth() {
+        if (typeof window.apiFetch === 'function') {
+            return;
+        }
+
+        await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+
+            script.src = '/shared/auth.js';
+            script.onload = resolve;
+
+            script.onerror = () => reject(
+                new Error(
+                    "Chargement de l'authentification impossible."
+                )
+            );
+
+            document.head.appendChild(script);
+        });
+    }
+
+    async function getDossier() {
+        return apiFetch(
+            '/api/events/' + encodeURIComponent(eventId)
+        );
+    }
+
+    function warningMessages(dossier) {
+        return [
+            ...(dossier.warnings?.calendar || []).map(period =>
+                `Calendrier universitaire : ${period.label} (${date(period.starts_on)} – ${date(period.ends_on)}).`
+            ),
+            ...(dossier.warnings?.overlaps || []).map(event =>
+                `Chevauchement dans la même faculté : ${event.title} (${dates(event)}).`
+            )
+        ];
+    }
+
+
+    // =========================================
+    // HEADER AND FOOTER
+    // =========================================
+
+    function updateHeader() {
+
+        document.querySelectorAll('.demo-notice')
+            .forEach(el => el.remove());
+
+        document.querySelectorAll('.profile-name')
+            .forEach(el => {
+                el.textContent =
+                    user.full_name || user.email;
+            });
+
+        document.querySelectorAll('.profile-role')
+            .forEach(el => {
+                el.textContent =
+                    roles[user.role] || user.role;
+            });
+
+        document.querySelectorAll('.dashboard-logo')
+            .forEach(logo => {
+
+                if (logo.querySelector('img')) return;
+
+                const image = document.createElement('img');
+
+                image.src =
+                    '/shared/images/university-logo.png';
+
+                image.alt = 'UBMA';
+                image.width = 40;
+                image.height = 40;
+                image.style.objectFit = 'contain';
+
+                image.addEventListener('load', () => {
+                    logo.replaceChildren(image);
+                });
+
+            });
+
+        if (!document.querySelector('.site-footer')) {
+
+            const footer = element('footer', 'site-footer');
+
+            footer.append(
+                element(
+                    'p',
+                    '',
+                    '© 2026 Université Badji Mokhtar - Annaba'
+                ),
+                element(
+                    'p',
+                    '',
+                    'Plateforme de gestion des manifestations scientifiques'
+                )
+            );
+
+            const main = document.querySelector('main');
+
+            if (main) {
+                main.appendChild(footer);
+            } else {
+                document.body.appendChild(footer);
+            }
+        }
+    }
+
+
+    // =========================================
+    // EVENT CARDS
+    // =========================================
+
+    function eventCard(event, actionLabel, target) {
+
+        const card = element('article', 'event-card');
+        const info = element('div');
+
+        info.append(
+            element('h3', 'event-title', event.title),
+            element(
+                'p',
+                'status',
+                labels[event.status] || event.status
+            ),
+            element(
+                'p',
+                'event-info',
+                types[event.type] || event.type
+            ),
+            element(
+                'p',
+                'event-info',
+                event.entity || '—'
+            ),
+            element(
+                'p',
+                'event-info',
+                dates(event) + ' · ' + (event.location || '—')
+            ),
+            element(
+                'p',
+                'event-info',
+                'Budget prévisionnel : ' +
+                money(event.budget_forecast)
+            )
+        );
+
+        card.append(
+            info,
+            makeLink(target, event.id, actionLabel)
+        );
+
+        return card;
+    }
+
+
+    // =========================================
+    // ORGANIZER DASHBOARD
+    // =========================================
+
+    async function renderList() {
+
+        const items = await apiFetch('/api/events');
+
+        const ownEvents = items.filter(
+            event => event.organizer_id === user.id
+        );
+
+        text('totalCount', ownEvents.length);
+
+        text(
+            'approvedCount',
+            ownEvents.filter(e =>
+                ['published', 'completed'].includes(e.status)
+            ).length
+        );
+
+        text(
+            'pendingCount',
+            ownEvents.filter(e =>
+                e.status.startsWith('pending_')
+            ).length
+        );
+
+        const list = $('eventList');
+
+        if (!list) return;
+
+        list.replaceChildren();
+
+        if (!ownEvents.length) {
+            list.appendChild(
+                element(
+                    'p',
+                    '',
+                    'Aucun événement. Créez votre première proposition.'
+                )
+            );
+        }
+
+        for (const event of ownEvents) {
+
+            const editable = [
+                'draft',
+                'rejected'
+            ].includes(event.status);
+
+            list.appendChild(
+                eventCard(
+                    event,
+                    editable ? 'Modifier' : 'Suivre le dossier',
+                    editable
+                        ? 'create-event.html'
+                        : 'validation.html'
+                )
+            );
+        }
+
+        if (levels[user.role]) {
+            renderQueue(items, list.parentElement);
+        }
+    }
+
+
+    // =========================================
+    // EVENT CREATION FORM
+    // =========================================
+
+    function updateScopes(preferred = null) {
+
+        const type = $('eventType').value;
+        const select = $('eventScope');
+        const allowed = typeScopes[type] || [];
+        if (preferred !== null) {
+            select.value = preferred;
+        } else if (!select.value && allowed.length === 1) {
+            select.value = allowed[0];
+        }
+
+        updateMinimumDelay();
+        validateScope();
+    }
+
+    function validateScope() {
+        const select = $('eventScope');
+        const allowed = typeScopes[$('eventType').value];
+        const incompatible = Boolean(select.value && allowed && !allowed.includes(select.value));
+        select.setCustomValidity(incompatible
+            ? 'Portée compatible avec ce type : ' + allowed.map(scope => scopes[scope]).join(', ') + '.'
+            : '');
+        return validate(select, false);
+    }
+
+    function updateMinimumDelay() {
+
+        const scope = $('eventScope').value;
+        const days = minimumDays[scope];
+
+        text(
+            'minimumDelay',
+            Number.isInteger(days)
+                ? `Délai minimum de dépôt : ${days} jours.`
+                : 'Sélectionnez la portée.'
+        );
+    }
+
+    function validate(field, required = field.required) {
+
+        let error = '';
+
+        if (required && !field.value.trim()) {
+            error = 'Ce champ est obligatoire.';
+        } else if (
+            field.value &&
+            !field.checkValidity()
+        ) {
+            error = field.validity.customError ? field.validationMessage : 'Valeur invalide.';
+        }
+
+        if (
+            field.id === 'endDate' &&
+            field.value &&
+            $('startDate').value &&
+            field.value < $('startDate').value
+        ) {
+            error = 'Date de fin invalide.';
+        }
+
+        field.classList.toggle('invalid', Boolean(error));
+
+        field.classList.toggle('valid', !error);
+
+        field.setAttribute(
+            'aria-invalid',
+            String(Boolean(error))
+        );
+
+        const feedback = $(field.id + 'Message');
+
+        if (feedback) {
+            feedback.textContent = error;
+        }
+
+        return !error;
+    }
+
+    async function initForm() {
+
+        const form = $('eventForm');
+
+        if (!form) return;
+
+        $('organizer').value =
+            user.full_name || user.email;
+
+        $('entity').value =
+            'Attribuée automatiquement selon votre compte';
+
+        const typeSelect = $('eventType');
+        const [reference, rooms] = await Promise.allSettled([
+            apiFetch('/api/events/reference'),
+            apiFetch('/api/events/rooms' + (eventId ? '?event_id=' + encodeURIComponent(eventId) : ''))
+        ]);
+        if (rooms.status === 'fulfilled' && Array.isArray(rooms.value)) {
+            $('eventRooms').replaceChildren(...rooms.value.map(room => new Option(room.name)));
+        }
+        if (reference.status === 'fulfilled' && reference.value) {
+            Object.assign(minimumDays, reference.value.minimum_days);
+            if (reference.value.types?.length) {
+                typeSelect.replaceChildren(new Option('Sélectionnez un type', ''));
+                for (const { code, label, scopes: allowed } of reference.value.types) {
+                    types[code] = label;
+                    typeScopes[code] = allowed;
+                    typeSelect.add(new Option(label, code));
+                }
+            }
+        }
+
+        const budgetItems = $('budgetItems');
+        const addBudgetButton = $('addBudgetItem');
+        function updateBudget() {
+            const amounts = [...budgetItems.querySelectorAll('[name="budget-amount"]')];
+            $('budget').readOnly = amounts.length > 0;
+            addBudgetButton.disabled = amounts.length >= 50;
+            if (amounts.length) {
+                $('budget').value = (amounts.reduce((sum, input) =>
+                    sum + Math.round(Number(input.value) * 100), 0) / 100).toFixed(2);
+            }
+        }
+        function addBudgetItem(item = {}) {
+            const row = element('div', 'budget-item-row');
+            const label = element('label', '', 'Poste');
+            const amountLabel = element('label', '', 'Montant (DA)');
+            const name = element('input');
+            const amount = element('input');
+            const remove = element('button', 'btn-secondary budget-remove', 'Retirer le poste');
+            name.name = 'budget-label';
+            name.maxLength = 150;
+            name.required = true;
+            name.value = item.label || '';
+            amount.name = 'budget-amount';
+            amount.type = 'number';
+            amount.min = '0';
+            amount.max = '999999999';
+            amount.step = '0.01';
+            amount.required = true;
+            amount.value = item.amount ?? '';
+            amount.addEventListener('input', updateBudget);
+            remove.type = 'button';
+            remove.addEventListener('click', () => { row.remove(); updateBudget(); });
+            label.append(name);
+            amountLabel.append(amount);
+            row.append(label, amountLabel, remove);
+            budgetItems.append(row);
+            updateBudget();
+        }
+        addBudgetButton.addEventListener('click', () => addBudgetItem());
+
+        if (eventId) {
+
+            const dossier = await getDossier();
+            const event = dossier.event;
+
+            if (
+                event.organizer_id !== user.id ||
+                !['draft', 'rejected'].includes(event.status)
+            ) {
+                throw new Error(
+                    'Ce dossier ne peut pas être modifié.'
+                );
+            }
+
+            for (const [id, key] of Object.entries(fields)) {
+
+                if (!$(id) || id === 'eventScope') continue;
+
+                $(id).value = event[key] ?? '';
+            }
+
+            $('entity').value = event.entity || '';
+            for (const item of event.budget_items || []) addBudgetItem(item);
+
+            updateScopes(event.scope);
+
+            text(
+                'draftStatus',
+                labels[event.status]
+            );
+
+        } else {
+
+            updateScopes();
+
+        }
+
+        typeSelect.addEventListener('change', () => {
+            updateScopes();
+        });
+
+        $('eventScope').addEventListener('change', () => {
+            updateMinimumDelay();
+            validateScope();
+        });
+
+        for (const id of Object.keys(fields)) {
+
+            if (!$(id) || id === 'eventScope') continue;
+
+            $(id).addEventListener('input', () => {
+                validate($(id));
+            });
+        }
+
+        async function persist(submit) {
+
+            if (busy) return;
+
+            const requiredForDraft = [
+                'eventType',
+                'eventScope',
+                'eventFormat',
+                'eventTitle',
+                'startDate',
+                'endDate',
+                'location'
+            ];
+
+            const valid = Object.keys(fields)
+                .map(id => validate(
+                    $(id),
+                    submit
+                        ? $(id).required
+                        : requiredForDraft.includes(id)
+                ))
+                .every(Boolean);
+
+            if (!valid) {
+
+                message('Veuillez vérifier les champs.');
+
+                form.querySelector('.invalid')?.focus();
+
+                return;
+            }
+
+            const start = $('startDate').value;
+            const end = $('endDate').value;
+            const call = $('callDeadline').value;
+            const callOpens = $('callOpensOn').value;
+            const review = $('reviewDeadline').value;
+
+            const authorDeadline =
+                $('authorRegistrationDeadline').value;
+
+            const scope = $('eventScope').value;
+
+            if (end < start) {
+                message('La date de fin est invalide.');
+                return;
+            }
+
+            if (
+                (call && call > start) ||
+                (callOpens && (callOpens > start || (call && callOpens > call))) ||
+                (review && review > start) ||
+                (call && review && review < call) ||
+                (authorDeadline && authorDeadline >= start) ||
+                (
+                    review &&
+                    authorDeadline &&
+                    authorDeadline < review
+                )
+            ) {
+                message('Les dates limites sont invalides.');
+                return;
+            }
+
+            if (
+                submit &&
+                daysBetween(today(), start) < minimumDays[scope]
+            ) {
+                message(
+                    'Délai minimum de dépôt : ' +
+                    minimumDays[scope] +
+                    ' jours.'
+                );
+
+                return;
+            }
+
+            const payload = {};
+
+            for (const [id, key] of Object.entries(fields)) {
+                payload[key] = $(id).value.trim() || null;
+            }
+            const budgetEntries = [...budgetItems.children];
+            if (budgetEntries.some(row => [...row.querySelectorAll('input')].some(input => !input.reportValidity()))) {
+                return;
+            }
+            payload.budget_items = budgetEntries.map(row => ({
+                label: row.querySelector('[name="budget-label"]').value.trim(),
+                amount: Number(row.querySelector('[name="budget-amount"]').value)
+            }));
+
+            for (const key of [
+                'budget_forecast',
+                'capacity'
+            ]) {
+                if (payload[key] !== null) {
+                    payload[key] = Number(payload[key]);
+                }
+            }
+
+            busy = true;
+
+            const buttons = form.querySelectorAll('button');
+
+            buttons.forEach(b => b.disabled = true);
+
+            try {
+
+                const result = await apiFetch(
+                    eventId
+                        ? '/api/events/' +
+                          encodeURIComponent(eventId)
+                        : '/api/events',
+                    {
+                        method: eventId ? 'PUT' : 'POST',
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                eventId = result.id;
+
+                history.replaceState(
+                    null,
+                    '',
+                    'create-event.html?id=' +
+                    encodeURIComponent(eventId)
+                );
+
+                text('draftStatus', 'Brouillon enregistré');
+
+                if (submit) {
+
+                    await apiFetch(
+                        '/api/events/' +
+                        encodeURIComponent(eventId) +
+                        '/submit',
+                        { method: 'POST' }
+                    );
+
+                    go('validation.html', eventId);
+
+                } else {
+
+                    const dossier = await getDossier();
+                    message(['Brouillon enregistré.', ...warningMessages(dossier)].join(' '));
+                    $('entity').value =
+                        dossier.event.entity || '';
+                }
+
+            } catch (error) {
+
+                message(error.message);
+
+            } finally {
+
+                busy = false;
+
+                buttons.forEach(b => b.disabled = false);
+            }
+        }
+
+        document.querySelector('[data-action="saveDraft"]')
+            .addEventListener('click', () => persist(false));
+
+        form.addEventListener('submit', event => {
+            event.preventDefault();
+            persist(true);
+        });
+    }
+
+
+    // =========================================
+    // VALIDATOR DASHBOARD
+    // =========================================
+
+    async function renderQueue(items = null, parent = null) {
+
+        const level = levels[user.role];
+
+        if (!level) return;
+
+        const container =
+            parent ||
+            document.querySelector('.workflow-body') ||
+            document.querySelector('main');
+
+        if (!container) return;
+
+        const queue = element(
+            'section',
+            'dossier-card request-queue'
+        );
+
+        queue.setAttribute('aria-live', 'polite');
+
+        queue.textContent = 'Chargement des dossiers…';
+
+        const footer = container.querySelector('.site-footer');
+
+        if (footer && footer.parentElement === container) {
+            container.insertBefore(queue, footer);
+        } else {
+            container.appendChild(queue);
+        }
+
+        try {
+
+            const events = items || await apiFetch('/api/events');
+
+            const pending = events.filter(
+                event => event.status === 'pending_' + level
+            );
+
+            queue.replaceChildren();
+
+            queue.append(
+                element(
+                    'h2',
+                    '',
+                    `Dossiers en attente — ${level} (${pending.length})`
+                ),
+                makeLink(
+                    'create-event.html',
+                    null,
+                    'Nouvelle manifestation'
+                )
+            );
+
+            if (!pending.length) {
+
+                queue.appendChild(
+                    element(
+                        'p',
+                        'queue-empty',
+                        'Aucune demande en attente de validation.'
+                    )
+                );
+            }
+
+            for (const event of pending) {
+
+                queue.appendChild(
+                    eventCard(
+                        event,
+                        'Examiner le dossier',
+                        'validation.html'
+                    )
+                );
+            }
+
+        } catch (error) {
+
+            queue.textContent = error.message;
+        }
+    }
+
+
+    // =========================================
+    // EVENT DOSSIER
+    // =========================================
+
+    function dossierRow(container, label, value) {
+
+        const row = element('div', 'dossier-row');
+
+        row.append(
+            element('span', 'dossier-label', label),
+            element('span', 'dossier-value', value ?? '—')
+        );
+
+        container.appendChild(row);
+    }
+
+    function renderDossier(dossier) {
+
+        const event = dossier.event;
+
+        text('validationEventTitle', event.title);
+        text('validationEventDate', dates(event));
+
+        text(
+            'validationEventBudget',
+            money(event.budget_forecast)
+        );
+
+        text(
+            'organizerWorkflowStatus',
+            labels[event.status]
+        );
+
+        const container =
+            document.querySelector('.workflow-body') ||
+            document.querySelector('main');
+
+        if (!container) return;
+
+        const card = element('section', 'dossier-card');
+
+        card.appendChild(
+            element('h2', '', 'Dossier de manifestation')
+        );
+
+        const values = [
+            ['Titre', event.title],
+            ['Type', types[event.type] || event.type],
+            ['Portée', scopes[event.scope]],
+            ['Format', formats[event.format]],
+            ['Entité organisatrice', event.entity],
+            ['Dates', dates(event)],
+            ['Lieu', event.location],
+            ['Objectifs', event.objectives],
+            ['Budget prévisionnel', money(event.budget_forecast)],
+            ['Capacité', event.capacity],
+            ['Ouverture de l’appel', date(event.call_opens_on)],
+            ['Soumission', date(event.call_deadline)],
+            ['Évaluation', date(event.review_deadline)],
+            [
+                'Inscription des auteurs',
+                date(event.author_registration_deadline)
+            ],
+            ['Programme', event.program],
+            ['Statut', labels[event.status]]
+        ];
+
+        for (const [label, value] of values) {
+            dossierRow(card, label, value);
+        }
+        for (const item of event.budget_items || []) {
+            dossierRow(card, item.label, money(item.amount));
+        }
+        for (const warning of warningMessages(dossier)) {
+            dossierRow(card, 'Avertissement', warning);
+        }
+
+        const footer = container.querySelector('.site-footer');
+
+        if (footer && footer.parentElement === container) {
+            container.insertBefore(card, footer);
+        } else {
+            container.appendChild(card);
+        }
+
+        return card;
+    }
+
+
+    // =========================================
+    // VALIDATION TRACKING
+    // =========================================
+
+    function renderTracking(dossier, container) {
+
+        const event = dossier.event;
+
+        const validations = dossier.validations || [];
+
+        const order = ['N1', 'N4', 'N2', 'N3'];
+
+        const sorted = [...validations].sort(
+            (a, b) =>
+                order.indexOf(a.level) -
+                order.indexOf(b.level)
+        );
+
+        document.querySelectorAll('.stepper')
+            .forEach(el => el.hidden = true);
+
+        document.querySelectorAll(
+            '[data-action="showN2Page"], ' +
+            '[data-action="showN3Page"]'
+        ).forEach(el => el.remove());
+
+        const tracking = element('section', 'dossier-card');
+
+        tracking.appendChild(
+            element('h2', '', 'Circuit de validation')
+        );
+
+        if (!sorted.length) {
+
+            tracking.appendChild(
+                element(
+                    'p',
+                    '',
+                    'Le dossier ne possède pas encore de circuit.'
+                )
+            );
+        }
+
+        for (const validation of sorted) {
+
+            let status = 'À venir';
+
+            if (validation.decision === 'approved') {
+                status = '✓ Validé';
+            } else if (validation.decision === 'rejected') {
+                status = '✕ Refusé';
+            } else if (
+                event.status === 'pending_' + validation.level
+            ) {
+                status = 'En attente';
+            }
+
+            dossierRow(
+                tracking,
+                validation.level,
+                status
+            );
+
+            if (validation.opinion) {
+
+                tracking.appendChild(
+                    element(
+                        'p',
+                        'event-info',
+                        validation.opinion
+                    )
+                );
+            }
+        }
+
+        const final = sorted.find(
+            validation =>
+                validation.decision === 'approved' &&
+                validation.budget_code
+        );
+
+        if (final) {
+
+            dossierRow(
+                tracking,
+                'Budget alloué',
+                money(final.resources_allocated)
+            );
+
+            dossierRow(
+                tracking,
+                'Code budgétaire',
+                final.budget_code
+            );
+        }
+
+        tracking.appendChild(
+            element('h3', '', 'Historique des validations')
+        );
+
+        const historyList = element('ul');
+
+        for (const item of dossier.history || []) {
+
+            historyList.appendChild(
+                element(
+                    'li',
+                    '',
+                    new Date(item.created_at)
+                        .toLocaleString('fr-DZ', {
+                            timeZone: 'Africa/Algiers'
+                        }) +
+                    ' — ' +
+                    (labels[item.new_status] || item.new_status) +
+                    (item.comment ? ' : ' + item.comment : '')
+                )
+            );
+        }
+
+        tracking.appendChild(historyList);
+
+        const edit = document.querySelector(
+            '[data-action="showEventPage"]'
+        );
+
+        if (edit) {
+
+            edit.hidden =
+                event.organizer_id !== user.id ||
+                !['draft', 'rejected'].includes(event.status);
+        }
+
+        if (event.status === 'published') {
+
+            const link = element(
+                'a',
+                'propose-btn',
+                'Consulter la manifestation publique'
+            );
+
+            link.href =
+                '/submissions/event-details.html?id=' +
+                encodeURIComponent(event.id);
+
+            tracking.appendChild(link);
+        }
+
+        container.appendChild(tracking);
+    }
+
+
+    // =========================================
+    // N1 / N4 / N2 / N3 DECISIONS
+    // =========================================
+
+    function initDecision(dossier, container) {
+
+        const level = levels[user.role];
+
+        const event = dossier.event;
+
+        if (!level || event.status !== 'pending_' + level) {
+            return;
+        }
+
+        const order = ['N1', 'N4', 'N2', 'N3'];
+
+        const validations = [...(dossier.validations || [])]
+            .sort(
+                (a, b) =>
+                    order.indexOf(a.level) -
+                    order.indexOf(b.level)
+            );
+
+        const finalLevel =
+            validations[validations.length - 1]?.level;
+
+        const isFinal = finalLevel === level;
+
+        const panel = element('section', 'decision-card');
+
+        panel.appendChild(
+            element('h2', '', 'Décision ' + level)
+        );
+
+        const opinionLabel = element(
+            'label',
+            '',
+            'Avis motivé *'
+        );
+
+        opinionLabel.htmlFor = 'validationOpinion';
+
+        const opinion = document.createElement('textarea');
+
+        opinion.id = 'validationOpinion';
+        opinion.rows = 5;
+        opinion.required = true;
+
+        opinion.placeholder =
+            'Expliquez votre décision...';
+
+        panel.append(opinionLabel, opinion);
+
+        let budget = null;
+        let code = null;
+
+        if (isFinal) {
+
+            const budgetLabel = element(
+                'label',
+                '',
+                'Budget alloué (DA)'
+            );
+
+            budgetLabel.htmlFor = 'validationBudget';
+
+            budget = document.createElement('input');
+
+            budget.id = 'validationBudget';
+            budget.type = 'number';
+            budget.min = '0';
+            budget.step = '0.01';
+
+            budget.value = event.budget_forecast ?? '';
+
+            const codeLabel = element(
+                'label',
+                '',
+                'Code budgétaire'
+            );
+
+            codeLabel.htmlFor = 'validationBudgetCode';
+
+            code = document.createElement('input');
+
+            code.id = 'validationBudgetCode';
+            code.type = 'text';
+            code.placeholder = 'Ex. UBMA-2027-001';
+
+            panel.append(
+                budgetLabel,
+                budget,
+                codeLabel,
+                code
+            );
+        }
+
+        const actions = element('div', 'decision-buttons');
+
+        const approve = element(
+            'button',
+            'budget-button',
+            isFinal
+                ? '✓ Valider et publier'
+                : '✓ Approuver et transmettre'
+        );
+
+        const reject = element(
+            'button',
+            'reject-button',
+            '✕ Refuser le dossier'
+        );
+
+        approve.type = 'button';
+        reject.type = 'button';
+
+        const feedback = element('p');
+
+        feedback.setAttribute('role', 'status');
+
+        actions.append(approve, reject);
+
+        panel.append(actions, feedback);
+
+        container.appendChild(panel);
+
+        async function decide(approved) {
+
+            if (busy) return;
+
+            const reason = opinion.value.trim();
+
+            if (!reason) {
+
+                feedback.textContent =
+                    'Veuillez saisir un avis motivé.';
+
+                opinion.focus();
+
+                return;
+            }
+
+            const payload = {
+                decision: approved ? 'approved' : 'rejected',
+                opinion: reason
+            };
+
+            if (approved && isFinal) {
+
+                if (
+                    budget.value === '' ||
+                    !budget.checkValidity() ||
+                    !Number.isFinite(Number(budget.value)) ||
+                    Number(budget.value) < 0 ||
+                    !code.value.trim()
+                ) {
+
+                    feedback.textContent =
+                        'Budget et code budgétaire obligatoires.';
+
+                    return;
+                }
+
+                payload.resources_allocated =
+                    Number(budget.value);
+
+                payload.budget_code =
+                    code.value.trim();
+            }
+
+            busy = true;
+
+            approve.disabled = true;
+            reject.disabled = true;
+
+            try {
+
+                await apiFetch(
+                    '/api/events/' +
+                    encodeURIComponent(eventId) +
+                    '/validate',
+                    {
+                        method: 'POST',
+                        body: JSON.stringify(payload)
+                    }
+                );
+
+                go(dashboard());
+
+            } catch (error) {
+
+                feedback.textContent = error.message;
+
+            } finally {
+
+                busy = false;
+
+                approve.disabled = false;
+                reject.disabled = false;
+            }
+        }
+
+        approve.addEventListener(
+            'click',
+            () => decide(true)
+        );
+
+        reject.addEventListener(
+            'click',
+            () => decide(false)
+        );
+    }
+
+
+    // =========================================
+    // NAVIGATION
+    // =========================================
+
+    function initNavigation() {
+
+        document.querySelectorAll('[data-action]')
+            .forEach(button => {
+
+                const action = button.dataset.action;
+
+                if (
+                    action === 'showDashboard' ||
+                    action === 'showValidationPage'
+                ) {
+
+                    button.addEventListener('click', event => {
+
+                        event.preventDefault();
+
+                        go(dashboard());
+                    });
+                }
+
+                if (action === 'showEventPage') {
+
+                    button.addEventListener('click', event => {
+
+                        event.preventDefault();
+
+                        go('create-event.html', eventId);
+                    });
+                }
+            });
+
+        document.querySelectorAll(
+            '.sidebar a[href="organizer.html"]'
+        ).forEach(link => {
+            link.href = dashboard();
+        });
+    }
+
+
+    // =========================================
+    // APPLICATION INITIALIZATION
+    // =========================================
+
+    try {
+
+        document.querySelectorAll('.validation-main')
+            .forEach(panel => panel.hidden = true);
+
+        await loadAuth();
+
+        user = await requireAuth();
+
+        if (!user) return;
+
+        const allowedRoles = Object.keys(roles);
+
+        const permissions = {
+            organizer: allowedRoles,
+            'create-event': allowedRoles,
+            dean: ['dean'],
+            rector: ['rectorat'],
+            validation: allowedRoles
+        };
+
+        if (!permissions[page]?.includes(user.role)) {
+
+            document.body.textContent =
+                'Accès non autorisé.';
+
+            return;
+        }
+
+        updateHeader();
+        initNavigation();
+
+        if (page === 'organizer') {
+
+            await renderList();
+
+        } else if (page === 'create-event') {
+
+            await initForm();
+
+        } else if (
+            ['dean', 'rector'].includes(page) &&
+            !eventId
+        ) {
+
+            await renderQueue();
+
+        } else {
+
+            if (!eventId) {
+
+                go(dashboard());
+
+                return;
+            }
+
+            const dossier = await getDossier();
+
+            const container = renderDossier(dossier);
+
+            if (!container) {
+                throw new Error(
+                    'Impossible de charger le dossier.'
+                );
+            }
+
+            renderTracking(dossier, container);
+
+            initDecision(dossier, container);
+        }
+
+    } catch (error) {
+
+        console.error(error);
+
+        document.querySelectorAll(
+            'form input, form select, form textarea, form button'
+        ).forEach(el => el.disabled = true);
+
+        message(error.message);
+    }
+
+})();

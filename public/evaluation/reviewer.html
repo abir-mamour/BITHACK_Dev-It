@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Espace évaluateur | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/evaluation/evaluation.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/evaluation/evaluation.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body class="ubma-layout">
+
+    <!-- FIXED HEADER -->
+
+    <header id="navbar"
+            class="dashboard-header ubma-fixed-header">
+    </header>
+
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+        <!-- FIXED SIDEBAR -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="menu-title">
+                Espace évaluateur
+            </div>
+
+            <nav class="menu" aria-label="Navigation">
+
+                <a href="/evaluation/reviewer.html"
+                   class="menu-item active"
+                   aria-current="page">
+
+                    Tableau de bord
+
+                </a>
+
+                <a href="/evaluation/reviewer.html#committeeInvitations"
+                   class="menu-item">
+
+                    Mes invitations
+
+                </a>
+
+                <a href="/evaluation/reviewer.html#communications"
+                   class="menu-item">
+
+                    Mes communications
+
+                </a>
+
+                <a href="/evaluation/president.html"
+                   class="menu-item">
+
+                    Espace président
+
+                </a>
+
+                <a href="/submissions/index.html"
+                   class="menu-item">
+
+                    Manifestations publiques
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="evaluation-page ubma-dashboard-content"
+              hidden>
+
+            <!-- EVALUATOR HERO -->
+
+            <section class="evaluation-hero">
+
+                <div class="container">
+
+                    <div class="hero-content">
+
+                        <div>
+
+                            <span class="page-badge">
+
+                                COMITÉ SCIENTIFIQUE
+
+                            </span>
+
+                            <h1>Espace évaluateur</h1>
+
+                            <p>
+                                Consultez et évaluez les communications
+                                scientifiques qui vous sont attribuées.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVALUATOR DASHBOARD -->
+
+            <section class="evaluation-dashboard">
+
+                <div class="container">
+
+                    <!-- STATISTICS -->
+
+                    <div class="evaluation-stats">
+
+                        <div class="stat-card evaluation-stat">
+
+                            <strong class="evaluation-stat-number">
+                                0
+                            </strong>
+
+                            <span class="evaluation-stat-label">
+
+                                Communications attribuées
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card evaluation-stat">
+
+                            <strong class="evaluation-stat-number">
+                                0
+                            </strong>
+
+                            <span class="evaluation-stat-label">
+
+                                En attente
+
+                            </span>
+
+                        </div>
+
+
+                        <div class="stat-card evaluation-stat">
+
+                            <strong class="evaluation-stat-number">
+                                0
+                            </strong>
+
+                            <span class="evaluation-stat-label">
+
+                                Évaluations terminées
+
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMMUNICATION FILTERS -->
+
+                    <div class="evaluation-toolbar evaluation-filters"
+                         id="communications">
+
+                        <h2>Mes communications</h2>
+
+                        <div>
+
+                            <label for="statusFilter">
+                                Statut
+                            </label>
+
+                            <select id="statusFilter">
+
+                                <option value="all">
+                                    Toutes
+                                </option>
+
+                                <option value="pending">
+                                    En attente
+                                </option>
+
+                                <option value="accepted">
+                                    À évaluer
+                                </option>
+
+                                <option value="completed">
+                                    Évaluées
+                                </option>
+
+                                <option value="declined">
+                                    Déclinées
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- COMMITTEE INVITATIONS -->
+
+                    <section id="committeeInvitations"
+                             aria-live="polite">
+                    </section>
+
+
+                    <!-- DYNAMIC REVIEW ASSIGNMENTS -->
+
+                    <div id="submissionsList"
+                         class="submissions-list paper-list"
+                         aria-live="polite">
+                    </div>
+
+
+                    <!-- DOUBLE-BLIND REVIEW NOTICE -->
+
+                    <div class="blind-review-notice anonymity-notice">
+
+                        <div class="notice-icon">
+                            🔒
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Évaluation en double aveugle
+                            </h3>
+
+                            <p>
+                                L'identité des auteurs et leurs
+                                affiliations ne sont pas affichées
+                                dans cet espace.
+
+                                Évaluez uniquement la qualité
+                                scientifique des communications.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+            <footer class="site-footer">
+
+                <p>
+                    © 2026 Université Badji Mokhtar - Annaba
+                </p>
+
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

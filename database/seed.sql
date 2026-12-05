@@ -73,6 +73,7 @@ BEGIN
     -- 1. Scientific conference
     INSERT INTO events (
         type,
+        scope,
         title,
         organizer_id,
         entity,
@@ -90,6 +91,7 @@ BEGIN
     )
     VALUES (
         'international_conference',
+        'international',
         'Conférence Internationale sur les Technologies Intelligentes et Appliquées',
         v_organizer,
         'Faculté des Sciences de la Technologie',
@@ -321,6 +323,7 @@ BEGIN
             full_name,
             email,
             category_id,
+            amount_due,
             payment_status,
             transaction_ref,
             attended
@@ -334,6 +337,7 @@ BEGIN
             END,
             'participant' || i || '@example.com',
             v_category,
+            v_price,
             v_status,
             CASE
                 WHEN v_status = 'paid'

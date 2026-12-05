@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Créer un compte</title>
+    <link rel="stylesheet" href="/shared/style.css">
+    <script defer src="/shared/auth.js"></script>
+    <script defer src="/shared/signup.js"></script>
+</head>
+<body>
+    <main class="utility-page">
+        <h1>Créer un compte externe</h1>
+        <form id="signup-form">
+            <p><label>Nom complet <input name="full_name" maxlength="150" autocomplete="name" required></label></p>
+            <p><label>Adresse e-mail <input name="email" type="email" maxlength="254" autocomplete="email" required></label></p>
+            <p><label>Mot de passe <input name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></label></p>
+            <button type="submit">Créer mon compte</button>
+        </form>
+        <p id="signup-status" role="status"></p>
+        <a id="signup-login" href="/shared/login.html">Connexion</a>
+    </main>
+</body>
+</html>

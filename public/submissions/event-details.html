@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Manifestation scientifique | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/submissions/submissions.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/submissions/public-events.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body class="ubma-layout">
+
+    <!-- FIXED PUBLIC HEADER -->
+
+    <header id="navbar"
+            class="dashboard-header ubma-fixed-header">
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="event-details-page">
+
+        <a href="/submissions/index.html"
+           class="back-link">
+
+            ← Retour aux événements
+
+        </a>
+
+
+        <!-- SYSTEM MESSAGES -->
+
+        <p id="eventDetailsMessage"
+           role="status"
+           aria-live="polite">
+
+            Chargement de la manifestation...
+
+        </p>
+
+
+        <div id="eventDetailsContent" hidden>
+
+            <!-- EVENT HERO -->
+
+            <section class="event-hero">
+
+                <span class="event-type"
+                      id="eventType">
+                </span>
+
+                <h1 id="eventTitle"></h1>
+
+                <div class="event-meta">
+
+                    <span id="eventDates"></span>
+
+                    <span id="eventLocation"></span>
+
+                </div>
+
+                <div class="event-status"
+                     id="eventCallStatus">
+                </div>
+
+
+                <div class="event-actions">
+
+                    <a id="submitCommunication"
+                       class="btn-primary"
+                       hidden>
+
+                        Soumettre une communication
+
+                    </a>
+
+                    <a id="registerEvent"
+                       class="btn-secondary"
+                       hidden>
+
+                        S'inscrire à la manifestation
+
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- EVENT PRESENTATION -->
+
+            <section class="event-section">
+
+                <h2>Présentation de l'événement</h2>
+
+                <p id="eventObjectives"></p>
+
+            </section>
+
+
+            <!-- GENERAL INFORMATION -->
+
+            <section class="event-section">
+
+                <h2>Informations générales</h2>
+
+                <div class="information-grid">
+
+                    <div class="information-card">
+
+                        <span>Institution</span>
+
+                        <strong id="eventEntity"></strong>
+
+                    </div>
+
+
+                    <div class="information-card">
+
+                        <span>Date</span>
+
+                        <strong id="eventDateInfo"></strong>
+
+                    </div>
+
+
+                    <div class="information-card">
+
+                        <span>Lieu</span>
+
+                        <strong id="eventLocationInfo"></strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SCIENTIFIC THEMES -->
+
+            <section class="event-section">
+
+                <h2>Thématiques scientifiques</h2>
+
+                <div class="themes-list"
+                     id="eventThemes">
+                </div>
+
+            </section>
+
+
+            <!-- IMPORTANT DATES -->
+
+            <section class="event-section">
+
+                <h2>Dates importantes</h2>
+
+                <div class="dates-list">
+
+                    <div class="date-item">
+
+                        <span>Date limite de soumission</span>
+
+                        <strong id="eventCallDeadline"></strong>
+
+                    </div>
+
+
+                    <div class="date-item">
+
+                        <span>Date limite d'évaluation</span>
+
+                        <strong id="eventReviewDeadline"></strong>
+
+                    </div>
+
+
+                    <div class="date-item">
+
+                        <span>Début de la manifestation</span>
+
+                        <strong id="eventStartDate"></strong>
+
+                    </div>
+
+
+                    <div class="date-item">
+
+                        <span>Fin de la manifestation</span>
+
+                        <strong id="eventEndDate"></strong>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SCIENTIFIC COMMITTEE -->
+
+            <section class="event-section">
+
+                <h2>Comité scientifique</h2>
+
+                <div id="eventPresident"></div>
+
+                <div class="committee-grid"
+                     id="eventCommittee">
+                </div>
+                <section id="eventOrganization" class="event-organization" hidden>
+                    <h3>Comité d’organisation</h3>
+                    <ul id="eventOrganizationMembers"></ul>
+                </section>
+
+            </section>
+
+
+            <!-- EVENT PROGRAM -->
+
+            <section class="event-section">
+
+                <h2>Programme</h2>
+
+                <div class="programme"
+                     id="eventProgram">
+                </div>
+                <div id="programDownloads" class="event-actions" hidden>
+                    <a id="downloadProgram" class="btn-secondary">Programme PDF</a>
+                    <a id="downloadAbstracts" class="btn-secondary">Livre des résumés PDF</a>
+                </div>
+
+            </section>
+
+
+            <!-- CALL FOR PAPERS -->
+
+            <section class="event-section">
+
+                <h2>Appel à communications</h2>
+
+                <h3>Instructions de soumission</h3>
+
+                <ul class="submission-instructions">
+
+                    <li>
+                        Fournir un titre et un résumé scientifique.
+                    </li>
+
+                    <li>
+                        Indiquer la thématique correspondante.
+                    </li>
+
+                    <li>
+                        Fournir entre 1 et 10 mots-clés.
+                    </li>
+
+                    <li>
+                        Renseigner les auteurs et leurs affiliations.
+                    </li>
+
+                    <li>
+                        Déposer un fichier PDF de 10 Mo maximum.
+                    </li>
+
+                    <li>
+                        Respecter les règles d'évaluation en double aveugle.
+                    </li>
+
+                </ul>
+
+
+                <div class="submission-deadline">
+
+                    <strong>
+                        Date limite de soumission :
+                    </strong>
+
+                    <span id="eventSubmissionDeadline"></span>
+
+                </div>
+
+            </section>
+
+            <section id="eventRegistration" class="event-section" hidden></section>
+
+        </div>
+
+    </main>
+
+
+    <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+    <footer class="site-footer"
+            style="width:100%; box-sizing:border-box; border-radius:0;">
+
+        <p>
+            © 2026 Université Badji Mokhtar - Annaba
+        </p>
+
+        <p>
+            Plateforme de gestion des manifestations scientifiques
+        </p>
+
+    </footer>
+
+</body>
+
+</html>

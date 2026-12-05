@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Espace président du comité | UBMA</title>
+
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/evaluation/evaluation.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/evaluation/evaluation.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+
+</head>
+
+<body class="ubma-layout">
+
+    <!-- FIXED HEADER -->
+
+    <header id="navbar"
+            class="dashboard-header ubma-fixed-header">
+    </header>
+
+
+    <div class="dashboard-body ubma-dashboard-shell">
+
+        <!-- FIXED SIDEBAR -->
+
+        <aside class="sidebar ubma-fixed-sidebar">
+
+            <div class="menu-title">
+                Espace président
+            </div>
+
+            <nav class="menu" aria-label="Navigation">
+
+                <a href="/evaluation/president.html"
+                   class="menu-item active"
+                   aria-current="page">
+
+                    Tableau de bord
+
+                </a>
+
+                <a href="/evaluation/president.html#committeeInvitations"
+                   class="menu-item">
+
+                    Mes invitations
+
+                </a>
+
+                <a href="/evaluation/president.html#communications"
+                   class="menu-item">
+
+                    Communications scientifiques
+
+                </a>
+
+                <a href="/evaluation/reviewer.html"
+                   class="menu-item">
+
+                    Espace évaluateur
+
+                </a>
+
+                <a href="/submissions/index.html"
+                   class="menu-item">
+
+                    Manifestations publiques
+
+                </a>
+
+            </nav>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="evaluation-page president-page ubma-dashboard-content"
+              hidden>
+
+            <!-- PRESIDENT HERO -->
+
+            <section class="evaluation-hero president-hero">
+
+                <div class="container">
+
+                    <div class="hero-content">
+
+                        <div>
+
+                            <span class="page-badge">
+
+                                COMITÉ SCIENTIFIQUE
+
+                            </span>
+
+                            <h1>Espace président du comité</h1>
+
+                            <p>
+                                Suivez les évaluations scientifiques,
+                                attribuez les communications et prenez
+                                les décisions finales.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRESIDENT DASHBOARD -->
+
+            <section class="president-dashboard">
+
+                <div class="container">
+
+                    <article class="event-summary-card paper-card">
+
+                        <h2>Gestion des évaluations</h2>
+
+                        <p>
+                            Consultez les communications des
+                            manifestations pour lesquelles vous
+                            êtes président du comité.
+                        </p>
+
+                    </article>
+
+
+                    <!-- COMMITTEE INVITATIONS -->
+
+                    <section id="committeeInvitations"
+                             aria-live="polite">
+                    </section>
+
+
+                    <!-- COMMUNICATION FILTERS -->
+
+                    <div class="evaluation-toolbar evaluation-filters"
+                         id="communications">
+
+                        <h2>Communications scientifiques</h2>
+
+                        <div>
+
+                            <label for="decisionFilter">
+
+                                Statut de la communication
+
+                            </label>
+
+                            <select id="decisionFilter">
+
+                                <option value="all">
+                                    Toutes
+                                </option>
+
+                                <option value="submitted">
+                                    Soumises
+                                </option>
+
+                                <option value="under_review">
+                                    En cours d'évaluation
+                                </option>
+
+                                <option value="accepted">
+                                    Acceptées
+                                </option>
+
+                                <option value="rejected">
+                                    Refusées
+                                </option>
+
+                                <option value="revision_required">
+                                    Révision demandée
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DYNAMIC SUBMISSIONS -->
+
+                    <div id="presidentSubmissions"
+                         class="president-submissions paper-list"
+                         aria-live="polite">
+                    </div>
+
+
+                    <!-- CONFIDENTIALITY NOTICE -->
+
+                    <div class="blind-review-notice anonymity-notice">
+
+                        <div class="notice-icon">
+                            🔒
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                Confidentialité des évaluations
+                            </h3>
+
+                            <p>
+                                Les commentaires confidentiels
+                                sont réservés au comité scientifique.
+                            </p>
+
+                            <p>
+                                Une décision finale ne peut être
+                                enregistrée qu'après réception
+                                des évaluations requises.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FULL-WIDTH RECTANGULAR FOOTER -->
+
+            <footer class="site-footer">
+
+                <p>
+                    © 2026 Université Badji Mokhtar - Annaba
+                </p>
+
+                <p>
+                    Plateforme de gestion des manifestations scientifiques
+                </p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Agenda scientifique | UBMA</title>
+    <link rel="stylesheet" href="/shared/style.css">
+    <link rel="stylesheet" href="/shared/layout.css">
+    <link rel="stylesheet" href="/shared/interface-final.css">
+    <link rel="stylesheet" href="/submissions/catalogue.css">
+    <script src="/shared/auth.js" defer></script>
+    <script src="/shared/navbar.js" defer></script>
+    <script src="/submissions/public-events.js" defer></script>
+    <script src="/shared/layout.js" defer></script>
+</head>
+<body class="ubma-layout catalogue">
+    <header id="navbar" class="dashboard-header ubma-fixed-header"></header>
+
+    <main>
+        <section class="catalogue-intro">
+            <div class="catalogue-shell">
+                <div>
+                    <h1>Agenda scientifique</h1>
+                    <p>Trouvez une manifestation, consultez les appels à communications et les conditions d’inscription.</p>
+                </div>
+                <a class="catalogue-account" href="/submissions/my-submissions.html">Mes soumissions <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+
+        <div class="catalogue-shell catalogue-content">
+            <section class="catalogue-filters" aria-label="Filtrer les manifestations">
+                <div class="catalogue-search">
+                    <label for="searchEvent">Rechercher</label>
+                    <input type="search" id="searchEvent" placeholder="Titre, faculté ou lieu">
+                </div>
+                <div>
+                    <label for="callFilter">Appel à communications</label>
+                    <select id="callFilter">
+                        <option value="all">Tous les statuts</option>
+                        <option value="open">Ouverts</option>
+                        <option value="closed">Fermés</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="facultyFilter">Faculté</label>
+                    <select id="facultyFilter"><option value="">Toutes</option></select>
+                </div>
+                <div>
+                    <label for="eventTypeFilter">Type</label>
+                    <select id="eventTypeFilter"><option value="">Tous</option></select>
+                </div>
+                <div>
+                    <label for="eventDateFilter">Date</label>
+                    <input id="eventDateFilter" type="date">
+                </div>
+            </section>
+
+            <section aria-labelledby="catalogue-heading">
+                <div class="catalogue-results">
+                    <h2 id="catalogue-heading">Manifestations publiées</h2>
+                    <p id="eventCount" role="status"></p>
+                </div>
+                <p id="eventsMessage" class="catalogue-message" role="status">Chargement des manifestations…</p>
+                <div id="publicEventsList" class="catalogue-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Université Badji Mokhtar – Annaba</p>
+    </footer>
+</body>
+</html>
