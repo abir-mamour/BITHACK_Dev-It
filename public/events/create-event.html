@@ -439,7 +439,6 @@
                             </h2>
 
                             <div id="budgetItems"></div>
-                            <button type="button" id="addBudgetItem" class="btn-secondary">Ajouter un poste budgétaire</button>
 
                             <div class="form-field">
 
@@ -457,10 +456,12 @@
 
                             </div>
 
-                            <p class="event-info">Le budget final sera affiché dans le suivi du dossier après validation.</p>
-
                         </section>
 
+                        <section class="form-section" aria-labelledby="finalBudgetTitle">
+                            <h2 id="finalBudgetTitle" class="form-section-title">Budget final</h2>
+                            <p class="event-info">En attente de validation. Le montant approuvé sera disponible dans le suivi du dossier.</p>
+                        </section>
 
                         <!-- CALL FOR PAPERS -->
 
@@ -555,7 +556,7 @@
 
                         <!-- MESSAGES -->
 
-                        <p id="pageMessage" role="status"></p>
+                        <p id="pageMessage" role="status">Chargement du formulaire…</p>
 
 
                         <!-- FORM ACTIONS -->
@@ -567,6 +568,7 @@
                                 class="btn-secondary"
                                 data-action="saveDraft"
                                 id="saveDraftBtn"
+                                disabled
                             >
                                 Enregistrer le brouillon
                             </button>
@@ -576,6 +578,7 @@
                                 class="btn-primary"
                                 data-action="submitEvent"
                                 id="submitEventBtn"
+                                disabled
                             >
                                 Soumettre pour validation
                             </button>

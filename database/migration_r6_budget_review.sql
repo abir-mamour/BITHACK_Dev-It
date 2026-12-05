@@ -2,7 +2,7 @@ BEGIN;
 
 -- The optimizer reads the submitted dossier. Historical figures stay within its
 -- organizing entity or faculty, even when the requester is a rector.
-CREATE OR REPLACE FUNCTION public.review_event_budget(p_event_id uuid)
+CREATE OR REPLACE FUNCTION public.review_event_budget_items(p_event_id uuid, p_budget_items jsonb)
 RETURNS jsonb
 LANGUAGE plpgsql STABLE SECURITY DEFINER SET search_path = ''
 AS $$
@@ -10,6 +10,7 @@ DECLARE
     v_event public.events%ROWTYPE;
     v_faculty uuid;
     v_entity uuid;
+    v_items jsonb;
 BEGIN
     SELECT * INTO v_event FROM public.events WHERE id = p_event_id;
     IF NOT FOUND OR v_event.status NOT IN ('pending_N2', 'pending_N3')
@@ -19,15 +20,16 @@ BEGIN
 
     SELECT id, faculty_id INTO v_entity, v_faculty
     FROM public.organizing_entities WHERE id = v_event.organizing_entity_id;
-    IF jsonb_typeof(v_event.budget_items) IS DISTINCT FROM 'array' THEN
+    v_items := coalesce(p_budget_items, v_event.budget_items);
+    IF jsonb_typeof(v_items) IS DISTINCT FROM 'array' THEN
         RAISE EXCEPTION 'Le dossier ne contient aucun budget détaillé.';
     END IF;
     IF v_event.format <> 'online' AND (v_event.capacity IS NULL OR v_event.capacity < 1) THEN
         RAISE EXCEPTION 'La capacité du dossier est nécessaire pour comparer les budgets.';
     END IF;
 
-    IF jsonb_array_length(v_event.budget_items) NOT BETWEEN 1 AND 50 OR EXISTS (
-        SELECT 1 FROM jsonb_array_elements(v_event.budget_items) item
+    IF jsonb_array_length(v_items) NOT BETWEEN 1 AND 50 OR EXISTS (
+        SELECT 1 FROM jsonb_array_elements(v_items) item
         WHERE jsonb_typeof(item->'label') IS DISTINCT FROM 'string'
           OR length(trim(item->>'label')) NOT BETWEEN 1 AND 150
           OR jsonb_typeof(item->'amount') IS DISTINCT FROM 'number'
@@ -36,7 +38,7 @@ BEGIN
         RAISE EXCEPTION 'Renseignez chaque poste budgétaire avant l’optimisation.';
     END IF;
     IF EXISTS (
-        SELECT 1 FROM jsonb_array_elements(v_event.budget_items) item
+        SELECT 1 FROM jsonb_array_elements(v_items) item
         WHERE (item->>'amount')::numeric NOT BETWEEN 0 AND 999999999
            OR round((item->>'amount')::numeric, 2) <> (item->>'amount')::numeric
     ) THEN
@@ -57,7 +59,7 @@ BEGIN
               AND (v_event.format = 'online' OR e.capacity BETWEEN v_event.capacity * 0.75 AND v_event.capacity * 1.25)
               AND jsonb_array_length(e.budget_items) > 0
         ), input AS (
-            SELECT value, ordinality AS item_number, NULL::uuid AS source_event FROM jsonb_array_elements(v_event.budget_items) WITH ORDINALITY
+            SELECT value, ordinality AS item_number, NULL::uuid AS source_event FROM jsonb_array_elements(v_items) WITH ORDINALITY
             UNION ALL
             SELECT item.value, NULL::bigint, h.id FROM history h
             CROSS JOIN LATERAL jsonb_array_elements(h.budget_items) AS item(value)
@@ -103,8 +105,17 @@ BEGIN
 END;
 $$;
 
+CREATE OR REPLACE FUNCTION public.review_event_budget(p_event_id uuid)
+RETURNS jsonb
+LANGUAGE sql STABLE SECURITY INVOKER SET search_path = ''
+AS $$
+    SELECT public.review_event_budget_items(p_event_id, NULL);
+$$;
+
 REVOKE ALL ON FUNCTION public.optimize_event_budget(text,text,text,integer,integer,jsonb,uuid)
     FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON FUNCTION public.review_event_budget_items(uuid,jsonb) FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.review_event_budget_items(uuid,jsonb) TO authenticated;
 REVOKE ALL ON FUNCTION public.review_event_budget(uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.review_event_budget(uuid) TO authenticated;
 
@@ -115,11 +126,19 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = ''
 AS $$
     SELECT e.id, v.resources_allocated
     FROM public.events e
-    JOIN public.event_validations v ON v.event_id = e.id AND v.budget_code = e.budget_code
+    JOIN LATERAL (
+        SELECT validation.resources_allocated
+        FROM public.event_validations validation
+        WHERE validation.event_id = e.id
+          AND validation.decision = 'approved'
+          AND validation.resources_allocated IS NOT NULL
+          AND nullif(trim(validation.budget_code), '') IS NOT NULL
+          AND (e.budget_code IS NULL OR validation.budget_code = e.budget_code)
+        ORDER BY array_position(ARRAY['N3', 'N2', 'N4', 'N1'], validation.level)
+        LIMIT 1
+    ) v ON true
     WHERE e.organizer_id = auth.uid()
-      AND e.status IN ('published', 'completed')
-      AND v.decision = 'approved'
-      AND v.resources_allocated IS NOT NULL;
+      AND e.status IN ('published', 'completed');
 $$;
 
 REVOKE ALL ON FUNCTION public.list_own_final_event_budgets() FROM PUBLIC, anon, authenticated;
