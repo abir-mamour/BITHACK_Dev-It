@@ -19,6 +19,8 @@
     <script src="/events/events.js" defer></script>
     <script src="/shared/layout.js" defer></script>
 
+    <link rel="stylesheet" href="/events/dean.css">
+    <link rel="stylesheet" href="/events/rector.css">
 </head>
 
 <body data-page="rector" class="ubma-layout">
@@ -48,7 +50,7 @@
                 <div class="profile-name"></div>
 
                 <div class="profile-role">
-                    Niveau N3 — Rectorat
+                    Rectorat
                 </div>
 
             </div>
@@ -79,7 +81,7 @@
                 </a>
 
                 <a class="menu-item"
-                   href="/events/rector.html#validationContent">
+                   href="/events/rector.html#rectorValidationQueue">
 
                     Demandes de validation
 
@@ -99,6 +101,7 @@
 
                 </a>
 
+                <a class="menu-item" href="/events/reporting.html">Agenda et indicateurs</a>
             </nav>
 
         </aside>
@@ -108,79 +111,48 @@
 
         <main class="dashboard-main ubma-dashboard-content">
 
-            <div class="workflow-body"
-                 id="validationContent"
-                 style="width:100%; max-width:none; padding:0; margin:0;">
-
-                <div class="workflow-header">
-
-                    <span class="role-badge">
-                        NIVEAU N3 — RECTORAT
-                    </span>
-
+            <div class="workflow-body dean-shell" id="validationContent">
+                <header class="dean-heading">
                     <h1>Espace Rectorat</h1>
+                    <p>Universit&eacute; Badji Mokhtar &ndash; Annaba</p>
+                </header>
+                <p id="pageMessage" class="dean-message" role="status"></p>
 
-                    <p>
-                        Supervisez les manifestations scientifiques
-                        de l'université et examinez les dossiers
-                        transmis pour validation finale.
-                    </p>
-
-                </div>
-
-
-                <!-- VALIDATION INFORMATION -->
-
-                <div class="workflow-note">
-
-                    <div class="workflow-note-icon">
-                        ℹ️
+                <dl class="dean-stats" aria-label="Indicateurs universitaires">
+                    <div class="dean-stat">
+                        <dt><span class="dean-stat-icon ubma-pastel-icon" data-icon-tone="honey" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                        </span>À valider</dt><dd id="rectorPendingCount">—</dd>
                     </div>
-
-                    <div>
-
-                        Consultez les informations scientifiques,
-                        les avis des niveaux précédents et
-                        les budgets prévisionnels.
-
-                        La validation finale nécessite
-                        l'attribution d'un budget et
-                        d'un code budgétaire.
-
-                        Une fois validée, la manifestation
-                        peut être publiée sur le portail public.
-
+                    <div class="dean-stat">
+                        <dt><span class="dean-stat-icon ubma-pastel-icon" data-icon-tone="mint" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>
+                        </span>Publiées</dt><dd id="rectorPublishedCount">—</dd>
                     </div>
+                    <div class="dean-stat">
+                        <dt><span class="dean-stat-icon ubma-pastel-icon" data-icon-tone="blue" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>
+                        </span>Manifestations</dt><dd id="rectorEventCount">—</dd>
+                    </div>
+                    <div class="dean-stat">
+                        <dt><span class="dean-stat-icon ubma-pastel-icon" data-icon-tone="lilac" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><circle cx="9" cy="8" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2m2-15a3 3 0 0 1 0 6m4 9v-2a5 5 0 0 0-3-4.6"/></svg>
+                        </span>Inscriptions</dt><dd id="rectorRegistrationCount">—</dd>
+                    </div>
+                    <div class="dean-stat dean-stat-budget">
+                        <dt><span class="dean-stat-icon ubma-pastel-icon" data-icon-tone="peach" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" focusable="false"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18m-5 4h2"/></svg>
+                        </span>Budget prévisionnel</dt><dd id="rectorBudgetTotal">—</dd>
+                    </div>
+                </dl>
+                <p id="rectorReportStatus" class="dean-message" role="status"></p>
 
-                </div>
-
-
-                <!-- SYSTEM MESSAGES -->
-
-                <p id="pageMessage"
-                   role="status"
-                   aria-live="polite">
-                </p>
-
-
-                <!--
-                    Dynamic content generated by events.js:
-
-                    - Pending N3 validation requests
-                    - Event dossier
-                    - Organizing entity
-                    - Scientific objectives
-                    - Previous validation decisions
-                    - Forecast budget
-                    - Allocated budget
-                    - Budget code
-                    - Approval and rejection actions
-                    - Publication status
-                    - Validation history
-                -->
-
+                <section id="rectorValidationQueue" class="dossier-card request-queue"
+                         aria-labelledby="rectorValidationTitle">
+                    <h2 id="rectorValidationTitle">Dossiers en attente</h2>
+                    <p role="status">Chargement des dossiers&hellip;</p>
+                </section>
             </div>
-
 
             <!-- FULL-WIDTH RECTANGULAR FOOTER -->
 

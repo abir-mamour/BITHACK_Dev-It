@@ -1,4 +1,4 @@
-[data-page="dean"] .dean-shell {
+:is([data-page="dean"], [data-page="rector"]) .dean-shell {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--ui-space, 1rem);
@@ -7,7 +7,7 @@
     container-type: inline-size;
 }
 
-[data-page="dean"] .dean-heading {
+:is([data-page="dean"], [data-page="rector"]) .dean-heading {
     padding: clamp(1rem, 3vw, 1.75rem);
     border: 1px solid var(--ui-line);
     border-radius: var(--ui-card-radius);
@@ -15,20 +15,20 @@
     color: var(--ui-ink);
 }
 
-[data-page="dean"] .dean-heading h1 {
+:is([data-page="dean"], [data-page="rector"]) .dean-heading h1 {
     margin: 0;
     color: var(--ui-ink);
     font-size: clamp(1.85rem, 4vw, 2.7rem);
     line-height: 1.1;
 }
 
-[data-page="dean"] .dean-heading p {
+:is([data-page="dean"], [data-page="rector"]) .dean-heading p {
     margin-block-start: 0.4rem;
     color: var(--ui-muted);
     font-weight: 600;
 }
 
-[data-page="dean"] .dean-stats {
+:is([data-page="dean"], [data-page="rector"]) .dean-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: clamp(0.65rem, 2vw, 1rem);
@@ -45,10 +45,10 @@
     box-shadow: var(--ui-shadow);
 }
 
-[data-page="dean"] .dean-stat-budget { grid-column: 1 / -1; }
-[data-page="dean"] .dean-stat-budget dd { font-size: clamp(1.1rem, 2.2vw, 1.55rem); }
+:is([data-page="dean"], [data-page="rector"]) .dean-stat-budget { grid-column: 1 / -1; }
+:is([data-page="dean"], [data-page="rector"]) .dean-stat-budget dd { font-size: clamp(1.1rem, 2.2vw, 1.55rem); }
 
-[data-page="dean"] .dean-stat {
+:is([data-page="dean"], [data-page="rector"]) .dean-stat {
     position: relative;
     display: grid;
     align-content: center;
@@ -56,12 +56,12 @@
     padding: 3.5rem 0.8rem 0.85rem;
 }
 
-[data-page="dean"] .dean-stat dt {
+:is([data-page="dean"], [data-page="rector"]) .dean-stat dt {
     color: var(--ui-muted);
     font-size: 0.9rem;
 }
 
-[data-page="dean"] .dean-stat dd {
+:is([data-page="dean"], [data-page="rector"]) .dean-stat dd {
     grid-row: 1;
     font-size: clamp(1.55rem, 4vw, 2rem);
     font-weight: 700;
@@ -69,7 +69,7 @@
     line-height: 1.15;
 }
 
-[data-page="dean"] .dean-stat-icon {
+:is([data-page="dean"], [data-page="rector"]) .dean-stat-icon {
     position: absolute;
     inset-block-start: 0.8rem;
     inset-inline-start: 0.8rem;
@@ -80,7 +80,7 @@
     border-radius: var(--ui-control-radius);
 }
 
-[data-page="dean"] .dean-stat-icon svg {
+:is([data-page="dean"], [data-page="rector"]) .dean-stat-icon svg {
     inline-size: 1.2rem;
     block-size: 1.2rem;
     fill: none;
@@ -267,16 +267,16 @@
     [data-page="dean"] .dean-queue-item:not(:has(.dean-queue-budget)) { grid-template-columns: minmax(0, 1fr) auto; }
     [data-page="dean"] .dean-queue-item.dean-faculty-item { grid-template-columns: minmax(0, 1fr) auto auto; }
     [data-page="dean"] .dean-queue-item :is(.propose-btn, .dean-budget-actions) { justify-self: end; }
-    [data-page="dean"] .dean-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    [data-page="dean"] .dean-stat-budget { grid-column: span 2; }
+    :is([data-page="dean"], [data-page="rector"]) .dean-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    :is([data-page="dean"], [data-page="rector"]) .dean-stat-budget { grid-column: span 2; }
 }
 
 @container (min-width: 54rem) {
-    [data-page="dean"] .dean-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-    [data-page="dean"] .dean-stat-budget { grid-column: auto; }
+    :is([data-page="dean"], [data-page="rector"]) .dean-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    :is([data-page="dean"], [data-page="rector"]) .dean-stat-budget { grid-column: auto; }
 }
 
 @container (min-width: 59rem) {
-    [data-page="dean"] .dean-stat { padding: 1rem 0.8rem 1rem 3.65rem; }
-    [data-page="dean"] .dean-stat-icon { inset-block-start: 50%; transform: translateY(-50%); }
+    :is([data-page="dean"], [data-page="rector"]) .dean-stat { padding: 1rem 0.8rem 1rem 3.65rem; }
+    :is([data-page="dean"], [data-page="rector"]) .dean-stat-icon { inset-block-start: 50%; transform: translateY(-50%); }
 }

@@ -13,6 +13,8 @@ const PUBLIC_DIR = path.resolve(__dirname, '../public');
 
 app.use(express.json());
 
+app.get('/', (req, res) => res.redirect('/submissions/'));
+
 
 // =========================================
 // GLOBAL INTERFACE INTEGRATION

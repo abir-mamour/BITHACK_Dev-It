@@ -85,6 +85,9 @@ test('public program editions serve PDF and private routes require authenticatio
     t.after(() => app.close());
 
     const origin = `http://127.0.0.1:${app.address().port}`;
+    const home = await fetch(origin + '/', { redirect: 'manual' });
+    assert.equal(home.status, 302);
+    assert.equal(home.headers.get('location'), '/submissions/');
     const badgeUrl = `${origin}/api/participation/registrations/${eventId}/documents/badge/pdf`;
     assert.equal((await fetch(badgeUrl, { method: 'POST' })).status, 401);
     const badgeResponse = await fetch(badgeUrl, {

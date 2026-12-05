@@ -602,7 +602,7 @@ textarea.valid {
     border-radius: 0.5rem;
 }
 
-[data-page="create-event"] #addBudgetItem {
+#budgetReview #addBudgetItem {
     margin-block: 0.35rem 1rem;
 }
 

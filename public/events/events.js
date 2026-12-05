@@ -649,6 +649,55 @@
         if ($('eventScope').value) refresh();
     }
 
+    function budgetItemEditor(budgetItems, onChange) {
+        function readBudgetItems() {
+            return [...budgetItems.children].map(row => ({
+                label: row.querySelector('[name="budget-label"]').value.trim(),
+                amount: Number(row.querySelector('[name="budget-amount"]').value),
+                policy: row.querySelector('[name="budget-policy"]').value
+            }));
+        }
+        function addBudgetItem(item = {}) {
+            const row = element('div', 'budget-item-row');
+            const label = element('label', '', 'Poste');
+            const amountLabel = element('label', '', 'Montant (DA)');
+            const policyLabel = element('label', '', 'Traitement');
+            const name = element('input');
+            const amount = element('input');
+            const policy = element('select');
+            const remove = element('button', 'btn-secondary budget-remove', 'Retirer le poste');
+            name.name = 'budget-label';
+            name.maxLength = 150;
+            name.required = true;
+            name.value = item.label || '';
+            amount.name = 'budget-amount';
+            amount.type = 'number';
+            amount.min = '0';
+            amount.max = '999999999';
+            amount.step = '0.01';
+            amount.required = true;
+            amount.value = item.amount ?? '';
+            amount.addEventListener('input', onChange);
+            policy.name = 'budget-policy';
+            policy.add(new Option('Essentiel', 'essential'));
+            policy.add(new Option('Négociable', 'comparable'));
+            policy.add(new Option('Facultatif', 'optional'));
+            policy.value = ['essential', 'comparable', 'optional'].includes(item.policy) ? item.policy : 'essential';
+            remove.type = 'button';
+            remove.addEventListener('click', () => {
+                row.remove();
+                onChange();
+            });
+            label.append(name);
+            amountLabel.append(amount);
+            policyLabel.append(policy);
+            row.append(label, amountLabel, policyLabel, remove);
+            budgetItems.append(row);
+            onChange();
+        }
+        return { readBudgetItems, addBudgetItem };
+    }
+
     function buildBudgetReview(event, allocationInput) {
         const section = $('budgetReviewTemplate').content.firstElementChild.cloneNode(true);
         const compare = section.querySelector('#optimizeBudget');
@@ -663,12 +712,26 @@
         const colors = ['#70aadb', '#b29ad9', '#71bdab', '#e5be66', '#da9988', '#8eabd4', '#ba92bb'];
         let proposal;
 
-        if (!event.budget_items?.length) {
-            compare.disabled = true;
-            feedback.textContent = 'Aucun poste budgétaire détaillé dans le dossier.';
+        const budgetItems = section.querySelector('#reviewBudgetItems');
+        const add = section.querySelector('#addBudgetItem');
+        function updateReviewItems() {
+            const count = budgetItems.childElementCount;
+            add.disabled = count >= 50;
+            compare.disabled = count === 0;
+            results.hidden = true;
+            apply.hidden = true;
+            feedback.textContent = count ? '' : 'Ajoutez un poste budgétaire pour lancer la comparaison.';
         }
+        const { readBudgetItems, addBudgetItem } = budgetItemEditor(budgetItems, updateReviewItems);
+        for (const item of event.budget_items || []) addBudgetItem(item);
+        add.addEventListener('click', () => addBudgetItem());
+        budgetItems.addEventListener('input', updateReviewItems);
+        updateReviewItems();
 
         compare.addEventListener('click', async () => {
+            if ([...budgetItems.querySelectorAll('input')].some(input => !input.reportValidity())) return;
+            const controls = [...budgetItems.querySelectorAll('input, select, button'), add];
+            controls.forEach(control => control.disabled = true);
             compare.disabled = true;
             results.hidden = true;
             apply.hidden = true;
@@ -676,7 +739,7 @@
             try {
                 const data = await apiFetch('/api/events/budget-optimization', {
                     method: 'POST',
-                    body: JSON.stringify({ event_id: event.id })
+                    body: JSON.stringify({ event_id: event.id, budget_items: readBudgetItems() })
                 });
                 proposal = data;
                 summary.replaceChildren(...[
@@ -730,6 +793,8 @@
             } catch (error) {
                 feedback.textContent = error.message;
             } finally {
+                controls.forEach(control => control.disabled = false);
+                add.disabled = budgetItems.childElementCount >= 50;
                 compare.disabled = false;
             }
         });
@@ -748,6 +813,12 @@
         const form = $('eventForm');
 
         if (!form) return;
+
+        function showFormError(value, field) {
+            message(value);
+            $('pageMessage').scrollIntoView({ block: 'center' });
+            field?.focus({ preventScroll: true });
+        }
 
         $('organizer').value =
             user.full_name || user.email;
@@ -776,75 +847,30 @@
         }
 
         const budgetItems = $('budgetItems');
-        const addBudgetButton = $('addBudgetItem');
-        function readBudgetItems() {
-            return [...budgetItems.children].map(row => ({
-                label: row.querySelector('[name="budget-label"]').value.trim(),
-                amount: Number(row.querySelector('[name="budget-amount"]').value),
-                policy: row.querySelector('[name="budget-policy"]').value
-            }));
-        }
+        const { readBudgetItems, addBudgetItem } = budgetItemEditor(budgetItems, updateBudget);
         function updateBudget() {
             const amounts = [...budgetItems.querySelectorAll('[name="budget-amount"]')];
             $('budget').readOnly = amounts.length > 0;
-            addBudgetButton.disabled = amounts.length >= 50;
             if (amounts.length) {
                 $('budget').value = (amounts.reduce((sum, input) =>
                     sum + Math.round(Number(input.value) * 100), 0) / 100).toFixed(2);
             }
         }
-        function addBudgetItem(item = {}) {
-            const row = element('div', 'budget-item-row');
-            const label = element('label', '', 'Poste');
-            const amountLabel = element('label', '', 'Montant (DA)');
-            const policyLabel = element('label', '', 'Traitement');
-            const name = element('input');
-            const amount = element('input');
-            const policy = element('select');
-            const remove = element('button', 'btn-secondary budget-remove', 'Retirer le poste');
-            name.name = 'budget-label';
-            name.maxLength = 150;
-            name.required = true;
-            name.value = item.label || '';
-            amount.name = 'budget-amount';
-            amount.type = 'number';
-            amount.min = '0';
-            amount.max = '999999999';
-            amount.step = '0.01';
-            amount.required = true;
-            amount.value = item.amount ?? '';
-            amount.addEventListener('input', updateBudget);
-            policy.name = 'budget-policy';
-            policy.add(new Option('Essentiel', 'essential'));
-            policy.add(new Option('Négociable', 'comparable'));
-            policy.add(new Option('Facultatif', 'optional'));
-            policy.value = ['essential', 'comparable', 'optional'].includes(item.policy) ? item.policy : 'essential';
-            remove.type = 'button';
-            remove.addEventListener('click', () => {
-                row.remove();
-                updateBudget();
-            });
-            label.append(name);
-            amountLabel.append(amount);
-            policyLabel.append(policy);
-            row.append(label, amountLabel, policyLabel, remove);
-            budgetItems.append(row);
-            updateBudget();
-        }
-        addBudgetButton.addEventListener('click', () => addBudgetItem());
 
         if (eventId) {
 
             const dossier = await getDossier();
             const event = dossier.event;
 
-            if (
-                event.organizer_id !== user.id ||
-                !['draft', 'rejected'].includes(event.status)
-            ) {
+            if (event.organizer_id !== user.id) {
                 throw new Error(
                     'Ce dossier ne peut pas être modifié.'
                 );
+            }
+
+            if (!['draft', 'rejected'].includes(event.status)) {
+                location.replace('validation.html?id=' + encodeURIComponent(eventId));
+                return;
             }
 
             for (const [id, key] of Object.entries(fields)) {
@@ -913,11 +939,12 @@
                 .every(Boolean);
 
             if (!valid) {
-
-                message('Veuillez vérifier les champs.');
-
-                form.querySelector('.invalid')?.focus();
-
+                const field = form.querySelector('.invalid');
+                const label = field?.labels?.[0]?.textContent.trim().replace(/\s*\*$/, '');
+                const detail = field && !field.value.trim()
+                    ? 'Ce champ est obligatoire.'
+                    : field?.validationMessage || 'Vérifiez la valeur renseignée.';
+                showFormError(label ? label + ' : ' + detail : detail, field);
                 return;
             }
 
@@ -933,7 +960,7 @@
             const scope = $('eventScope').value;
 
             if (end < start) {
-                message('La date de fin est invalide.');
+                showFormError('La date de fin doit être égale ou postérieure à la date de début.', $('endDate'));
                 return;
             }
 
@@ -949,7 +976,7 @@
                     authorDeadline < review
                 )
             ) {
-                message('Les dates limites sont invalides.');
+                showFormError('Vérifiez l’ordre des dates : ouverture des soumissions, clôture, évaluation, inscription des auteurs, puis début de la manifestation.');
                 return;
             }
 
@@ -957,11 +984,10 @@
                 submit &&
                 daysBetween(today(), start) < minimumDays[scope]
             ) {
-                message(
-                    'Délai minimum de dépôt : ' +
-                    minimumDays[scope] +
-                    ' jours.'
-                );
+                const earliest = new Date(Date.parse(today() + 'T00:00:00Z') + minimumDays[scope] * 86400000)
+                    .toISOString().slice(0, 10);
+                showFormError('Délai minimum de dépôt : ' + minimumDays[scope] +
+                    ' jours. Date de début au plus tôt : ' + date(earliest) + '.', $('startDate'));
 
                 return;
             }
@@ -987,6 +1013,8 @@
             }
 
             busy = true;
+            let draftSaved = false;
+            message(submit ? 'Enregistrement et transmission du dossier…' : 'Enregistrement du brouillon…');
 
             const buttons = form.querySelectorAll('button');
 
@@ -1006,6 +1034,7 @@
                 );
 
                 eventId = result.id;
+                draftSaved = true;
 
                 history.replaceState(
                     null,
@@ -1037,7 +1066,10 @@
 
             } catch (error) {
 
-                message(error.message);
+                const prefix = draftSaved
+                    ? (submit ? 'Brouillon enregistré. Envoi refusé : ' : 'Brouillon enregistré. Suivi indisponible : ')
+                    : 'Enregistrement impossible : ';
+                showFormError(prefix + error.message);
 
             } finally {
 
@@ -1054,6 +1086,9 @@
             event.preventDefault();
             persist(true);
         });
+        message('');
+        $('saveDraftBtn').disabled = false;
+        $('submitEventBtn').disabled = false;
     }
 
 
@@ -1176,13 +1211,41 @@
             }
             const actions = element('div', 'dean-budget-actions');
             actions.append(link);
-            if (event.budget_items?.length) actions.append(budgetReviewLink(event));
+            actions.append(budgetReviewLink(event));
             item.append(actions);
             return item;
         }));
         list.hidden = !pending.length;
         text('deanQueueStatus', pending.length ? '' : 'Aucune demande en attente de validation.');
         renderDeanFacultyEvents(facultyEvents, events, count);
+    }
+
+    async function renderRectorDashboard() {
+        const queue = $('rectorValidationQueue');
+        const count = new Intl.NumberFormat('fr-DZ');
+        const loadQueue = apiFetch('/api/events').then(events => {
+            const pending = events.filter(event => canReviewLevel(event, 'N3'));
+            text('rectorPendingCount', count.format(pending.length));
+            return renderQueue(events, null, queue);
+        }).catch(() => {
+            queue.querySelector('[role="status"]').textContent = 'Les dossiers sont indisponibles.';
+        });
+
+        const loadReport = apiFetch('/api/events/dashboard').then(({ events }) => {
+            text('rectorPublishedCount', count.format(events.filter(event => event.status === 'published').length));
+            text('rectorEventCount', count.format(events.length));
+            text('rectorRegistrationCount', count.format(events.reduce((total, event) =>
+                total + (Number(event.registered) || 0), 0)));
+            const budgets = events.map(event => event.budget_forecast)
+                .filter(value => value != null).map(Number).filter(Number.isFinite);
+            if (budgets.length) {
+                text('rectorBudgetTotal', money(budgets.reduce((total, value) => total + value, 0)));
+            }
+        }).catch(() => {
+            text('rectorReportStatus', 'Les indicateurs universitaires sont indisponibles.');
+        });
+
+        await Promise.all([loadQueue, loadReport]);
     }
 
     async function renderQueue(items = null, parent = null, existingQueue = null) {
@@ -1261,7 +1324,7 @@
                     'validation.html',
                     existingQueue ? 'En attente de validation' : undefined
                 );
-                if (level === 'N3' && event.budget_items?.length) {
+                if (level === 'N3') {
                     const actions = element('div', 'review-budget-actions');
                     actions.append(card.lastElementChild, budgetReviewLink(event));
                     card.append(actions);
@@ -1292,13 +1355,19 @@
         container.appendChild(row);
     }
 
+    function finalBudgetValidation(dossier) {
+        const { event, validations = [] } = dossier;
+        if (!['published', 'completed'].includes(event.status)) return null;
+        const levels = ['N3', 'N2', 'N4', 'N1'];
+        return levels.flatMap(level => validations.filter(validation => validation.level === level))
+            .find(validation => validation.decision === 'approved' && validation.resources_allocated != null &&
+                validation.budget_code && (!event.budget_code || validation.budget_code === event.budget_code));
+    }
+
     function renderDossier(dossier) {
 
         const event = dossier.event;
-        const finalBudget = ['published', 'completed'].includes(event.status)
-            ? dossier.validations?.find(validation => validation.decision === 'approved' &&
-                validation.budget_code && validation.budget_code === event.budget_code)?.resources_allocated
-            : null;
+        const finalBudget = finalBudgetValidation(dossier)?.resources_allocated;
         const showProposal = event.organizer_id !== user.id || canReviewLevel(event, levels[user.role]);
         const showFinal = !showProposal || finalBudget != null;
 
@@ -1449,11 +1518,7 @@
             }
         }
 
-        const final = sorted.find(
-            validation =>
-                validation.decision === 'approved' &&
-                validation.budget_code
-        );
+        const final = finalBudgetValidation(dossier);
 
         if (final) {
 
@@ -1829,6 +1894,11 @@
         updateHeader();
         initNavigation();
 
+        if (eventId && (page === 'dean' || page === 'rector')) {
+            location.replace('validation.html?id=' + encodeURIComponent(eventId) + location.hash);
+            return;
+        }
+
         if (user.role === 'dean' && (page === 'dean' || page === 'validation' || page === 'organizer')) {
             const [report, items] = await Promise.all([
                 apiFetch('/api/events/dashboard'),
@@ -1856,7 +1926,7 @@
             page === 'rector' && !eventId
         ) {
 
-            await renderQueue();
+            await renderRectorDashboard();
 
         } else {
 
